@@ -1,3 +1,17 @@
+# Update 03 — The Dimensional Bridge
+
+Open index.html or START_WINDOWS.bat. Start in the ordinary 3D neighbourhood of Aster Harbour in 8D navigation mode. Aster Anchorage is within docking range and initially selected. Click Dock, then Gossip four times to discover Vesper Gate. Undock; select Cinder Salvage and Fly to, stop within 0.75 native units and dock. Salvage yields scrap and costs 3 hull points. Aster trades scrap for 15 credits and repairs for 10. Lantern Cantina recruits a crew member for 25. Crew and economy are session-only counters.
+
+Click any visible site marker or rendered sample in the main display or mirrors to inspect its native eight coordinates. Align forward rotates gradually; Fly to uses autopilot. Marker hits take priority over sample hits. B brakes, Escape cancels guidance. Use harbour selector when markers overlap.
+
+The mirrors show L0 against a selected hidden L3–L7 axis in the current orthogonal lens frame. Keys 7/8 and 9/0 turn by signed 0.35-radian increments in the corresponding plane, captured when pressed. The heading turns gradually. These remain linear projections even when the main view uses a nonlinear map. 1 selects standard lens; 2 selects ana–kata spectrum (L3 within ±4, remaining hidden norm ≤2.5, blue negative and amber positive samples; wire geometry retains normal colours). Existing modifier presets and star chart remain available.
+
+The shaded hull mesh and integrity schematic are preliminary; only salvage abrasion changes hull integrity. The previous separate 3D mode remains; mirrors and harbour refer to the navigator's 8D origin. Align/Fly switches to navigation. Docking locks motion. No collision physics, persistent economy, autonomous crew or multiplayer yet.
+
+27/27 core checks passed in Node; Chromium UI smoke and harbour round-trip checks passed with no page errors (mirror targeting, alignment, autopilot, salvage, repair, trade, recruitment, gossip, hotbar, chart). Direct file URLs blocked by test environment; set_content used instead. Windows and low-spec performance remain unverified.
+
+---
+
 # Update 02 — Navigation Console
 
 Press **M** or **Star chart** to pause. Select any two visible axes and adjust six hidden-coordinate sliders (all eight also accept numeric entries). Click an arbitrary coordinate or choose a known destination and Set exact site coordinates. Engage autopilot resumes play in 8D navigation, aligns, accelerates, brakes and stops at the target. Escape, manual flight input or Brake cancels guidance. Close restores the previous pause state. The old Visit / Auto tour remain teleporting sightseeing aids.
@@ -13,7 +27,7 @@ Save current active-mode orientation or the fixed 8D heading towards the plotted
 A dependency-free browser expedition through an eight-coordinate universe. Download the repository ZIP, extract it, and double-click **index.html**. No installation or internet connection is required.
 
 ## First flight
-- Click **Self-test** (expected 22/22).
+- Click **Self-test** (expected 27/27).
 - Select Silk Cathedral, then Visit / reset motion and Show: selected site.
 - Rotate the lens, change projection, zoom, or enable Auto tour (destination jumps every 13 seconds).
 - Choose Low detail on older PCs.
