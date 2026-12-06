@@ -1,9 +1,19 @@
+# Update 02 — Navigation Console
+
+Press **M** or **Star chart** to pause. Select any two visible axes and adjust six hidden-coordinate sliders (all eight also accept numeric entries). Click an arbitrary coordinate or choose a known destination and Set exact site coordinates. Engage autopilot resumes play in 8D navigation, aligns, accelerates, brakes and stops at the target. Escape, manual flight input or Brake cancels guidance. Close restores the previous pause state. The old Visit / Auto tour remain teleporting sightseeing aids.
+
+Save current active-mode orientation or the fixed 8D heading towards the plotted target with a digit plus Ctrl/Shift/Alt. Recall smoothly turns the ship; it does not initiate destination travel. It may switch to the preset's saved control mode; a mode switch stops movement. Local storage is best-effort, session-only when unavailable. Shift+digit recommended because browsers reserve some other chords. The full SO(8) lens frame is not yet bookmarked.
+
+**Verification:** 22/22 core checks and Chromium set_content smoke checks (map, axes, sliders, known location, preset recall, arrival, cancel and pause restore) passed. File URL navigation blocked in test environment; Windows launch and persistent storage across launches remain unverified. Guidance is kinematic with no collision avoidance. See [ROADMAP.md](ROADMAP.md) for the next ten updates.
+
+---
+
 # Octonion Spaceflight — The Sevenfold Expanse
 
 A dependency-free browser expedition through an eight-coordinate universe. Download the repository ZIP, extract it, and double-click **index.html**. No installation or internet connection is required.
 
 ## First flight
-- Click **Self-test** (expected 15/15).
+- Click **Self-test** (expected 22/22).
 - Select Silk Cathedral, then Visit / reset motion and Show: selected site.
 - Rotate the lens, change projection, zoom, or enable Auto tour (destination jumps every 13 seconds).
 - Choose Low detail on older PCs.
