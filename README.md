@@ -1,3 +1,5 @@
+> **Repository status:** Update 08 (v0.8.0) is the current playable release. Earlier offline-release wording below is historical. See [ROADMAP.md](ROADMAP.md) for the Living Dimensions plan and [legacy/README.md](legacy/README.md) for preserved prototypes.
+
 # Update 08 — Shared Observatory (0.8.0)
 
 The character-first single-player game and launcher remain the default. New optional digital terminals expose 2–4 independent viewports (local slices, full-range survey grids, directional ray scopes) and a shared vessel radar. Click a contact from any instrument to mark it and preserve native 8D coordinates. Select it on radar, then Align or Autopilot. The global chart remains a separate explicit discovery action. A perpendicular-heading preview is provided; autonomous circling is not implemented.
