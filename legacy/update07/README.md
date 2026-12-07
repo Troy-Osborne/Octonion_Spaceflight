@@ -1,0 +1,47 @@
+# Octonion Spaceflight — Update 07: The Expedition Launcher
+
+Version 0.7.0. Character-first single-player, built on the complete Update 06 source. This release introduces a local launcher and a unified digital input adapter. The older fleet and crew builds are not overwritten or merged. Multiplayer host/join menus are intentionally informational; the network controller service is not a multiplayer game server.
+
+## Start on Windows
+
+1. Extract the entire ZIP to its own writable folder. Do not run from inside the ZIP.
+2. Double-click **START_WINDOWS.bat**. Install Node.js (a supported LTS release; tested with 22.16.0) if the launcher is unavailable. The host uses only Node's built-in modules: no npm install, downloads or dependencies.
+3. The launcher opens at `http://127.0.0.1:8765/`. Keep the terminal open. If it does not open automatically, enter that address into a browser. Select **Single player**.
+4. To stop, close the host with Ctrl+C. If Node is missing the batch opens `game/PLAY.html` instead. You can also open that file yourself for offline keyboard/mouse play without a local host; browser gamepad access from file URLs varies. The standalone game does not have launcher preferences or phone networking.
+
+On Linux/macOS run `node host.cjs` and open the displayed URL. To use an alternate launcher port set OCTO_PORT before launching. Phone service defaults to 8766; disable it if another service uses that port. No public-internet hosting is supported. No need to install Python for play.
+
+## Launcher
+
+| Menu | Current behavior |
+|---|---|
+| Single player | Starts a new Ground to Orbit expedition on Aster |
+| Multiplayer (host) / (join) | Clearly labelled planned features; no game session started |
+| Preferences / options → video | Low / balanced / high raycast resolution and render cadence |
+| Audio | Interface button tones and volume; test sound; no music/engine audio |
+| Client_mods / server_mods | Local JSON metadata catalogue; no executable mod loading |
+| Controllers (options tab) | Raw device discovery, button and axis mapping, deadzone, inversion |
+| Controllers (main menu) | Opt-in phone LAN pairing, device assignment/revocation |
+| Check for update | Reads staged local `updates/` directories and verifies listed file hashes; no internet or installation |
+
+Preferences are browser-local to the launcher origin, loaded when starting an expedition. Using a different browser/port or private window gives a separate preference store. The Launcher button in the game opens a separate tab for administration, not a saved game. Return to the original game tab after adjustments; input/video changes take effect on the next expedition. Use only one running game tab; there is no saved expedition yet.
+
+## Phone controllers
+
+Use only on a trusted private network. Connect phone and PC to the same Wi-Fi/LAN. In launcher Controllers choose Enable LAN controller, open a listed `http://<PC-LAN-IP>:8766/` address on the phone, enter the eight-digit code and pair. Back on PC, assign that device to Player 1, then enter or return to the game. Up to eight paired phones can be registered; just one controls the single-player character at a time. Remove unused devices, or Stop LAN controller when finished. If Windows prompts, permit private networks only. Do not forward ports or enable public access. See [CONTROLLERS](docs/CONTROLLERS.md) and [NETWORK](docs/NETWORK.md).
+
+## First expedition
+
+Original Update 06 gameplay remains: walk WASD to the VTOL ship, E board, walk to the pilot seat, E use, hold Q to launch; later use the scanner and chart to explore. The full original manual is in [game/README.md](game/README.md). No new missiles, realistic collision or multiplayer in this release.
+
+## Documentation
+
+- [Controls and device mapping](docs/CONTROLLERS.md)
+- [Local updates and mod manifests](docs/LOCAL_CONTENT.md)
+- [Controller protocol and security](docs/NETWORK.md)
+- [Architecture and future development](docs/ARCHITECTURE.md)
+- [Test and troubleshooting procedure](docs/TESTING.md)
+- [Original Update 06 game manual](game/README.md)
+- [Measured test output](TEST_RESULTS.txt)
+
+Run **RUN_TESTS.bat** or `node game/test.cjs` and `node test.cjs`. Optional browser harness: `python test_browser.py`; see testing notes for environment limitations. No automatic downloads or executable mods. All code is included. Keep previous releases as backups; this is an offline release and does not modify GitHub.
