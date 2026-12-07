@@ -1,0 +1,15 @@
+@echo off
+cd /d "%~dp0"
+node game\test.cjs
+if errorlevel 1 goto failed
+node game\test_observatory.cjs
+if errorlevel 1 goto failed
+node test.cjs
+if errorlevel 1 goto failed
+echo ALL CORE AND HOST TESTS PASSED
+pause
+exit /b 0
+:failed
+echo TEST FAILED - copy this output for debugging.
+pause
+exit /b 1
