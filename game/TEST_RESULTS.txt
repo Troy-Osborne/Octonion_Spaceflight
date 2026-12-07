@@ -1,0 +1,47 @@
+PASS legacy octonion norm
+PASS legacy non-associativity
+PASS legacy quaternion rotation
+PASS legacy lens is orthogonal
+PASS legacy octonion lens remains orthogonal
+PASS legacy Hopf output lies on S4
+PASS legacy Hopf fibre invariant
+PASS legacy dimension catalogue
+PASS legacy 8D finite content
+PASS legacy nav prediction matches integration
+PASS legacy nav unit attitude
+PASS legacy flight prediction matches integration
+PASS legacy flight unit attitude
+PASS legacy slice hides distant hidden coordinate
+PASS legacy singularities clipped
+PASS legacy antipodal turn finite and bounded
+PASS legacy autopilot arrives in all 8 axes and stops
+PASS legacy zero-distance course stops
+PASS legacy orientation preset rotates without translation
+PASS legacy 3D quaternion preset converges
+PASS legacy guided prediction matches course integration
+PASS legacy modifier shortcut identity
+PASS legacy mirror turn enters hidden axis
+PASS legacy mirror turn reverses
+PASS legacy rotated frame mirror coordinates
+PASS legacy dock requires full 8D proximity and low speed
+PASS legacy spectrum distinguishes ana and kata
+PASS start on foot, ship parked, no remote boarding
+PASS diagonal movement normalized and ground bounds
+PASS stairs ascend and descend continuous elevation
+PASS cannot jump directly onto raised platform
+PASS boarding and disembarking preserve world position
+PASS VTOL climb without thrust then descend
+PASS runway lift requires forward speed
+PASS VTOL reaches orbit preserving 8D coordinates
+PASS local side-window has z elevation and excludes hidden overlap
+PASS native raycast finds nearest contact, rejects behind and off axis
+PASS sensor frame spans orthogonal axes for all 16 presets
+PASS zoom narrows field of view
+PASS hidden relay can be detected from VTOL orbital position
+PASS alignment rotates whole frame and leaves coordinates unchanged
+PASS autopilot arrives in all eight axes even from observation station
+PASS manual override cancels autopilot
+PASS landing near home, rejects distant and fast ships
+PASS angled sensor remains orthonormal and aims at requested offset
+45/45 checks passed
+PASS browser: surface, boarding, interior, VTOL orbit, hidden scanner, contact, chart, zoom, autopilot; no page errors

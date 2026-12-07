@@ -1,6 +1,6 @@
 # Local content and updates
 
-The launcher never fetches an update from a network server. Select Check for update to inspect immediate subdirectories under `updates/`. ZIP archives are not scanned automatically: extract trusted candidate update files into a subdirectory first. Current installed version is 0.7.0. Stable numeric major.minor.patch versions only. For example:
+The launcher never fetches an update from a network server. Select Check for update to inspect immediate subdirectories under `updates/`. ZIP archives are not scanned automatically: extract trusted candidate update files into a subdirectory first. Current installed version is 0.8.0. Stable numeric major.minor.patch versions only. For example:
 
 ```
 updates/
