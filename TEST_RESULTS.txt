@@ -1,0 +1,89 @@
+PASS legacy octonion norm
+PASS legacy non-associativity
+PASS legacy quaternion rotation
+PASS legacy lens is orthogonal
+PASS legacy octonion lens remains orthogonal
+PASS legacy Hopf output lies on S4
+PASS legacy Hopf fibre invariant
+PASS legacy dimension catalogue
+PASS legacy 8D finite content
+PASS legacy nav prediction matches integration
+PASS legacy nav unit attitude
+PASS legacy flight prediction matches integration
+PASS legacy flight unit attitude
+PASS legacy slice hides distant hidden coordinate
+PASS legacy singularities clipped
+PASS legacy antipodal turn finite and bounded
+PASS legacy autopilot arrives in all 8 axes and stops
+PASS legacy zero-distance course stops
+PASS legacy orientation preset rotates without translation
+PASS legacy 3D quaternion preset converges
+PASS legacy guided prediction matches course integration
+PASS legacy modifier shortcut identity
+PASS legacy mirror turn enters hidden axis
+PASS legacy mirror turn reverses
+PASS legacy rotated frame mirror coordinates
+PASS legacy dock requires full 8D proximity and low speed
+PASS legacy spectrum distinguishes ana and kata
+PASS start on foot, ship parked, no remote boarding
+PASS diagonal movement normalized and ground bounds
+PASS stairs ascend and descend continuous elevation
+PASS cannot jump directly onto raised platform
+PASS boarding and disembarking preserve world position
+PASS VTOL climb without thrust then descend
+PASS runway lift requires forward speed
+PASS VTOL reaches orbit preserving 8D coordinates
+PASS local side-window has z elevation and excludes hidden overlap
+PASS native raycast finds nearest contact, rejects behind and off axis
+PASS sensor frame spans orthogonal axes for all 16 presets
+PASS zoom narrows field of view
+PASS hidden relay can be detected from VTOL orbital position
+PASS alignment rotates whole frame and leaves coordinates unchanged
+PASS autopilot arrives in all eight axes even from observation station
+PASS manual override cancels autopilot
+PASS landing near home, rejects distant and fast ships
+PASS angled sensor remains orthonormal and aims at requested offset
+45/45 checks passed
+PASS profile validation and pane cap
+PASS independent slice planes reveal different contacts
+PASS survey uses full native range and retains hidden depth
+PASS ray scopes see correct sign and reject hidden off-ray objects
+PASS ray scope honors native occlusion
+PASS ship and world basis separate after frame turn
+PASS mark only visible contact from viewport
+PASS repeat marks merge by ID and retain provenance
+PASS radar removal leaves chart and contact history intact
+PASS unknown IDs and offship marks rejected
+PASS marked target aligns and flies through existing navigation
+PASS perpendicular preview works even when heading parallel and never mutates state
+PASS perpendicular preview retains existing tangential heading
+13/13 observatory checks passed
+PASS defaults and validated preference boundaries
+PASS standard gamepad mapping and button edges
+PASS custom joystick axis mapping, inversion and disabled button
+PASS deadzone neutral and disconnect
+PASS merge and allowlist
+PASS remote timeout and inactive inputs
+PASS semantic version numeric comparison
+PASS local update verifies and does not execute or modify
+PASS checksum mismatch rejected
+PASS update traversal rejected
+PASS mod catalogue only
+PASS local API rejects missing secret
+PASS local host header validation
+PASS wrong phone code rejected
+PASS paired but unassigned cannot move
+PASS assigned phone controls with filtered input
+PASS old sequence rejected
+PASS wrong device secret rejected
+PASS stale input neutralized
+PASS release revokes authority
+PASS phone listener cannot read local admin API
+PASS cross-origin phone request rejected
+PASS removed phone revoked
+PASS LAN service disabled and devices cleared
+24/24 launcher, input and host checks passed
+PASS observatory browser: ground to orbit, two independent slices, shared radar, provenance, pane limit, chart separation, align, fly and unmark; no page errors
+PASS browser: surface, boarding, interior, VTOL orbit, hidden scanner, contact, chart, zoom, autopilot; no page errors
+
+82/82 automated core/host checks; 2/2 Chromium UI journeys. Browser used set_content; physical hardware not tested.

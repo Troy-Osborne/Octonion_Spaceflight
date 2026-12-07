@@ -1,47 +1,63 @@
-# Update 03 — The Dimensional Bridge
+# Update 08 — Shared Observatory (0.8.0)
 
-Open index.html or START_WINDOWS.bat. Start in the ordinary 3D neighbourhood of Aster Harbour in 8D navigation mode. Aster Anchorage is within docking range and initially selected. Click Dock, then Gossip four times to discover Vesper Gate. Undock; select Cinder Salvage and Fly to, stop within 0.75 native units and dock. Salvage yields scrap and costs 3 hull points. Aster trades scrap for 15 credits and repairs for 10. Lantern Cantina recruits a crew member for 25. Crew and economy are session-only counters.
+The character-first single-player game and launcher remain the default. New optional digital terminals expose 2–4 independent viewports (local slices, full-range survey grids, directional ray scopes) and a shared vessel radar. Click a contact from any instrument to mark it and preserve native 8D coordinates. Select it on radar, then Align or Autopilot. The global chart remains a separate explicit discovery action. A perpendicular-heading preview is provided; autonomous circling is not implemented.
 
-Click any visible site marker or rendered sample in the main display or mirrors to inspect its native eight coordinates. Align forward rotates gradually; Fly to uses autopilot. Marker hits take priority over sample hits. B brakes, Escape cancels guidance. Use harbour selector when markers overlap.
+## Start here
 
-The mirrors show L0 against a selected hidden L3–L7 axis in the current orthogonal lens frame. Keys 7/8 and 9/0 turn by signed 0.35-radian increments in the corresponding plane, captured when pressed. The heading turns gradually. These remain linear projections even when the main view uses a nonlinear map. 1 selects standard lens; 2 selects ana–kata spectrum (L3 within ±4, remaining hidden norm ≤2.5, blue negative and amber positive samples; wire geometry retains normal colours). Existing modifier presets and star chart remain available.
+Extract into a new folder, double-click `START_WINDOWS.bat`, choose **Single player**. If Node.js is unavailable the standalone `game/PLAY.html` fallback is still available. Walk, board, use a station, open **Digital viewports**. Start with the two default slice panels. See [OBSERVATORY](docs/OBSERVATORY.md) for a step-by-step first discovery, and [CONTACT_CONTRACT](docs/CONTACT_CONTRACT.md) for the local module and proposed multiplayer contracts.
 
-The shaded hull mesh and integrity schematic are preliminary; only salvage abrasion changes hull integrity. The previous separate 3D mode remains; mirrors and harbour refer to the navigator's 8D origin. Align/Fly switches to navigation. Docking locks motion. No collision physics, persistent economy, autonomous crew or multiplayer yet.
+The ordinary controls, launcher, local-only update checker, phone pairing and gamepad mapping are retained. Configuration uses the existing preference storage key to preserve user settings. Multiplayer remains disabled. The new viewport settings and radar are session-only. No weapons, tractor physics or package transfer have been implemented. Close the observatory to resume manual flight; opening it does not pause momentum or autopilot.
 
-27/27 core checks passed in Node; Chromium UI smoke and harbour round-trip checks passed with no page errors (mirror targeting, alignment, autopilot, salvage, repair, trade, recruitment, gossip, hotbar, chart). Direct file URLs blocked by test environment; set_content used instead. Windows and low-spec performance remain unverified.
-
----
-
-# Update 02 — Navigation Console
-
-Press **M** or **Star chart** to pause. Select any two visible axes and adjust six hidden-coordinate sliders (all eight also accept numeric entries). Click an arbitrary coordinate or choose a known destination and Set exact site coordinates. Engage autopilot resumes play in 8D navigation, aligns, accelerates, brakes and stops at the target. Escape, manual flight input or Brake cancels guidance. Close restores the previous pause state. The old Visit / Auto tour remain teleporting sightseeing aids.
-
-Save current active-mode orientation or the fixed 8D heading towards the plotted target with a digit plus Ctrl/Shift/Alt. Recall smoothly turns the ship; it does not initiate destination travel. It may switch to the preset's saved control mode; a mode switch stops movement. Local storage is best-effort, session-only when unavailable. Shift+digit recommended because browsers reserve some other chords. The full SO(8) lens frame is not yet bookmarked.
-
-**Verification:** 22/22 core checks and Chromium set_content smoke checks (map, axes, sliders, known location, preset recall, arrival, cancel and pause restore) passed. File URL navigation blocked in test environment; Windows launch and persistent storage across launches remain unverified. Guidance is kinematic with no collision avoidance. See [ROADMAP.md](ROADMAP.md) for the next ten updates.
+Run `RUN_TESTS.bat` for the 45 legacy gameplay checks, 13 observatory checks and 24 launcher/host/input checks. Optional Chromium test: `python game/test_observatory_browser.py`. See `TEST_RESULTS.txt` for actual run results.
 
 ---
 
-# Octonion Spaceflight — The Sevenfold Expanse
+## Retained Update 07 documentation
 
-A dependency-free browser expedition through an eight-coordinate universe. Download the repository ZIP, extract it, and double-click **index.html**. No installation or internet connection is required.
+# Octonion Spaceflight — Update 07: The Expedition Launcher
 
-## First flight
-- Click **Self-test** (expected 27/27).
-- Select Silk Cathedral, then Visit / reset motion and Show: selected site.
-- Rotate the lens, change projection, zoom, or enable Auto tour (destination jumps every 13 seconds).
-- Choose Low detail on older PCs.
+Original launcher version 0.7.0 (retained documentation). Character-first single-player, built on the complete Update 06 source. This release introduces a local launcher and a unified digital input adapter. The older fleet and crew builds are not overwritten or merged. Multiplayer host/join menus are intentionally informational; the network controller service is not a multiplayer game server.
 
-## Controls
-W/S accelerate/decelerate, B brakes. I/K pitch, J/L yaw, U/O roll in quaternion 3D flight. In 8D navigation use A/D, Q/E, Z/C, R/F, G/H, Y/T, V/N for the seven imaginary units. Arrow keys orbit the camera; Space pauses. Choose any of 28 SO(8) planes or a unit-octonion right-multiplication lens.
+## Start on Windows
 
-## Atlas
-3,410 samples and 41 curves: Silk Cathedral (2D corrugated toroidal sheet), Aurora Nursery (3D Gaussian cloud), Fourfold Choir (T4), Pentachoral Bloom (S5), Hexahedral Sanctuary (S6), Sevenfold Crown (S7), and Fano Rosettes (decorative 1D curves).
+1. Extract the entire ZIP to its own writable folder. Do not run from inside the ZIP.
+2. Double-click **START_WINDOWS.bat**. Install Node.js (a supported LTS release; tested with 22.16.0) if the launcher is unavailable. The host uses only Node's built-in modules: no npm install, downloads or dependencies.
+3. The launcher opens at `http://127.0.0.1:8765/`. Keep the terminal open. If it does not open automatically, enter that address into a browser. Select **Single player**.
+4. To stop, close the host with Ctrl+C. If Node is missing the batch opens `game/PLAY.html` instead. You can also open that file yourself for offline keyboard/mouse play without a local host; browser gamepad access from file URLs varies. The standalone game does not have launcher preferences or phone networking.
 
-## Mathematical scope
-3D attitude uses quaternion exponential updates; independent 8D position is additive and heading updates are ordered octonion right multiplications. The lens composes linear orthogonal maps, not regrouped octonion products. Five views: orthogonal, hidden-axis perspective, local hyperslab, quaternionic Hopf S7→S4 followed by a 3-coordinate projection, and stereographic S7→R7→R3. Nonlinear views discard radius and clip near singularities; the linear heading visibility is not a nonlinear Jacobian. Forecast holds controls and current lens fixed for 1.5 seconds; trails retain native coordinates. Projections are lossy and are not collision maps.
+On Linux/macOS run `node host.cjs` and open the displayed URL. To use an alternate launcher port set OCTO_PORT before launching. Phone service defaults to 8766; disable it if another service uses that port. No public-internet hosting is supported. No need to install Python for play.
 
-## Verification and scope
-15/15 browser-core checks passed; Chromium smoke test passed for both modes, controls and projection switching with no JavaScript errors. The test environment blocked file URLs so the HTML was loaded directly with set_content. Windows and low-end performance are not verified. This is a portable browser alternative to the original Python/VPython prototype, not a full integration with it. Ship is a simple wireframe with kinematic motion; no collision, crew, recipe editing, damage or tech tree yet.
+## Launcher
 
-Future work: preserve the Prolog recipe/appearance distinction and connect the original simulation through a documented contract; add richer geometry and station-specific projection instruments.
+| Menu | Current behavior |
+|---|---|
+| Single player | Starts a new Ground to Orbit expedition on Aster |
+| Multiplayer (host) / (join) | Clearly labelled planned features; no game session started |
+| Preferences / options → video | Low / balanced / high raycast resolution and render cadence |
+| Audio | Interface button tones and volume; test sound; no music/engine audio |
+| Client_mods / server_mods | Local JSON metadata catalogue; no executable mod loading |
+| Controllers (options tab) | Raw device discovery, button and axis mapping, deadzone, inversion |
+| Controllers (main menu) | Opt-in phone LAN pairing, device assignment/revocation |
+| Check for update | Reads staged local `updates/` directories and verifies listed file hashes; no internet or installation |
+
+Preferences are browser-local to the launcher origin, loaded when starting an expedition. Using a different browser/port or private window gives a separate preference store. The Launcher button in the game opens a separate tab for administration, not a saved game. Return to the original game tab after adjustments; input/video changes take effect on the next expedition. Use only one running game tab; there is no saved expedition yet.
+
+## Phone controllers
+
+Use only on a trusted private network. Connect phone and PC to the same Wi-Fi/LAN. In launcher Controllers choose Enable LAN controller, open a listed `http://<PC-LAN-IP>:8766/` address on the phone, enter the eight-digit code and pair. Back on PC, assign that device to Player 1, then enter or return to the game. Up to eight paired phones can be registered; just one controls the single-player character at a time. Remove unused devices, or Stop LAN controller when finished. If Windows prompts, permit private networks only. Do not forward ports or enable public access. See [CONTROLLERS](docs/CONTROLLERS.md) and [NETWORK](docs/NETWORK.md).
+
+## First expedition
+
+Original Update 06 gameplay remains: walk WASD to the VTOL ship, E board, walk to the pilot seat, E use, hold Q to launch; later use the scanner and chart to explore. The full original manual is in [game/README.md](game/README.md). No new missiles, realistic collision or multiplayer in this release.
+
+## Documentation
+
+- [Controls and device mapping](docs/CONTROLLERS.md)
+- [Local updates and mod manifests](docs/LOCAL_CONTENT.md)
+- [Controller protocol and security](docs/NETWORK.md)
+- [Architecture and future development](docs/ARCHITECTURE.md)
+- [Test and troubleshooting procedure](docs/TESTING.md)
+- [Original Update 06 game manual](game/README.md)
+- [Measured test output](TEST_RESULTS.txt)
+
+Run **RUN_TESTS.bat** or `node game/test.cjs` and `node test.cjs`. Optional browser harness: `python test_browser.py`; see testing notes for environment limitations. No automatic downloads or executable mods. All code is included. Keep previous releases as backups; this is an offline release and does not modify GitHub.
