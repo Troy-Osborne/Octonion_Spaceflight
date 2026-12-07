@@ -1,0 +1,68 @@
+[
+  {
+    "id": "courtyard",
+    "name": "Marrow Fathom / Courtyard",
+    "triangles": [
+      723,
+      3139,
+      36770
+    ],
+    "source": "ShipForge/examples/marrow_fathom_courtyard_4x/",
+    "stations": 38
+  },
+  {
+    "id": "carousel",
+    "name": "Marrow Fathom / Carousel",
+    "triangles": [
+      1310,
+      5563,
+      36770
+    ],
+    "source": "ShipForge/examples/marrow_fathom_carousel_4x/",
+    "stations": 56
+  },
+  {
+    "id": "outrigger",
+    "name": "Marrow Fathom / Outrigger",
+    "triangles": [
+      502,
+      2289,
+      36782
+    ],
+    "source": "ShipForge/examples/marrow_fathom_outrigger_4x/",
+    "stations": 36
+  },
+  {
+    "id": "double-helix",
+    "name": "Marrow Fathom / Double-Helix",
+    "triangles": [
+      835,
+      4257,
+      36786
+    ],
+    "source": "ShipForge/examples/marrow_fathom_double-helix_4x/",
+    "stations": 54
+  },
+  {
+    "id": "ember_canticle",
+    "name": "Ember Canticle",
+    "triangles": [
+      134,
+      874,
+      6866
+    ],
+    "source": "ships_out/ember_canticle/",
+    "stations": 0
+  },
+  {
+    "id": "corvid_s_tithe",
+    "name": "Corvid's Tithe",
+    "triangles": [
+      83,
+      540,
+      6048
+    ],
+    "source": "ships_out/corvid_s_tithe/",
+    "stations": 0
+  }
+]
