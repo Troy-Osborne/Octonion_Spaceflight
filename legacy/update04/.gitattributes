@@ -1,0 +1,3 @@
+*.html -text
+*.js -text
+fleet-parts/*.part -text
