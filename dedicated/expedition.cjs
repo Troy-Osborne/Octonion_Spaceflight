@@ -33,7 +33,24 @@ function expedition(state, destinations, archive) {
   if(observations.size)void revise();
   state.destinations=publicPorts;
   state.thrustScale=.45;state.steeringScale=.7;state.liftScale=.72;
-  let dock='home', approach=null, rotation=null,launching=false;
+  let dock='home', approach=null, rotation=null,launching=false,tour=null;
+  const Scenic=require('./scenic.js');
+  function approachPort(target,clients){
+    for(const person of clients.values()) board(person);
+    state.aboard=true;state.screen='pilot';state.deck={x:13,y:5};
+    dock=null;launching=false;approach=target;state.route=null;rotation=null;
+  }
+  function stopTour(){tour=null;approach=null;launching=false;state.route=null;state.ship.orbitSpeed=0;state.ship.speed=0;}
+  function nextTour(clients,now){
+    if(!tour)return;
+    if(tour.index>=tour.stops.length){tour=null;return;}
+    const id=tour.stops[tour.index];
+    if(dock===id){if(tour.waitUntil===null)tour.waitUntil=now+12000;
+      if(now>=tour.waitUntil){tour.index++;tour.waitUntil=null;nextTour(clients,now);}
+      return;
+    }
+    if(approach!==id)approachPort(id,clients);
+  }
   function passenger() {return {x:7,y:5,place:'ship',keys:new Set(),at:0};}
   function board(c) {Object.assign(c.avatar,{place:'ship',x:7,y:5});c.avatar.keys.clear();}
   function act(a,c,isPilot,clients) {
@@ -49,17 +66,18 @@ function expedition(state, destinations, archive) {
       }
     }
     if(!isPilot || v.place!=='ship') return;
-    if(a.op==='approach' && a.target!==dock && find(a.target)){
-      // Keep everyone together, including crew surveying the quay.
-      for(const person of clients.values()) board(person);
-      state.aboard=true;state.screen='pilot';state.deck={x:13,y:5};
-      dock=null;launching=false;approach=a.target;state.route=null;
+    if(a.op==='tourStart' && !tour){
+      const stops=Scenic.stops(ports,state.ship.p);
+      if(stops.length){tour={stops,index:0,waitUntil:null};if(dock!==stops[0])approachPort(stops[0],clients);}
     }
+    if(a.op==='tourStop' && tour)stopTour();
+    if(a.op==='approach' && a.target!==dock && find(a.target)){tour=null;approachPort(a.target,clients);}
     if(a.op==='releaseDock' && dock){
+      tour=null;
       for(const person of clients.values()) board(person);
       state.aboard=true;state.screen='pilot';launching=state.ship.phase!=='orbit';dock=null;approach=null;
     }
-    if(a.op==='cancel') {launching=false;approach=null;state.route=null;}
+    if(a.op==='cancel') {if(tour)stopTour();else{launching=false;approach=null;state.route=null;}}
   }
   function step(keys,axis,clients,now) {
     for(const c of clients.values()){
@@ -69,6 +87,7 @@ function expedition(state, destinations, archive) {
       const speed=.072/(Math.hypot(x,y)||1);
       v.x=G.clamp(v.x+x*speed,1,13);v.y=G.clamp(v.y+y*speed,1,9);
     }
+    if(tour){if(keys.size||rotation&&now-rotation.at<=500)stopTour();else nextTour(clients,now);}
     if(dock==='home' && (keys.has('q')||keys.has('w'))){
       for(const c of clients.values()) board(c);
       dock=null;
@@ -108,6 +127,6 @@ function expedition(state, destinations, archive) {
   }
   return {ports,get revision(){return revision;},passenger,act,step,clearRotation(){rotation=null;},rotate(raw,at){
     rotation=raw && [-1,0,1,2].includes(raw.i) && [3,4,5,6,7].includes(raw.j) && [-1,1].includes(raw.sign)?{i:raw.i,j:raw.j,sign:raw.sign,at}:null;
-  },status(){return {dock,approach,launching};}};
+  },status(){return {dock,approach,launching,tour:tour?{stops:tour.stops.slice(),index:tour.index,waiting:tour.waitUntil!==null}:null};}};
 }
 module.exports={expedition};

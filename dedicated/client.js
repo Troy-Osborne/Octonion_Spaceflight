@@ -4,22 +4,32 @@ window.DedicatedFlight = function connectFlight(state, changed) {
   panel.className = 'card';
   panel.innerHTML = `<strong>Shared flight</strong> <span role="status"></span>
     <button id="resumeFlight" hidden>Rejoin flight</button>
-    <div id="captainTools" hidden><button id="inviteCrew">Copy crew link</button>
+    <div id="captainTools" hidden><button id="inviteCrew">Copy crew link</button><button id="inviteScenic">Copy scenic link</button>
     <select aria-label="Pilot seat" id="pilotSeat"></select><button id="giveHelm">Assign pilot</button></div>
+    <div id="voyageTools" hidden><button id="startVoyage">Start scenic cruise</button><button id="stopVoyage" hidden>Stop cruise</button><small id="voyageStatus"></small></div>
+    <button id="scenicToggle">Passenger window</button>
+    <div id="scenicTools" hidden><strong>Passenger window</strong> <span id="scenicPosition"></span>
+    <label>View <select id="scenicDirection"><option value="forward">Forward</option><option value="port">Port</option><option value="starboard">Starboard</option><option value="up">Above</option><option value="aft">Aft</option></select></label>
+    <label>Lens <select id="scenicLens"><option value="survey">Survey</option><option value="slice">Local slice</option><option value="spectrum">Ana–kata</option></select></label>
+    <button id="scenicFull">Full screen</button><button id="scenicPhoto">Save view</button>
+    <small>Private camera · shared journey · no flight input</small></div>
 `;
   document.querySelector('header').after(panel);
   const status = panel.querySelector('[role=status]');
-  const key = location.hash.slice(1) || sessionStorage.getItem('flightKey');
+  const parsed=Scenic.parse(location.hash,sessionStorage.getItem('flightKey')||'');
+  const key=parsed.key;
+  let scenic=location.hash?parsed.scenic:sessionStorage.getItem('flightScenic')==='1';
   if (location.hash) {
     if (key !== sessionStorage.getItem('flightKey')) sessionStorage.removeItem('flightSession');
     sessionStorage.setItem('flightKey',key);
+    sessionStorage.setItem('flightScenic',scenic?'1':'0');
     history.replaceState(null,'',location.pathname);
   }
   let session = sessionStorage.getItem('flightSession'), seq = Date.now(), pilot = false;
   let invite, seatSignature='', latestKeys=[], axis=3, actions=[], pending=false;
   let lastSample=0;
   const held=new Map(), taps=new Set();
-  const enqueue = (op, extra={}) => {if(actions.length<16) actions.push({op,...extra});};
+  const enqueue = (op, extra={}) => {if(!scenic&&actions.length<16) actions.push({op,...extra});};
   const command = (op, extra) => {if(pilot) enqueue(op, extra);};
   async function post(path,data) {
     const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',
@@ -35,11 +45,30 @@ window.DedicatedFlight = function connectFlight(state, changed) {
   const cinema=FlightCinema(panel,state);
   const seat=panel.querySelector('#pilotSeat');
   panel.querySelector('#giveHelm').onclick=()=>enqueue('seat',{target:seat.value});
-  panel.querySelector('#inviteCrew').onclick=async()=>{
-    const link=location.origin+'/#'+invite;
-    try {await navigator.clipboard.writeText(link); status.textContent='Crew link copied';}
-    catch {prompt('Copy this crew link',link);}
-  };
+  async function copyInvite(mode){if(!invite)return;
+    const link=Scenic.link(location.origin,invite,mode);
+    try {await navigator.clipboard.writeText(link); status.textContent=mode?'Scenic link copied':'Crew link copied';}
+    catch {prompt('Copy this invitation',link);}
+  }
+  panel.querySelector('#inviteCrew').onclick=()=>copyInvite(false);
+  panel.querySelector('#inviteScenic').onclick=()=>copyInvite(true);
+  const scenicTools=panel.querySelector('#scenicTools'),toggle=panel.querySelector('#scenicToggle');
+  function setScenic(value){
+    scenic=value;clear();actions=[];sessionStorage.setItem('flightScenic',scenic?'1':'0');
+    document.body.classList.toggle('scenicMode',scenic);scenicTools.hidden=!scenic;
+    toggle.textContent=scenic?'Crew controls':'Passenger window';
+    controls.suppress(scenic);
+  }
+  toggle.onclick=()=>setScenic(!scenic);
+  panel.querySelector('#startVoyage').onclick=()=>{if(pilot&&confirm('Start the three-stop scenic cruise? The ship will launch and pause at each berth.'))enqueue('tourStart');};
+  panel.querySelector('#stopVoyage').onclick=()=>enqueue('tourStop');
+  panel.querySelector('#scenicFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{});};
+  panel.querySelector('#scenicPhoto').onclick=()=>{const canvas=document.getElementById('canvas');canvas.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='octonion-view.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);},'image/png');};
+  function scenicView(){
+    const [yaw,pitch]=({forward:[0,0],port:[-Math.PI/2,0],starboard:[Math.PI/2,0],up:[0,Math.PI/2-.05],aft:[Math.PI,0]})[panel.querySelector('#scenicDirection').value]||[0,0];
+    return {mode:panel.querySelector('#scenicLens').value,yaw,pitch,width:1,offset:2.2};
+  }
+  setScenic(scenic);
   function apply(r) {
     const s=state(), selected=s.selected;
     for (const record of Object.values(r.world.radar)) {
@@ -55,6 +84,14 @@ window.DedicatedFlight = function connectFlight(state, changed) {
     cinema.sample(s,controls.ports());
     panel.querySelector('#captainTools').hidden=!r.invite;
     invite=r.invite;
+    panel.querySelector('#voyageTools').hidden=!pilot||scenic;
+    panel.querySelector('#startVoyage').disabled=!!r.tour;
+    panel.querySelector('#stopVoyage').hidden=!r.tour;
+    const names=new Map(controls.ports().map(p=>[p.id,p.name]));
+    const destination=r.approach?names.get(r.approach):r.dock?names.get(r.dock):'Free flight';
+    const description=r.tour?'Cruise '+(r.tour.index+1)+'/'+r.tour.stops.length+' · '+(r.tour.waiting?'Visiting ':'Towards ')+(names.get(r.tour.stops[r.tour.index])||'destination'):destination;
+    panel.querySelector('#voyageStatus').textContent=description;
+    panel.querySelector('#scenicPosition').textContent=description+' · '+r.world.ship.phase;
     if (r.seats && JSON.stringify(r.seats)!==seatSignature) {
       seatSignature=JSON.stringify(r.seats);
       seat.replaceChildren(...r.seats.map(v=>new Option(v.host?'Captain':'Crew '+v.label,v.label,false,v.active)));
@@ -72,9 +109,9 @@ window.DedicatedFlight = function connectFlight(state, changed) {
         ({id:session}=await post('/join',{key}));
         sessionStorage.setItem('flightSession',session);
       }
-      const keys=document.hidden||performance.now()-lastSample>350?[]:[...new Set([...latestKeys,...held.values(),...taps])];
+      const keys=scenic||document.hidden||performance.now()-lastSample>350?[]:[...new Set([...latestKeys,...held.values(),...taps])];
       taps.clear();
-      apply(await post('/flight',{seq:++seq,keys,axis,...controls.input(),actions:actions.splice(0)}));
+      apply(await post('/flight',{seq:++seq,keys,axis,...controls.input(),scenic,actions:scenic?[]:actions.splice(0)}));
       delay=Math.max(18,90-(performance.now()-sent));
     } catch(e) {
       clear(); pilot=false; actions=[]; controls.disconnect();
@@ -105,10 +142,10 @@ window.DedicatedFlight = function connectFlight(state, changed) {
   Observatory.unmark=(s,id)=>{command('unmark',{id});return pilot && unmark(s,id);};
   document.getElementById('reset').hidden=true;
   setTimeout(poll,0);
-  return {command, deckVisible:controls.deckVisible, sample(keys,hidden,suppressed,view) {
-    controls.suppress(suppressed);cinema.view(view);
-    latestKeys=suppressed?[]:[...keys];
-    if(suppressed){held.clear();taps.clear();}
+  return {command,scenic:()=>scenic,scenicView, deckVisible:controls.deckVisible, sample(keys,hidden,suppressed,view) {
+    controls.suppress(suppressed||scenic);cinema.view(view);
+    latestKeys=suppressed||scenic?[]:[...keys];
+    if(suppressed||scenic){held.clear();taps.clear();}
     axis=hidden;lastSample=performance.now();
   }};
 };

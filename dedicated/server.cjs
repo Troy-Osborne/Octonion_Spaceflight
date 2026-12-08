@@ -63,16 +63,17 @@ function createFlight({hostKey, clock = Date.now, seed=process.env.OCTO_UNIVERSE
       throw fail(400, 'Invalid controls');
     c.seq = b.seq;
     c.seen = clock();
+    const scenic=b.scenic===true;
     const personal=b.walk===true || c.avatar.place!=='ship';
-    c.avatar.keys=new Set(personal?b.keys.filter(k=>motion.has(k)):[]);
+    c.avatar.keys=new Set(personal&&!scenic?b.keys.filter(k=>motion.has(k)):[]);
     c.avatar.at=clock();
     if (id === pilot) {
-      expedition.rotate(personal?null:b.rotation,clock());
-      keys = new Set(personal?[]:b.keys.filter(k => motion.has(k)));
+      expedition.rotate(personal||scenic?null:b.rotation,clock());
+      keys = new Set(personal||scenic?[]:b.keys.filter(k => motion.has(k)));
       inputAt = clock();
       if (Number.isInteger(b.axis) && b.axis >= 3 && b.axis <= 7) axis = b.axis;
     }
-    for (const a of b.actions) {
+    for (const a of scenic?[]:b.actions) {
       if (!a || typeof a !== 'object') continue;
       expedition.act(a,c,id===pilot,clients);
       if (a.op === 'seat' && c.captain) {
@@ -118,7 +119,7 @@ function createFlight({hostKey, clock = Date.now, seed=process.env.OCTO_UNIVERSE
 function createServer(options) {
   const flight = createFlight(options);
   const template = fs.readFileSync(path.join(root,'game/PLAY.html'),'utf8');
-  const html = template.replace('</head>','<link rel="stylesheet" href="/crew.css"><script src="/cinema.js"></script><script src="/deck.js"></script><script src="/flight.js"></script></head>');
+  const html = template.replace('</head>','<link rel="stylesheet" href="/crew.css"><script src="/cinema.js"></script><script src="/deck.js"></script><script src="/scenic.js"></script><script src="/flight.js"></script></head>');
   let last = performance.now(), acc = 0;
   const timer = setInterval(()=>{
     const now = performance.now();
@@ -135,7 +136,7 @@ function createServer(options) {
     try {
       if (req.method==='GET') {
         if (req.url==='/') return reply(200,'text/html; charset=utf-8',html);
-        const assets=new Map([['/deck.js','deck.js'],['/cinema.js','cinema.js'],['/crew.css','crew.css']]);
+        const assets=new Map([['/deck.js','deck.js'],['/scenic.js','scenic.js'],['/cinema.js','cinema.js'],['/crew.css','crew.css']]);
         if (assets.has(req.url)) return reply(200,req.url.endsWith('.css')?'text/css':'text/javascript',fs.readFileSync(path.join(__dirname,assets.get(req.url))));
         if (req.url==='/flight.js') return reply(200,'text/javascript',fs.readFileSync(path.join(__dirname,'client.js')));
         if (req.url==='/fleet.js') return fleet(res);
