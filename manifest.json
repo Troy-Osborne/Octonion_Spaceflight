@@ -1,6 +1,6 @@
 {
   "game": "octonion-spaceflight",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "files": [
     {
       "path": ".dockerignore",
@@ -28,7 +28,7 @@
     },
     {
       "path": "dedicated/client.js",
-      "sha256": "c32455b1ecbe95b54d3ab8850bfed55f4fbd2c4af8dfe5277622ab5872b8cf68"
+      "sha256": "2dd9829d5237399224305d90b899daa67720660fd08406e9e63c1056e28696fb"
     },
     {
       "path": "dedicated/compose.yaml",
@@ -36,7 +36,7 @@
     },
     {
       "path": "dedicated/crew.css",
-      "sha256": "0fdbf6713356390698daac828386954f71163d8c82d945f69e40a39b24aa1306"
+      "sha256": "71c00ad2ed52d605567cbf51eaf1a5559c425a832a13715287db0238c1a1963d"
     },
     {
       "path": "dedicated/deck.js",
@@ -48,19 +48,27 @@
     },
     {
       "path": "dedicated/expedition.cjs",
-      "sha256": "64b75d6ca7ef84fef92737ad891318396ef1efa19508552daee764e852ff226c"
+      "sha256": "57a08cd49ab2bfb34e0eca322d726fd993b8c77032d8cd075f2506f5805823d1"
     },
     {
       "path": "dedicated/README.md",
-      "sha256": "20d9b9ce1b56fd422ef071b5c061ee57bd9d7115d6b06926dc1e01eae347cd5a"
+      "sha256": "b7edf0649fea81ca002246c3243fb4862c74d0b34e8fe3dbff69aa37b76c6671"
+    },
+    {
+      "path": "dedicated/scenic.js",
+      "sha256": "bc2c8f5c81c8da7f828a8c8073641c8eb636331fceb8cd5831b9181db404305e"
     },
     {
       "path": "dedicated/server.cjs",
-      "sha256": "b734bf74aab6df3c93d071b70d4145e56e807c6aaa34f39e52812517dd115734"
+      "sha256": "4a0da912fad9fc68567ac480c50575e224b8f7d0fdbd0bb94af62eae41fe6c7d"
     },
     {
       "path": "dedicated/start.sh",
-      "sha256": "4160f86447daadfafe8e8caa0cf5d7ac1c77dce3d1bedd22766d027818054e5e"
+      "sha256": "38c8acc7e65d7f52bc08ca7da758f9881fba0ceee4ef5a6843c442df0ad8f243"
+    },
+    {
+      "path": "dedicated/test_scenic.cjs",
+      "sha256": "9c31cd513d6ef54502a25cee3f10dd13b9e7ad165f5eb701dac3d148e6df58cf"
     },
     {
       "path": "dedicated/test.cjs",
@@ -176,7 +184,7 @@
     },
     {
       "path": "game/PLAY.html",
-      "sha256": "1b4f31f54f33b9da49b933b4214bb712783b36fb046d2c1fa2d3de6d2179d58b"
+      "sha256": "86607906326206d62b2da3aec8a6d64792c1117b50c53234fbb9b9a9fdbd03fb"
     },
     {
       "path": "game/README.md",
@@ -244,11 +252,11 @@
     },
     {
       "path": "game/ui.js",
-      "sha256": "3f6e9b4b387ab7d2eab770325db668d037064c39fd624bc368d8498c8e0937ab"
+      "sha256": "ab03e19e8b6eb0fac524334849f960e70afbcdd58b16aca1fb32560498a9d50f"
     },
     {
       "path": "host.cjs",
-      "sha256": "a65229ef88013cd2f869fc2e7ed159765b57876126d2d6e6d9bba66e026556ec"
+      "sha256": "a29381878efe6454796a85738707d71a13c81c00aabbdf78be7ec16eaaee983e"
     },
     {
       "path": "input.js",
@@ -260,11 +268,11 @@
     },
     {
       "path": "INSTALL_WINDOWS.ps1",
-      "sha256": "e0b5cfc20146ac7b46722a9c8137d12c21110e25c2a0c6a03eff9e347afba77d"
+      "sha256": "cdd233123a76759653a2ffb2994cacf2d70e4609c031053a554c581e0349083e"
     },
     {
       "path": "launcher.html",
-      "sha256": "fc636ea2e865bc9aef743132609261495ec2ae04911762a0584d6ed33f0db635"
+      "sha256": "317535c69192e5ef686196a7526a1e915731ed63ad99cf388e92124bac0ea391"
     },
     {
       "path": "phone.html",
@@ -272,7 +280,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "0746b1a58b56d3c9f87ab86000012fbf33e2c46214fa0cc84069662f8f08f1ed"
+      "sha256": "dfbe1a685a7d523f2b56c5c4130104199bdf9623751bb3707234b5f4fed48f4c"
     },
     {
       "path": "RUN_TESTS.bat",
@@ -292,7 +300,7 @@
     },
     {
       "path": "TEST_RESULTS.txt",
-      "sha256": "d97c124ca145af48178656e696e39aad1a06f6780ed762858f0bfe369e90f357"
+      "sha256": "e659926d2cc8d2ca1e321a08a09ad24d23f9001e2edf78341a239b8c2e3a7013"
     },
     {
       "path": "test.cjs",
