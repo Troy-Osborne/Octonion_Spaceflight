@@ -1,0 +1,14 @@
+(function(root){'use strict';
+const F=typeof module!=='undefined'?require('./flight-core.js'):root.Flight;
+const {add,sub,mul,dot,norm,unit}=F, TAU=2*Math.PI;
+const basis=i=>Array.from({length:8},(_,j)=>+(i===j));
+function random(seed){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
+const station=[-5,1,1,0,0,0,0,0];
+const routes=[['Patrol One','patrol',1.25,.31,0,'#85f0cd'],['Patrol Two','patrol',1.5,.25,2.7,'#85f0cd'],['Mercury Freight','freighter',2.25,.13,.7,'#edc17f'],['Aster Shuttle','shuttle',1.05,.43,4,'#b7dfff'],['Surveyor Nacre','research',2.8,.11,1.8,'#c5a2ff'],['Cinder Salvager','salvager',2.7,.17,5.1,'#e6a586']];
+function traffic(tick){const t=tick/60;return routes.map(([name,role,r,w,phase,color],i)=>{let a=phase+w*t,hidden=role==='research'?.65:0;return {id:'traffic-'+i,name,kind:'vessel',role,color,r:.09,p:add(station,[r*Math.cos(a),r*Math.sin(a),.18*Math.sin(a*2+i),hidden*Math.sin(a),0,0,0,0]),h:unit([-r*w*Math.sin(a),r*w*Math.cos(a),.36*w*Math.cos(a*2+i),hidden*w*Math.cos(a),0,0,0,0])}})}
+function landscape(){let rand=random(8027),dust=[],debris=[],curves=[];for(let i=0;i<1300;i++){let a=rand()*TAU,b=rand()*TAU,r=.35+rand()*1.8;dust.push({p:add([-5.8,-.7,1.5,.7,0,0,0,0],[r*Math.cos(a),r*Math.sin(a),.75*Math.sin(b),.85*Math.sin(a+b),.35*Math.cos(b),0,0,0]),color:i%3?'#77bce8':'#c9a4ff',a:.18+rand()*.6})}for(let i=0;i<65;i++){let a=rand()*TAU,r=.4+rand()*1.35;debris.push({p:add([-3.7,-2.4,1.1,0,0,0,0,0],[r*Math.cos(a),r*Math.sin(a),.6*(rand()-.5),.6*(rand()-.5),0,0,0,0]),size:.025+rand()*.08,spin:rand()*TAU})}for(let k=0;k<10;k++){let pts=[];for(let i=0;i<=100;i++){let t=i*TAU/100,v=k*TAU/10;pts.push(add([-4.3,2.7,2.3,1.1,0,0,0,0],[(1.1+.3*Math.cos(v))*Math.cos(t),(1.1+.3*Math.cos(v))*Math.sin(t),.4*Math.sin(v),.65*Math.sin(2*t+v),.55*Math.cos(3*t-v),.35*Math.sin(t-v),0,0]))}curves.push({pts,color:k%2?'#a681ed':'#72e1e0'})}return {dust,debris,curves}}
+const scenery=landscape();
+function project(p,ship,opts={}){const delta=sub(p,ship.p),f=ship.frame,c=f.map(x=>dot(x,delta)),hidden=norm(c.slice(3)),limit=opts.width||1;if(opts.mode==='slice'&&hidden>limit)return null;let x=c[0],y=c[1],z=c[2],a=opts.yaw||0,b=opts.pitch||0;[x,y]=[x*Math.cos(a)+y*Math.sin(a),-x*Math.sin(a)+y*Math.cos(a)];[x,z]=[x*Math.cos(b)+z*Math.sin(b),-x*Math.sin(b)+z*Math.cos(b)];let depth=x+(opts.offset??3);if(depth<=.12)return null;let scale=(opts.focal||370)/depth;return {x:(opts.cx||480)+y*scale,y:(opts.cy||300)-z*scale,depth,scale,hidden,ana:c[3],alpha:opts.mode==='slice'?1:Math.max(.12,1/(1+hidden*.45))}}
+function trafficTrail(o,tick,n=10){return Array.from({length:n},(_,i)=>traffic(Math.max(0,tick-(n-1-i)*10)).find(x=>x.id===o.id).p)}
+const api={traffic,scenery,landscape,project,trafficTrail,basis};if(typeof module!=='undefined')module.exports=api;else root.Living=api;
+})(globalThis);

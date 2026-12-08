@@ -1,3 +1,5 @@
+Update 09A: 45/45 gameplay + 13/13 observatory + 9/9 living universe + 24/24 launcher and host = 91/91 automated checks passed. Chromium browser smoke checks passed for the living scene and the original observatory journey (HTML set_content). Windows, physical controllers and performance are not verified.
+
 PASS legacy octonion norm
 PASS legacy non-associativity
 PASS legacy quaternion rotation

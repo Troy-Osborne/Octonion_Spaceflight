@@ -1,3 +1,7 @@
+# Update 09A — Living Dimensions
+
+See [Living Dimensions](../docs/LIVING_DIMENSIONS.md) for the restored immersive orbital renderer, new traffic, projections and controls. The previous guide below still applies.
+
 # Update 08 game notes
 
 See ../docs/OBSERVATORY.md and ../docs/CONTACT_CONTRACT.md for the new optional instruments and radar. Run RUN_TESTS.bat for gameplay and observatory checks. The following is the retained Update 06 gameplay guide.

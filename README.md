@@ -1,4 +1,8 @@
-> **Repository status:** Update 08 (v0.8.0) is the current playable release. Earlier offline-release wording below is historical. See [ROADMAP.md](ROADMAP.md) for the Living Dimensions plan and [legacy/README.md](legacy/README.md) for preserved prototypes.
+> **Repository status:** Update 09A (v0.9.0) is the current playable release. Earlier offline-release wording below is historical. See [Living Dimensions](docs/LIVING_DIMENSIONS.md) for immersive flight, procedural scenery and moving traffic, [ROADMAP.md](ROADMAP.md) for the programme and [legacy/README.md](legacy/README.md) for preserved prototypes.
+
+# Update 09A — Living Dimensions
+
+Open `game/PLAY.html` or use `START_WINDOWS.bat` and select Single player. Reach orbit from Aster to see the restored ship-relative perspective, moving patrols and other vessels, debris, nebular dust and original dimensional manifolds. Switch between survey, local slice, ana–kata spectrum and classic grid. Choose plane or octonion steering, and expand advanced camera controls as needed. The star chart and digital observatory remain available. See the guide above for controls, math, limitations and tests.
 
 # Update 08 — Shared Observatory (0.8.0)
 

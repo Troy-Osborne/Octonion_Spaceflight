@@ -1,6 +1,6 @@
 {
   "game": "octonion-spaceflight",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "files": [
     {
       "path": "START_WINDOWS.bat",
@@ -8,15 +8,15 @@
     },
     {
       "path": "RUN_TESTS.bat",
-      "sha256": "23bf2018700fa7d30ab8ceb14a60f2d89b5a7de9edf952e5b9a162f468436d4f"
+      "sha256": "d83819dfbf58e4d39f831614ee91414b009ef10d44d1f2c8b71daba407dd17af"
     },
     {
       "path": "launcher.html",
-      "sha256": "e98eca27bc8f6b355e20b0d3a9a76d345391e1ffa7d12a04fcdbf6ab99aa4ab8"
+      "sha256": "49fdad5b0b1ea3e404b5ce2a84ddedd8629f38940872d2cde3a429a7580cc2db"
     },
     {
       "path": "host.cjs",
-      "sha256": "bfa1325f0c1ca659d6cd5a03241fb26342a3bad855969dd99169f4364f11c827"
+      "sha256": "5117bed92d1af3b7ad05e070e6212eb58cbc1096db46993e458c2421addd1953"
     },
     {
       "path": "input.js",
@@ -28,27 +28,27 @@
     },
     {
       "path": "game/PLAY.html",
-      "sha256": "5bf3fb01decb093b9e91c6d987ee945510f2b50076e0584525657f93f33a3e06"
+      "sha256": "b13da6ee9495862d8a128c33316e8cc35bcd27305f9e0431e3f4f6dc64391712"
     },
     {
       "path": "game/core.js",
-      "sha256": "f633c014c35133c4bf2f3943086453d0a6ff6425194cfcb6dc6fe150184224aa"
+      "sha256": "6c931d2a9105dcb22e69e430d8fd07f7f281d5e47feb2cd4864b2ccb8ea73172"
     },
     {
       "path": "game/observatory.js",
-      "sha256": "3b1aec1ddf27bf6a1d304fd44d35a3c8d34feb5b245882c72c5bfb19f586c303"
+      "sha256": "899b56b23e3a5adbd0aad638fe965c4732f486b46f2d09157e50bf0efb5ddb21"
     },
     {
       "path": "game/observatory-ui.js",
-      "sha256": "46cf55f0be65d319a8abecff689f40456cd60ecbf6099511308addca53ef7c45"
+      "sha256": "c64a931389af9b92485af586b185c6cd49aebb92c62e3fca6593a43efc7463ba"
     },
     {
       "path": "game/ui.js",
-      "sha256": "e5bf5a1ec2f54b7327318c62dea8e3675a2933c8f207b7d3cc012a45c50c880e"
+      "sha256": "adaa40aed93fa29cae4a43b2e4a593a2955a96285ea84a53024a3dc3c80cf715"
     },
     {
       "path": "game/flight-core.js",
-      "sha256": "a8e4a14e688ee5d85691dca3d1ed05d962a41670b8d3524c36d2efcafea945c3"
+      "sha256": "b0962eabe9eab80a40ee1599249b8fc1ebc1b9ea5a74c53c3b9e59673fb8f8fd"
     },
     {
       "path": "game/input.js",
@@ -56,11 +56,11 @@
     },
     {
       "path": "game/shell.html",
-      "sha256": "3e2adb217654bd0373266f8e22b0e8588a8b65130e9e32781f89e320d03efcee"
+      "sha256": "545288135669a57fcf775b695e63b3f879f5311acfdb9cfe3806bfacfbca251d"
     },
     {
       "path": "game/bundle.py",
-      "sha256": "d6d012e59d4a207d532a25aef61cf685aa51c65d87706814c7f1f1fca1baf6e5"
+      "sha256": "64a4cf6432fe9f945110a137a5e1c7c066b83cd305240fb6520a8f2c1860acd9"
     },
     {
       "path": "game/test.cjs",
@@ -76,11 +76,11 @@
     },
     {
       "path": "test.cjs",
-      "sha256": "8b55482546bf88b6619f5dd0a2024ada4c2ac80fa5a93243874771a725e87f14"
+      "sha256": "4b2246e91d570a58279e92488d42e1c7388b2b6c1ab9fa8cdebee47fc335e610"
     },
     {
       "path": "README.md",
-      "sha256": "29a4ee0681a8c5f8bfac4249d175acfe0bf145b924b1c2ba99c607a3688d5f5f"
+      "sha256": "83278ace63fec6e91c721287a588c8749e2a42e00ce99390df63766619e88e1f"
     },
     {
       "path": "docs/OBSERVATORY.md",
@@ -97,6 +97,26 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "sha256": "4598c93ebcb18fad8253a4143c230a2084e0565c2276d8949f43207dc63f7301"
+    },
+    {
+      "path": "game/living.js",
+      "sha256": "17a9aada1f129f924856e1bfa407389065395cfddfc8058c85f44d53eafac003"
+    },
+    {
+      "path": "game/living-ui.js",
+      "sha256": "bab1d085dbfb80a01305069c3b779532e120895178ddedf3769119621a6bf127"
+    },
+    {
+      "path": "game/test_living.cjs",
+      "sha256": "d95eabf1ec31c7d0ab7bd86b35bcecb965e59ea2f51dabf8c95420c0988a2273"
+    },
+    {
+      "path": "game/test_living_browser.py",
+      "sha256": "7dccb51ec8d24d2de49eaf501d1c403a534d0ce390e3ecbb3387af2ab167cbbb"
+    },
+    {
+      "path": "docs/LIVING_DIMENSIONS.md",
+      "sha256": "89a2303d2e70df325d7c7ca9b81db657ac374cc1fd32b97edee395aa61a3bbeb"
     }
   ]
 }

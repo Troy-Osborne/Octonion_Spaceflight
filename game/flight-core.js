@@ -44,4 +44,4 @@ function embeddedFrame(t){return [0,1,2].map(i=>{let v=zero(8);v[i]=1;rotate(v,0
 function evaEligible(docked,crew,allied){return !!docked&&crew>0&&allied}
 function evaProgress(current,crew){return Math.min(100,current+Math.min(40,15+5*crew))}
 
-const Flight={fresh,advance,courseStep,sites,ports,universe,unit,sub,add,mul,norm,dot,rotate,selftest};if(typeof module!=='undefined')module.exports=Flight;else globalThis.Flight=Flight;
+const Flight={om,ou,fresh,advance,courseStep,sites,ports,universe,unit,sub,add,mul,norm,dot,rotate,selftest};if(typeof module!=='undefined')module.exports=Flight;else globalThis.Flight=Flight;

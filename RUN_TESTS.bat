@@ -4,6 +4,8 @@ node game\test.cjs
 if errorlevel 1 goto failed
 node game\test_observatory.cjs
 if errorlevel 1 goto failed
+node game\test_living.cjs
+if errorlevel 1 goto failed
 node test.cjs
 if errorlevel 1 goto failed
 echo ALL CORE AND HOST TESTS PASSED
