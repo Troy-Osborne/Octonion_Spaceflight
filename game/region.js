@@ -43,6 +43,14 @@ function toggleRover(s){if(!s.region||s.aboard||s.ship.phase!=='landed')return f
 function closest(w,p){return w.sites.reduce((a,b)=>distance(a,p)<=distance(b,p)?a:b)}
 function clearLanding(w,x,y){const t=sample(w,x,y);return t.height!==null&&['outpost','settlement','runway','road'].includes(t.kind)}
 function approach(site,planet,scale,alt){return planet.map((v,i)=>v+(i===0?site.pad.x*scale:i===1?site.pad.y*scale:i===2?alt*scale:0))}
-const api={bounds,presets,profile,create,world,sample,ground,runwayAt,toggleRover,closest,clearLanding,approach,distance,noise};
+// Modular orbital structures: rings, ribs and bridges have native coordinates.
+// Beacons are navigation references, not full geometry colliders.
+const structures=[{id:'orbital-spindle',name:'Meridian orbital spindle',p:[-4,1.8,1.8,.5,0,0,0,0],color:'#8de0e5',radius:1.1,axes:[1,2,3],rings:7},{id:'orbital-lattice',name:'Lumen cross-dimensional shipyard',p:[-1,-2,1,2,1,0,0,0],color:'#f0bd80',radius:1.45,axes:[2,4,5],rings:9},{id:'orbital-reef',name:'Reedwater orbital conservatory',p:[-6,-3,2,0,2,1,0,0],color:'#a2dfaa',radius:1.2,axes:[1,3,6],rings:6}].map(spec=>{
+ const points=[],edges=[],n=24,[a,b,c]=spec.axes;
+ for(let j=0;j<spec.rings;j++)for(let i=0;i<n;i++){let p=spec.p.slice(),t=i*Math.PI*2/n,r=spec.radius*(.72+.28*Math.sin(Math.PI*j/(spec.rings-1)));p[a]+=Math.cos(t)*r;p[b]+=Math.sin(t)*r;p[c]+=(j/(spec.rings-1)-.5)*spec.radius*2;points.push(p);edges.push([j*n+i,j*n+(i+1)%n]);if(j)edges.push([(j-1)*n+i,j*n+i]);if(j&&i%4===0)edges.push([(j-1)*n+i,j*n+(i+1)%n]);}
+ return {...spec,points,edges,beacon:{id:spec.id,name:spec.name,p:spec.p.slice(),r:.16,color:spec.color,kind:'landmark'}}
+});
+function contacts(region,planet,scale,alt){return world(region).sites.map(s=>({id:'airport-'+s.id,name:s.name+' approach',p:approach(s,planet,scale,alt),r:.08,color:'#83d7c3',kind:'approach'})).concat(structures.map(s=>s.beacon))}
+const api={structures,contacts,bounds,presets,profile,create,world,sample,ground,runwayAt,toggleRover,closest,clearLanding,approach,distance,noise};
 if(typeof module!=='undefined')module.exports=api;else root.Region=api;
 })(globalThis);
