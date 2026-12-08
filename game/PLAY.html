@@ -93,10 +93,68 @@ function edgeIndices(edges,budget){const n=Math.min(edges.length,Math.max(0,Math
 const api={forms,contacts,cube,roots,fibres,braid,lattice,hopfFibre,edgeIndices,orient};if(typeof module!=='undefined')module.exports=api;else root.GeometryAtlas=api;
 })(globalThis);
 
+/* Deterministic Aster surface landscape. No DOM, no network, no code from recipes. */
+(function(root){'use strict';
+const bounds={left:-64,right:128,top:-48,bottom:96};
+const presets={balanced:{wetness:.46,density:3},wetland:{wetness:.65,density:2},industrial:{wetness:.28,density:4}};
+const kinds=['balanced','wetland','industrial'];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function profile(raw={}){const preset=kinds.includes(raw.preset)?raw.preset:'balanced';return {version:1,seed:Number.isSafeInteger(raw.seed)&&raw.seed>=0&&raw.seed<=999999999?raw.seed:74021,preset,wetness:Number.isFinite(raw.wetness)?clamp(raw.wetness,.2,.72):presets[preset].wetness,density:Number.isInteger(raw.density)?clamp(raw.density,1,5):presets[preset].density}}
+function create(raw){return {profile:profile(raw),rover:{x:19,y:17},driving:false}}
+function noise(x,y,seed){let n=(Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(seed,1274126177))|0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295}
+function smooth(x,y,seed,scale){let a=x/scale,b=y/scale,i=Math.floor(a),j=Math.floor(b),u=a-i,v=b-j;u=u*u*(3-2*u);v=v*v*(3-2*v);return (1-v)*((1-u)*noise(i,j,seed)+u*noise(i+1,j,seed))+v*((1-u)*noise(i,j+1,seed)+u*noise(i+1,j+1,seed))}
+const home={id:'aster',name:'Aster Outpost',x:16,y:17,pad:{x:9,y:15},runway:{x:8,y:10,left:2,right:30,top:8.4,bottom:11.6},kind:'outpost'};
+const cache=new Map();
+function world(region){let p=profile(region.profile),key=JSON.stringify(p);if(cache.has(key))return cache.get(key);
+ const sites=[home];for(let [i,[id,name,x,y,kind]] of [['reed','Reedwater Reserve',-33,42,'wetland'],['meridian','Meridian Aerodrome',82,22,'airport'],['lumen','Lumen Works',68,73,'industrial'],['ridge','Silver Ridge Observatory',-29,-24,'research']].entries()){
+  x+=Math.floor(noise(i,8,p.seed)*9)-4;y+=Math.floor(noise(i,9,p.seed)*9)-4;
+  const buildings=[];for(let j=0;j<p.density;j++)buildings.push({x:x-13+j*6,y:y+9,w:4,h:3,kind:j===0?kind:'habitat',hgt:1+Math.floor(noise(i,j,p.seed)*3)});
+  sites.push({id,name,x,y,kind,pad:{x:x-7,y:y+3},runway:{x:x>32?x+9:x-9,y:y-6,left:x-15,right:x+15,top:y-8,bottom:y-4,yaw:x>32?Math.PI:0},buildings});
+ }
+ const roads=sites.slice(1).flatMap(s=>[{a:{x:16,y:17},b:{x:s.x,y:s.y},width:1.8},{a:{x:s.x,y:s.y},b:s.pad,width:1.6},{a:{x:s.x,y:s.y},b:{x:s.runway.x,y:s.runway.y},width:1.8}]);
+ const w={profile:p,sites,roads};if(cache.size>=8)cache.delete(cache.keys().next().value);cache.set(key,w);return w
+}
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function segment(x,y,a,b){let dx=b.x-a.x,dy=b.y-a.y,t=clamp(((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(x-a.x-t*dx,y-a.y-t*dy)}
+function runwayAt(w,x,y){return w.sites.find(s=>x>=s.runway.left&&x<=s.runway.right&&y>=s.runway.top&&y<=s.runway.bottom)||null}
+function sample(w,x,y){
+ if(x<bounds.left||x>bounds.right||y<bounds.top||y>bounds.bottom)return {kind:'edge',height:null};
+ // Original outpost and its stairs are handled by the existing game terrain.
+ if(x>=.5&&x<=31.5&&y>=.5&&y<=21.5)return {kind:'outpost',height:0};
+ const s=w.sites.find(v=>v!==home&&Math.abs(x-v.x)<=17&&Math.abs(y-v.y)<=13);
+ if(s&&s.buildings.some(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h))return {kind:'building',height:null};
+ if(runwayAt(w,x,y))return {kind:'runway',height:0};
+ if(s)return {kind:'settlement',height:0};
+ if(w.roads.some(r=>segment(x,y,r.a,r.b)<=r.width))return {kind:'road',height:0};
+ const v=.72*smooth(x,y,w.profile.seed,22)+.28*smooth(x,y,w.profile.seed+31,8);
+ if(v<w.profile.wetness-.075)return {kind:'water',height:null};
+ if(v<w.profile.wetness+.055)return {kind:'marsh',height:0};
+ // Smooth elevation with a small slope; flatten near the outpost boundary.
+ let fade=clamp(Math.hypot(Math.max(0,.5-x,x-31.5),Math.max(0,.5-y,y-21.5))/10,0,1);
+ return {kind:v>.72?'ridge':'grass',height:fade*Math.max(0,v-w.profile.wetness-.055)*4}
+}
+function ground(s,x,y,legacy){if(x>=.5&&x<=31.5&&y>=.5&&y<=21.5)return legacy(x,y);return sample(world(s.region),x,y).height}
+function toggleRover(s){if(!s.region||s.aboard||s.ship.phase!=='landed')return false;const r=s.region;if(r.driving){r.driving=false;r.rover={x:s.person.x,y:s.person.y};s.notice='Rover parked.';return true}if(distance(s.person,r.rover)>2)return false;r.driving=true;s.notice='Rover controls: WASD; exit with E or Park rover.';return true}
+function closest(w,p){return w.sites.reduce((a,b)=>distance(a,p)<=distance(b,p)?a:b)}
+function clearLanding(w,x,y){const t=sample(w,x,y);return t.height!==null&&['outpost','settlement','runway','road'].includes(t.kind)}
+function approach(site,planet,scale,alt){return planet.map((v,i)=>v+(i===0?site.pad.x*scale:i===1?site.pad.y*scale:i===2?alt*scale:0))}
+// Modular orbital structures: rings, ribs and bridges have native coordinates.
+// Beacons are navigation references, not full geometry colliders.
+const structures=[{id:'orbital-spindle',name:'Meridian orbital spindle',p:[-4,1.8,1.8,.5,0,0,0,0],color:'#8de0e5',radius:1.1,axes:[1,2,3],rings:7},{id:'orbital-lattice',name:'Lumen cross-dimensional shipyard',p:[-1,-2,1,2,1,0,0,0],color:'#f0bd80',radius:1.45,axes:[2,4,5],rings:9},{id:'orbital-reef',name:'Reedwater orbital conservatory',p:[-6,-3,2,0,2,1,0,0],color:'#a2dfaa',radius:1.2,axes:[1,3,6],rings:6}].map(spec=>{
+ const points=[],edges=[],n=24,[a,b,c]=spec.axes;
+ for(let j=0;j<spec.rings;j++)for(let i=0;i<n;i++){let p=spec.p.slice(),t=i*Math.PI*2/n,r=spec.radius*(.72+.28*Math.sin(Math.PI*j/(spec.rings-1)));p[a]+=Math.cos(t)*r;p[b]+=Math.sin(t)*r;p[c]+=(j/(spec.rings-1)-.5)*spec.radius*2;points.push(p);edges.push([j*n+i,j*n+(i+1)%n]);if(j)edges.push([(j-1)*n+i,j*n+i]);if(j&&i%4===0)edges.push([(j-1)*n+i,j*n+(i+1)%n]);}
+ return {...spec,points,edges,beacon:{id:spec.id,name:spec.name,p:spec.p.slice(),r:.16,color:spec.color,kind:'landmark'}}
+});
+function contacts(region,planet,scale,alt){return world(region).sites.map(s=>({id:'airport-'+s.id,name:s.name+' approach',p:approach(s,planet,scale,alt),r:.08,color:'#83d7c3',kind:'approach'})).concat(structures.map(s=>s.beacon))}
+const api={structures,contacts,bounds,presets,profile,create,world,sample,ground,runwayAt,toggleRover,closest,clearLanding,approach,distance,noise};
+if(typeof module!=='undefined')module.exports=api;else root.Region=api;
+})(globalThis);
+
 (function(root){'use strict';
 const F=typeof module!=='undefined'?require('./flight-core.js'):root.Flight;
 const L=typeof module!=='undefined'?require('./living.js'):root.Living;
 const A=typeof module!=='undefined'?require('./geometry.js'):root.GeometryAtlas;
+const R=typeof module!=='undefined'?require('./region.js'):root.Region;
 const {add,sub,mul,dot,norm,unit,rotate}=F, clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), axis=(i,sign=1)=>Array.from({length:8},(_,j)=>i===j?sign:0);
 const PLANET=[-9,0,0,0,0,0,0,0], SCALE=.05, CEILING=32, DT=1/60;
 const field={w:32,h:22}, pad={x:9,y:15}, runway={x:8,y:10};
@@ -108,15 +166,42 @@ function walkable(a,b){const za=terrain(a.x,a.y),zb=terrain(b.x,b.y);return zb!=
 function create(){return {person:{x:16,y:17,z:0},aboard:false,deck:{x:2,y:5},ship:{x:pad.x,y:pad.y,alt:0,yaw:0,speed:0,phase:'landed',type:'vtol',p:add(PLANET,[pad.x*SCALE,pad.y*SCALE,0,0,0,0,0,0]),frame:Array.from({length:8},(_,i)=>axis(i)),h:axis(0),orbitSpeed:0},turnMode:'plane',screen:'walk',log:{},radar:{},known:{home:true,anchorage:true},selected:null,route:null,notice:'Walk to the landing pad. Press E to board.',tick:0}}
 const dist2=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), near=(a,b,r=1.4)=>dist2(a,b)<=r;
 function syncSurface(s){s.ship.p=add(PLANET,[s.ship.x*SCALE,s.ship.y*SCALE,s.ship.alt*SCALE,0,0,0,0,0]);s.ship.frame=Array.from({length:8},(_,i)=>axis(i));s.ship.frame[0]=[Math.cos(s.ship.yaw),Math.sin(s.ship.yaw),0,0,0,0,0,0];s.ship.frame[1]=[-Math.sin(s.ship.yaw),Math.cos(s.ship.yaw),0,0,0,0,0,0];s.ship.h=s.ship.frame[0].slice()}
-function board(s){if(s.aboard||s.ship.phase!=='landed'||!near(s.person,s.ship,1.8))return false;s.aboard=true;s.deck={x:2,y:5};s.screen='walk';s.notice='Aboard. Walk to the pilot seat, a window or the scanner.';return true}
-function exit(s){if(!s.aboard||s.ship.phase!=='landed'||!near(s.deck,stations[0]))return false;s.aboard=false;s.person={x:s.ship.x,y:s.ship.y,z:terrain(s.ship.x,s.ship.y)||0};s.screen='walk';return true}
-function interact(s){if(!s.aboard)return board(s);let st=stations.find(t=>near(s.deck,t));if(!st)return false;if(st.id==='hatch')return exit(s);s.screen=st.id;s.notice=st.id==='pilot'?'Pilot controls active.':st.id==='scanner'?'Choose a sensor direction and select a contact.':'Optical raycast; hidden dimensions are not visible.';return true}
+function board(s){if(s.region?.driving||s.aboard||s.ship.phase!=='landed'||!near(s.person,s.ship,1.8))return false;s.aboard=true;s.deck={x:2,y:5};s.screen='walk';s.notice='Aboard. Walk to the pilot seat, a window or the scanner.';return true}
+function exit(s){if(!s.aboard||s.ship.phase!=='landed'||!near(s.deck,stations[0]))return false;s.aboard=false;s.person={x:s.ship.x,y:s.ship.y,z:surfaceHeight(s,s.ship.x,s.ship.y)||0};s.screen='walk';return true}
+function interact(s){if(!s.aboard){if(s.region?.driving)return R.toggleRover(s);if(board(s))return true;return s.region?R.toggleRover(s):false}let st=stations.find(t=>near(s.deck,t));if(!st)return false;if(st.id==='hatch')return exit(s);s.screen=st.id;s.notice=st.id==='pilot'?'Pilot controls active.':st.id==='scanner'?'Choose a sensor direction and select a contact.':'Optical raycast; hidden dimensions are not visible.';return true}
 function leaveScreen(s){s.screen='walk';s.notice='Walking inside the ship.'}
-function chooseCraft(s,type){if(s.aboard||s.ship.phase!=='landed'||!['vtol','runway'].includes(type))return false;s.ship.type=type;s.ship.x=type==='vtol'?pad.x:runway.x;s.ship.y=type==='vtol'?pad.y:runway.y;s.ship.speed=0;s.ship.yaw=0;syncSurface(s);return true}
-function movement(s,k,dt){const p=s.aboard?s.deck:s.person;let x=+k.has('d')-+k.has('a'),y=+k.has('s')-+k.has('w'),n=Math.hypot(x,y)||1;let nx=p.x+x/n*4.8*dt,ny=p.y+y/n*4.8*dt;if(s.aboard){p.x=clamp(nx,1.1,13.8);p.y=clamp(ny,1.1,8.9)}else{if(walkable(p,{x:nx,y:p.y})){p.x=nx;p.z=terrain(p.x,p.y)}if(walkable(p,{x:p.x,y:ny})){p.y=ny;p.z=terrain(p.x,p.y)}}}
+function chooseCraft(s,type){if(s.aboard||s.region?.driving||s.ship.phase!=='landed'||!['vtol','runway'].includes(type))return false;
+ if(s.region){const site=R.closest(R.world(s.region),s.ship);if(R.distance(site,s.person)>18||R.distance(site,s.ship)>18)return false;const loc=type==='vtol'?site.pad:site.runway;s.ship.type=type;s.ship.x=loc.x;s.ship.y=loc.y;s.ship.speed=0;s.ship.yaw=type==='runway'?(loc.yaw||0):0;syncSurface(s);return true}
+ s.ship.type=type;s.ship.x=type==='vtol'?pad.x:runway.x;s.ship.y=type==='vtol'?pad.y:runway.y;s.ship.speed=0;s.ship.yaw=0;syncSurface(s);return true}
+function surfaceHeight(s,x,y){return s.region?R.ground(s,x,y,terrain):terrain(x,y)}
+function surfaceWalk(s,a,b){const za=surfaceHeight(s,a.x,a.y),zb=surfaceHeight(s,b.x,b.y);return za!==null&&zb!==null&&Math.abs(zb-za)<=(s.region?.driving?.25:.15)}
+function movement(s,k,dt){const p=s.aboard?s.deck:s.person;let x=+k.has('d')-+k.has('a'),y=+k.has('s')-+k.has('w'),n=Math.hypot(x,y)||1;let speed=!s.aboard&&s.region?.driving?15:4.8;let nx=p.x+x/n*speed*dt,ny=p.y+y/n*speed*dt;if(s.aboard){p.x=clamp(nx,1.1,13.8);p.y=clamp(ny,1.1,8.9)}else{if(surfaceWalk(s,p,{x:nx,y:p.y})){p.x=nx;p.z=surfaceHeight(s,p.x,p.y)}if(surfaceWalk(s,p,{x:p.x,y:ny})){p.y=ny;p.z=surfaceHeight(s,p.x,p.y)}if(s.region?.driving)s.region.rover={x:p.x,y:p.y}}}
 function frameTurn(frame,i,j,t){let a=frame[i],b=frame[j],c=Math.cos(t),d=Math.sin(t);frame[i]=add(mul(a,c),mul(b,d));frame[j]=add(mul(a,-d),mul(b,c))}
 function aimFrame(ship,desired,step){let a=ship.frame[0],b=unit(desired),d=clamp(dot(a,b),-1,1),angle=Math.acos(d);if(angle<1e-8)return true;let t=Math.min(angle,step),v=sub(b,mul(a,d));if(norm(v)<1e-8)v=ship.frame[1];else v=unit(v);const c=Math.cos(t),sn=Math.sin(t);ship.frame=ship.frame.map(w=>{let x=dot(w,a),y=dot(w,v);return add(w,add(mul(a,(c-1)*x-sn*y),mul(v,sn*x+(c-1)*y)))});ship.h=ship.frame[0].slice();return t>=angle-1e-8}
-function surfaceStep(s,k,dt){let sh=s.ship;sh.yaw+=(+k.has('d')-+k.has('a'))*1.2*(s.steeringScale??1)*dt;let throttle=+k.has('w')-+k.has('s');sh.speed=clamp(sh.speed+throttle*(s.thrustScale??1)*5*dt,0,12);if(k.has('b'))sh.speed=Math.max(0,sh.speed-10*dt);let v=+k.has('q')-+k.has('z');let lift=sh.type==='vtol'?v*7*(s.liftScale??1):(sh.speed>=7? (k.has('z')?-3:4.5): -3);if(sh.type==='runway'&&sh.alt===0&&!(sh.y>=8.4&&sh.y<=11.6&&sh.x>=2&&sh.x<=30))lift=0;let oldAlt=sh.alt;sh.alt=clamp(sh.alt+lift*dt,0,CEILING);let x=sh.x+Math.cos(sh.yaw)*sh.speed*dt,y=sh.y+Math.sin(sh.yaw)*sh.speed*dt;if(sh.alt<2.1&&(x<1||x>31||y<1||y>21||(terrain(clamp(x,1,31),clamp(y,1,21))||0)>sh.alt+.1)){sh.speed=0}else{sh.x=clamp(x,-80,80);sh.y=clamp(y,-80,80)}if(sh.alt===0&&oldAlt>0){sh.speed=0;sh.x=clamp(sh.x,1,31);sh.y=clamp(sh.y,1,21);if(terrain(sh.x,sh.y)!==0){sh.x=pad.x;sh.y=pad.y;s.notice='Assisted landing on clear pad.'}}sh.phase=sh.alt>0?'airborne':sh.speed>.1?'taxi':'landed';if(sh.alt>=CEILING){sh.phase='orbit';sh.orbitSpeed=0;s.notice='Orbit reached. Use the scanner and chart to explore.'}syncSurface(s)}
+function regionalFlight(s,k,dt){
+ const sh=s.ship,w=R.world(s.region),b=R.bounds;
+ sh.yaw+=(+k.has('d')-+k.has('a'))*1.2*(s.steeringScale??1)*dt;
+ sh.speed=clamp(sh.speed+(+k.has('w')-+k.has('s'))*5*(s.thrustScale??1)*dt,0,12);
+ if(k.has('b'))sh.speed=Math.max(0,sh.speed-10*dt);
+ const rw=R.runwayAt(w,sh.x,sh.y),aligned=Math.abs(Math.sin(sh.yaw))<.35;
+ let lift=sh.type==='vtol'?(+k.has('q')-+k.has('z'))*7*(s.liftScale??1):(sh.speed>=7?(k.has('z')?-3:4.5):-3);
+ if(sh.type==='runway'&&sh.alt===0&&(!rw||!aligned))lift=0;
+ let nextAlt=clamp(sh.alt+lift*dt,0,CEILING),x=sh.x+Math.cos(sh.yaw)*sh.speed*dt,y=sh.y+Math.sin(sh.yaw)*sh.speed*dt;
+ if(x<b.left||x>b.right||y<b.top||y>b.bottom){sh.speed=0;x=sh.x;y=sh.y}
+ const ground=surfaceHeight(s,x,y);
+ if(nextAlt<2.5&&(ground===null||ground>nextAlt+.1)){sh.speed=0;x=sh.x;y=sh.y;if(sh.alt>0)nextAlt=Math.max(sh.alt,2.5)}
+ if(nextAlt===0&&sh.alt>0){const ok=sh.type==='runway'?R.runwayAt(w,x,y)&&aligned: R.clearLanding(w,x,y)&&surfaceHeight(s,x,y)===0;if(!ok){nextAlt=1.2;s.notice='Landing requires clear ground or an aligned runway.'}else sh.speed=0}
+ sh.x=x;sh.y=y;sh.alt=nextAlt;sh.phase=sh.alt>0?'airborne':sh.speed>.1?'taxi':'landed';
+ if(sh.alt>=CEILING){sh.phase='orbit';sh.orbitSpeed=0;s.notice='Orbit reached. Regional approach beacons are available on the chart.'}
+ syncSurface(s);
+}
+function landRegion(s,id){if(!s.region||!s.aboard||s.ship.phase!=='orbit'||s.ship.orbitSpeed>.08||s.route)return false;
+ const site=R.world(s.region).sites.find(v=>v.id===id);if(!site||norm(sub(s.ship.p,R.approach(site,PLANET,SCALE,CEILING)))>.35)return false;
+ const sh=s.ship,loc=sh.type==='runway'?site.runway:site.pad;sh.x=loc.x;sh.y=loc.y;sh.alt=0;sh.speed=0;sh.yaw=sh.type==='runway'?(loc.yaw||0):0;sh.phase='landed';syncSurface(s);s.notice='Assisted approach complete: '+site.name;return true
+}
+function enableRegion(s,raw){if(s.aboard||s.ship.phase!=='landed'||s.region?.driving||!near(s.person,{x:16,y:17},12)||!near(s.ship,pad,8))return false;if(s.region)for(const o of R.contacts(s.region,PLANET,SCALE,CEILING)){delete s.known[o.id];delete s.log[o.id];delete s.radar[o.id];if(s.selected===o.id)s.selected=null}
+ s.region=R.create(raw);for(const o of R.contacts(s.region,PLANET,SCALE,CEILING)){s.known[o.id]=true;s.log[o.id]={id:o.id,name:o.name,p:o.p.slice(),kind:o.kind}}return true}
+function surfaceStep(s,k,dt){if(s.region)return regionalFlight(s,k,dt);let sh=s.ship;sh.yaw+=(+k.has('d')-+k.has('a'))*1.2*(s.steeringScale??1)*dt;let throttle=+k.has('w')-+k.has('s');sh.speed=clamp(sh.speed+throttle*(s.thrustScale??1)*5*dt,0,12);if(k.has('b'))sh.speed=Math.max(0,sh.speed-10*dt);let v=+k.has('q')-+k.has('z');let lift=sh.type==='vtol'?v*7*(s.liftScale??1):(sh.speed>=7? (k.has('z')?-3:4.5): -3);if(sh.type==='runway'&&sh.alt===0&&!(sh.y>=8.4&&sh.y<=11.6&&sh.x>=2&&sh.x<=30))lift=0;let oldAlt=sh.alt;sh.alt=clamp(sh.alt+lift*dt,0,CEILING);let x=sh.x+Math.cos(sh.yaw)*sh.speed*dt,y=sh.y+Math.sin(sh.yaw)*sh.speed*dt;if(sh.alt<2.1&&(x<1||x>31||y<1||y>21||(terrain(clamp(x,1,31),clamp(y,1,21))||0)>sh.alt+.1)){sh.speed=0}else{sh.x=clamp(x,-80,80);sh.y=clamp(y,-80,80)}if(sh.alt===0&&oldAlt>0){sh.speed=0;sh.x=clamp(sh.x,1,31);sh.y=clamp(sh.y,1,21);if(terrain(sh.x,sh.y)!==0){sh.x=pad.x;sh.y=pad.y;s.notice='Assisted landing on clear pad.'}}sh.phase=sh.alt>0?'airborne':sh.speed>.1?'taxi':'landed';if(sh.alt>=CEILING){sh.phase='orbit';sh.orbitSpeed=0;s.notice='Orbit reached. Use the scanner and chart to explore.'}syncSurface(s)}
 function startRoute(s,p,alignOnly=false){if(!s.aboard||s.ship.phase!=='orbit'||!Array.isArray(p)||p.length!==8||!p.every(Number.isFinite))return false;s.route={p:p.slice(),alignOnly};return true}
 function orbitStep(s,k,dt,hidden=3){let sh=s.ship;if(k.size)s.route=null;if(s.route){let delta=sub(s.route.p,sh.p),distance=norm(delta);if(distance<1e-6){sh.orbitSpeed=0;s.route=null;return}let aligned=aimFrame(sh,delta,.8*dt);if(s.route.alignOnly){if(aligned){s.route=null;s.notice='Aligned with contact.'}return}if(!aligned){sh.orbitSpeed=Math.max(0,sh.orbitSpeed-2*dt);return}sh.orbitSpeed=Math.min(3,Math.sqrt(4*distance),sh.orbitSpeed+2*dt);let travel=Math.min(distance,sh.orbitSpeed*dt);sh.p=add(sh.p,mul(sh.frame[0],travel));if(distance-travel<1e-6){sh.p=s.route.p.slice();sh.orbitSpeed=0;s.route=null;s.notice='Arrived at charted coordinate.'}return}frameTurn(sh.frame,0,1,(+k.has('d')-+k.has('a'))*.8*(s.steeringScale??1)*dt);frameTurn(sh.frame,0,2,(+k.has('q')-+k.has('z'))*.8*(s.steeringScale??1)*dt);let turn=(+k.has('e')-+k.has('r'))*.8*(s.steeringScale??1)*dt;if(s.turnMode==='octonion'&&turn){sh.frame=sh.frame.map(v=>F.om(v,F.ou(hidden,turn)))}else frameTurn(sh.frame,0,hidden,turn);sh.h=sh.frame[0].slice();sh.orbitSpeed=clamp(sh.orbitSpeed+(+k.has('w')-+k.has('s'))*(s.thrustScale??1)*1.6*dt,0,3);if(k.has('b'))sh.orbitSpeed=Math.max(0,sh.orbitSpeed-4*dt);sh.p=add(sh.p,mul(sh.h,sh.orbitSpeed*dt))}
 function landHome(s){if(!s.aboard||s.ship.phase!=='orbit'||norm(sub(s.ship.p,PLANET))>2.8||s.ship.orbitSpeed>.08)return false;let sh=s.ship;sh.x=pad.x;sh.y=pad.y;sh.alt=0;sh.speed=0;sh.phase='landed';s.route=null;syncSurface(s);s.notice='Landed at Aster pad (assisted approach).';return true}
@@ -125,11 +210,11 @@ function step(s,k,dt=DT,hidden=3){s.tick++;if(s.screen==='walk')movement(s,k,dt)
 function rayHit(origin,direction,objects,maxRange=80){let d=unit(direction),best=null;for(let o of objects){let v=sub(o.p,origin),b=dot(v,d),c=dot(v,v)-o.r*o.r,disc=b*b-c;if(disc<0)continue;let t=b-Math.sqrt(disc);if(t<.001)t=b+Math.sqrt(disc);if(t<.001||t>maxRange)continue;if(!best||t<best.t)best={object:o,t,point:add(origin,mul(d,t)),normal:unit(sub(add(origin,mul(d,t)),o.p))}}return best}
 function sensorFrame(sh,preset){let f=sh.frame;let i=preset.axis,sign=preset.sign||1;let d=mul(f[i],sign),u=f[i===0?1:0],v=f[i===2?1:2];if(i===1)u=f[0];let a=preset.angle||0,c=Math.cos(a),sn=Math.sin(a);return {d:add(mul(d,c),mul(u,sn)),u:add(mul(u,c),mul(d,-sn)),v}}
 function rayDirection(frame,x,y,zoom){return unit(add(frame.d,add(mul(frame.u,x/zoom),mul(frame.v,y/zoom))))}
-function objects(s){return contacts.concat(L.traffic(s.tick),A.contacts,s.destinations||[])}
+function objects(s){return contacts.concat(L.traffic(s.tick),A.contacts,s.destinations||[],s.region?R.contacts(s.region,PLANET,SCALE,CEILING):[])}
 function select(s,o){if(!o||!objects(s).some(c=>c.id===o.id))return false;s.selected=o.id;s.log[o.id]={id:o.id,name:o.name,p:o.p.slice(),kind:o.kind};return true}
 function chart(s){if(!s.selected||!s.log[s.selected])return false;s.known[s.selected]=true;return true}
 function selected(s){return s.log[s.selected]||null}
-const api={F,PLANET,SCALE,CEILING,DT,field,pad,runway,rooms,stations,contacts,objects,terrain,walkable,create,board,exit,interact,leaveScreen,chooseCraft,step,startRoute,landHome,rayHit,sensorFrame,rayDirection,select,chart,selected,frameTurn,aimFrame,syncSurface,near,axis,clamp};if(typeof module!=='undefined')module.exports=api;else root.Game=api;
+const api={R,enableRegion,landRegion,surfaceHeight,F,PLANET,SCALE,CEILING,DT,field,pad,runway,rooms,stations,contacts,objects,terrain,walkable,create,board,exit,interact,leaveScreen,chooseCraft,step,startRoute,landHome,rayHit,sensorFrame,rayDirection,select,chart,selected,frameTurn,aimFrame,syncSurface,near,axis,clamp};if(typeof module!=='undefined')module.exports=api;else root.Game=api;
 })(globalThis);
 
 (function(root){'use strict';
@@ -258,6 +343,7 @@ function dot(q,r,c,a){if(!q||q.x<-20||q.x>W+20||q.y<-20||q.y>H+20)return;ctx.glo
 function label(o,q){if(opts.cinematic)return;ctx.textAlign='left';if(q.x<0||q.x>W||q.y<0||q.y>H)return;ctx.font='12px system-ui';ctx.fillStyle=o.color;let w=ctx.measureText(o.name).width, box={x:q.x+12,y:q.y-23,w,h:15};if(s.selected===o.id||(!labels.some(b=>box.x<b.x+b.w+4&&box.x+box.w+4>b.x&&box.y<b.y+b.h+2&&box.y+box.h+2>b.y)&&box.x+w<W)){ctx.fillText(o.name,q.x+12,q.y-10);labels.push(box)}if(s.radar[o.id]||s.selected===o.id){ctx.strokeStyle='#f8dc92';ctx.strokeRect(q.x-10,q.y-10,20,20)}hits.push({x:q.x,y:q.y,o,r:Math.max(13,Math.min(35,o.r*q.scale))})}
 function hull(o,q){const heading=o.h||L.basis(0),side=F.unit(F.sub(L.basis(1),F.mul(heading,F.dot(L.basis(1),heading))),L.basis(2)),up=L.basis(2),r=o.r*2;const local=(x,y,z)=>F.add(o.p,F.add(F.mul(heading,x*r),F.add(F.mul(side,y*r),F.mul(up,z*r))));const vertices=[local(1,0,0),local(-.65,-.7,0),local(-.4,0,.38),local(-.65,.7,0),local(-.85,0,-.18),local(-.5,0,-.25)];const v=vertices.map(project);if(v.some(x=>!x))return;const faces=[[0,1,2,'#94c3d0'],[0,2,3,'#4d829b'],[0,3,5,'#263c57'],[0,5,1,'#375a71'],[1,4,3,'#607f91'],[1,2,4,'#6b9cad'],[2,3,4,'#3d647b']];faces.sort((a,b)=>b.slice(0,3).reduce((n,i)=>n+v[i].depth,0)-a.slice(0,3).reduce((n,i)=>n+v[i].depth,0));ctx.globalAlpha=q.alpha;for(const [a,b,c,color] of faces){ctx.fillStyle=color;ctx.strokeStyle='#9db9c655';ctx.beginPath();ctx.moveTo(v[a].x,v[a].y);ctx.lineTo(v[b].x,v[b].y);ctx.lineTo(v[c].x,v[c].y);ctx.closePath();ctx.fill();ctx.stroke()}ctx.globalAlpha=1;dot(v[4],Math.max(1,Math.min(5,q.scale*r*.12)),o.color,.95)}
 root.GeometryUI.drawWorld(ctx,s,opts);
+if(s.region)for(const structure of root.Region.structures){const center=project(structure.p);if(!center||center.depth>45)continue;const stride=quality==='low'?3:quality==='high'?1:2;for(let i=0;i<structure.edges.length;i+=stride){const [a,b]=structure.edges[i];stroke([structure.points[a],structure.points[b]],structure.color+'90',1.1)}}
 for(const l of F.universe.lines)stroke(l.pts,F.sites[l.i].color+'52',.85);for(const l of L.scenery.curves){if(quality!=='low')stroke(l.pts,l.color+'1f',5);stroke(l.pts,l.color+'c0',1.4);}
 ctx.globalCompositeOperation='lighter';for(let i=0;i<F.universe.out.length;i+=stride){let o=F.universe.out[i],q=project(o.p);if(q)dot(q,Math.max(.7,Math.min(2.6,q.scale*.018)),opts.mode==='spectrum'?(q.ana<0?'#5bafff':'#ffc076'):F.sites[o.i].color,.55*o.a)}for(let i=0;i<L.scenery.dust.length;i+=stride){let o=L.scenery.dust[i],q=project(o.p);if(q){let r=Math.max(.65,Math.min(3,q.scale*.02));dot(q,r,o.color,o.a);if(quality!=='low')dot(q,r*3,o.color,o.a*.09);if(quality==='high')dot(q,r*6,o.color,o.a*.03)}}ctx.globalCompositeOperation='source-over';
 for(const o of L.scenery.debris){let q=project(o.p);if(!q)continue;let r=Math.max(1,Math.min(10,q.scale*o.size));ctx.save();ctx.translate(q.x,q.y);ctx.rotate(o.spin+s.tick*.002);ctx.globalAlpha=q.alpha;ctx.fillStyle='#665b55';ctx.beginPath();ctx.moveTo(-r,-r*.3);ctx.lineTo(-r*.45,-r*.8);ctx.lineTo(r*.55,-r*.55);ctx.lineTo(r,r*.18);ctx.lineTo(r*.4,r*.65);ctx.lineTo(-r*.6,r*.48);ctx.closePath();ctx.fill();ctx.strokeStyle='#a99b88';ctx.stroke();ctx.fillStyle='#c2ad94';ctx.beginPath();ctx.moveTo(-r*.45,-r*.8);ctx.lineTo(r*.55,-r*.55);ctx.lineTo(r*.1,0);ctx.lineTo(-r,-r*.3);ctx.fill();ctx.restore()}
