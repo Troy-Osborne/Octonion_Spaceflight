@@ -126,3 +126,5 @@ Browser test loaded standalone HTML directly in Chromium; physical hardware not 
 
 Update 13 — Aster Horizons
 JavaScript isolate with actual core modules and an assertion adapter: 45/45 original flight/math, 21/21 story, 15/15 regional tests passed (81 checks). Standalone inline script parsed. Other Node host, browser, hardware, Windows and SWI-Prolog suites not rerun. No claim of performance or full roadmap completion.
+
+Update 13.1 — Scenic expedition: 13 checks passed in a JavaScript isolate against the actual dedicated createFlight, expedition, core, region and scenic modules with fixture havens and a simulated clock; crypto/archive/Node infrastructure mocked. Three berths reached, late guest joined, scenic controls suppressed, cancellation and handoff verified. Inline standalone and changed scripts parsed. Browser, HTTP, SWI-Prolog and live VPS deployment not rerun here. Reproduce with node --test dedicated/test_scenic.cjs.

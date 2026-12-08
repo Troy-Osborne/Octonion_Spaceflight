@@ -58,7 +58,6 @@ window.DedicatedFlight = function connectFlight(state, changed) {
     document.body.classList.toggle('scenicMode',scenic);scenicTools.hidden=!scenic;
     toggle.textContent=scenic?'Crew controls':'Passenger window';
     controls.suppress(scenic);
-    if(scenic)document.getElementById('scene').hidden=false;
   }
   toggle.onclick=()=>setScenic(!scenic);
   panel.querySelector('#startVoyage').onclick=()=>{if(pilot&&confirm('Start the three-stop scenic cruise? The ship will launch and pause at each berth.')){clear();enqueue('tourStart');}};

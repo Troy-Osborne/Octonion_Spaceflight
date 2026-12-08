@@ -1,6 +1,26 @@
+# Scenic expedition (Update 13.1)
+
+Use your existing Docker deployment. From the captain page, choose **Start scenic cruise** and confirm after releasing controls. The shared ship launches, approaches Aster Anchorage and two nearby seeded havens, pauses for twelve seconds at each berth, then stays at the final berth. Current pilot can stop the cruise; manual flight input, a valid route command or a new approach supersedes it. Guests who went ashore are gathered aboard at the next automatic departure, just like assisted docking.
+
+**Copy scenic link** creates a guest invitation that opens straight into a passenger window. Share that link, never the private captain link. It uses the existing crew seat (up to eight guests), not a video stream or a new independent universe. Each passenger chooses forward, port, starboard, above or aft; Survey, Local slice or Ana–kata lens; full screen; and Save view (PNG). Their camera does not turn the ship. Crew controls switches back to walking, instruments and existing role assignment. Scenic-mode polls ignore movement and actions even if the seat has pilot authority; the link is an initial UI preference, not a restricted spectator credential. A normal **Copy crew link** still opens the full interface. Guests need only a browser.
+
+Aster's deterministic expanded terrain and orbital assemblies are included in the authoritative server snapshot. Haven interiors and surface avatars still use the existing abstract deck maps; the regional rover, airfield controls and full surface exploration have not been ported to multiplayer. Views are generated on each browser. The server remains CPU-only. Real mobile performance, HTTPS and deployment require verification on the actual host.
+
+## Upgrade without replacing the existing proxy
+
+Use the existing repository checkout and branch. Preserve dedicated/.env, compose.override.yaml, any custom Caddyfile and the persistent volumes. Inspect git status before pulling. Do not run docker compose down -v. Run the same dedicated/start.sh DOMAIN command you used before; it rebuilds the flight container and starts a fresh expedition, rotates the guest invitation and preserves surveys. Do not share the terminal's private captain link. Copy a fresh scenic link from the captain UI.
+
+```sh
+git status --short
+git pull --ff-only origin feature/dedicated-flight
+sh dedicated/start.sh YOUR_EXISTING_DOMAIN
+```
+
+Check with `cd dedicated && docker compose ps && docker compose logs --tail=50 flight`. Run `node --test dedicated/test_scenic.cjs` with Node on the host (uses fixed haven fixtures, no SWI-Prolog requirement). For the full procedural and HTTP regression suite, run `node --test dedicated/test.cjs` with SWI-Prolog installed.
+
 # Host a shared expedition on a Linux VPS
 
-The VPS flies one Update 11 ship at 60 simulation steps per second. Each browser renders its own view from snapshots. The captain and up to eight guests share the ship, traffic and radar. Each person can inspect fleet models, change camera settings and configure dimensional instruments independently. The game starts aboard a landed VTOL with the pilot seat occupied.
+The VPS flies one shared ship at 60 simulation steps per second. Each browser renders its own view from snapshots. The captain and up to eight guests share the ship, traffic and radar. Each person can inspect fleet models, change camera settings and configure dimensional instruments independently. The game starts aboard a landed VTOL with the pilot seat occupied.
 
 ## First voyage with a phone crew
 

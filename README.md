@@ -1,3 +1,7 @@
+# Update 13.1 — Scenic expedition
+
+Dedicated browser passengers can join a live voyage using **Copy scenic link**, enjoy independent camera directions and dimensional lenses, save PNG views, or switch to crew controls. The pilot can launch a three-stop cruise through Aster Anchorage and two nearby generated havens. The authoritative host includes the Aster regional landscape. See [scenic voyage and existing VPS upgrade](dedicated/README.md). No public server has been deployed by this repository change.
+
 # Update 13 — Aster Horizons (0.13.0)
 
 Explore a deterministic 192 × 144 local surface region with wetlands, causeways, settlements, a drivable rover and five linked airfields. The original Aster outpost and story route remain. Fly manually, guide to an airport approach beacon, land and walk at another settlement. Three modular orbital ring assemblies enrich the native 8D landscape. Select a terrain preset in the game or use the optional SWI-Prolog recipe planner and import its JSON output.
@@ -28,7 +32,7 @@ Six new native 8D wonders: E8, 8-cube, 24-cell, quaternionic Hopf fibres, octoni
 
 Run `START_WINDOWS.bat` (Node.js required for LAN). Select Multiplayer (host), enable the LAN controller service, then Open shared game. Pair up to eight phones with the displayed private network address and code. Assign one as pilot; the others can independently configure sensor consoles and relay observed contacts to the shared radar. Standalone `game/PLAY.html` remains available for solo play with original low-poly fleet meshes. Hosted mode automatically verifies and loads the full original six models, with adaptive LOD and an inspection screen. [Fleet and crew guide](docs/FLEET_CREW.md). No full remote game clients yet.
 
-> **Repository status:** Update 13 (v0.13.0) is the current development milestone. Earlier offline-release wording below is historical. See [Living Dimensions](docs/LIVING_DIMENSIONS.md) for immersive flight, procedural scenery and moving traffic, [ROADMAP.md](ROADMAP.md) for the programme and [legacy/README.md](legacy/README.md) for preserved prototypes.
+> **Repository status:** Update 13.1 (v0.13.1) is the current development milestone. Earlier offline-release wording below is historical. See [Living Dimensions](docs/LIVING_DIMENSIONS.md) for immersive flight, procedural scenery and moving traffic, [ROADMAP.md](ROADMAP.md) for the programme and [legacy/README.md](legacy/README.md) for preserved prototypes.
 
 # Update 09A — Living Dimensions
 

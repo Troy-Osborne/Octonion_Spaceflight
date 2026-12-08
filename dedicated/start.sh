@@ -18,4 +18,4 @@ if ! grep -Fxq "FLIGHT_DOMAIN=$domain" .env; then
 fi
 docker compose up -d --build
 printf 'Private captain link (keep this for yourself): https://%s/#%s\n' "$domain" "$(sed -n 's/^OCTO_HOST_KEY=//p' .env)"
-echo 'Open the captain link and choose Copy crew link to invite a phone.'
+echo 'Open the captain link and choose Copy scenic link for a passenger or Copy crew link for full controls.'
