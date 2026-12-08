@@ -1,3 +1,7 @@
+# Shared expedition upgrade
+
+Walk with friends on the ship or ashore, approach a friendly haven, tilt the flight frame across hidden dimensions and render an orbital fly-by as a WebM. The dedicated server runs SWI-Prolog to generate destinations and revise predictions as crews survey them. [First voyage, cinema and VPS upgrade](dedicated/README.md).
+
 # Dedicated multiplayer flight
 
 Host the Update 11 expedition on a VPS, open the captain link and choose **Copy crew link** to invite up to eight phone browsers. Fly together, share radar contacts and hand the helm to a guest. [VPS setup and first flight](dedicated/README.md).

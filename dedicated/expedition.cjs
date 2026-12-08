@@ -1,0 +1,113 @@
+'use strict';
+const G=require('../game/core.js');
+const home={id:'home',name:'Aster landing pad',facility:'observatory',material:'basalt'};
+const anchorage={...G.contacts.find(o=>o.id==='anchorage'),facility:'shipyard',material:'alloy'};
+function expedition(state, destinations, archive) {
+  const observations=new Map(), truths=new Map(destinations.map(p=>[p.id,p.actual]));
+  const publicPorts=destinations.map(({actual,...p})=>p);
+  let revision=1, learning=false;
+  async function revise(){
+    if(learning)return;
+    learning=true;
+    try{
+      let size;
+      do{
+        size=observations.size;
+        const models=await require('./universe.cjs').learn([...observations.values()]);
+        for(const p of publicPorts){
+          const m=models.find(v=>v.material===p.material);
+          if(m){p.support=m.support;p.total=m.total;p.prediction=m.facility;p.facility=observations.get(p.id)?.actual||m.facility;}
+        }
+        revision++;
+      }while(size!==observations.size);
+    }catch(e){console.error('Survey model update failed:',e.message);}
+    finally{learning=false;}
+  }
+  const ports=[home,anchorage,...publicPorts], find=id=>ports.find(p=>p.id===id);
+  function confirm(p){
+    const actual=truths.get(p.id);
+    observations.set(p.id,{material:p.material,actual});
+    p.confirmed=true;p.facility=actual;revision++;
+  }
+  for(const id of archive.load())if(truths.has(id)&&!observations.has(id))confirm(find(id));
+  if(observations.size)void revise();
+  state.destinations=publicPorts;
+  state.thrustScale=.45;state.steeringScale=.7;state.liftScale=.72;
+  let dock='home', approach=null, rotation=null,launching=false;
+  function passenger() {return {x:7,y:5,place:'ship',keys:new Set(),at:0};}
+  function board(c) {Object.assign(c.avatar,{place:'ship',x:7,y:5});c.avatar.keys.clear();}
+  function act(a,c,isPilot,clients) {
+    const v=c.avatar;
+    if(a.op==='ashore' && dock && v.place==='ship'){v.place=dock;v.x=2;v.y=5;v.keys.clear();}
+    if(a.op==='embark' && v.place===dock) board(c);
+    if(a.op==='survey' && v.place===dock && truths.has(dock)){
+      const p=find(dock);
+      if(!observations.has(dock)){
+        archive.save([...observations.keys(),dock]);
+        confirm(p);
+        void revise();
+      }
+    }
+    if(!isPilot || v.place!=='ship') return;
+    if(a.op==='approach' && a.target!==dock && find(a.target)){
+      // Keep everyone together, including crew surveying the quay.
+      for(const person of clients.values()) board(person);
+      state.aboard=true;state.screen='pilot';state.deck={x:13,y:5};
+      dock=null;launching=false;approach=a.target;state.route=null;
+    }
+    if(a.op==='releaseDock' && dock){
+      for(const person of clients.values()) board(person);
+      state.aboard=true;state.screen='pilot';launching=state.ship.phase!=='orbit';dock=null;approach=null;
+    }
+    if(a.op==='cancel') {launching=false;approach=null;state.route=null;}
+  }
+  function step(keys,axis,clients,now) {
+    for(const c of clients.values()){
+      const v=c.avatar;
+      if(now-v.at>500) continue;
+      let x=+v.keys.has('d')-+v.keys.has('a'),y=+v.keys.has('s')-+v.keys.has('w');
+      const speed=.072/(Math.hypot(x,y)||1);
+      v.x=G.clamp(v.x+x*speed,1,13);v.y=G.clamp(v.y+y*speed,1,9);
+    }
+    if(dock==='home' && (keys.has('q')||keys.has('w'))){
+      for(const c of clients.values()) board(c);
+      dock=null;
+    }
+    if(dock && dock!=='home'){state.tick++;return;}
+    if(launching||approach){state.aboard=true;state.screen='pilot';}
+    if(launching){
+      G.step(state,new Set(['q','w']),G.DT,axis);
+      if(state.ship.phase==='orbit')launching=false;
+      return;
+    }
+    if(approach){
+      if(state.ship.phase!=='orbit') {
+        G.step(state,new Set(['q','w']),G.DT,axis);return;
+      }
+      const port=find(approach),p=port.id==='home'?G.PLANET:port.p;
+      const distance=G.F.norm(G.F.sub(p,state.ship.p));
+      if(distance<.09 && state.ship.orbitSpeed<.65){
+        state.ship.orbitSpeed=0;state.route=null;
+        if(port.id==='home') G.landHome(state);
+        else state.ship.p=p.slice();
+        dock=port.id;approach=null;state.tick++;return;
+      }
+      if(!state.route) G.startRoute(state,p);
+      G.step(state,new Set(),G.DT,axis);return;
+    }
+    if(rotation && now-rotation.at<=500 && state.ship.phase==='orbit'){
+      const {i,j,sign}=rotation;
+      for(let k=0;k<3;k++) if(k===i||i===-1){
+        const extra=i===-1?3+(j-3+k)%5:j;
+        G.frameTurn(state.ship.frame,k,extra,sign*.48*G.DT);
+      }
+      state.route=null;
+    }
+    G.step(state,keys,G.DT,axis);
+    if(state.ship.phase==='landed' && state.ship.alt===0 && !keys.size) dock='home';
+  }
+  return {ports,get revision(){return revision;},passenger,act,step,clearRotation(){rotation=null;},rotate(raw,at){
+    rotation=raw && [-1,0,1,2].includes(raw.i) && [3,4,5,6,7].includes(raw.j) && [-1,1].includes(raw.sign)?{i:raw.i,j:raw.j,sign:raw.sign,at}:null;
+  },status(){return {dock,approach,launching};}};
+}
+module.exports={expedition};
