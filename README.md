@@ -1,4 +1,8 @@
-> **Repository status:** Update 09A (v0.9.0) is the current playable release. Earlier offline-release wording below is historical. See [Living Dimensions](docs/LIVING_DIMENSIONS.md) for immersive flight, procedural scenery and moving traffic, [ROADMAP.md](ROADMAP.md) for the programme and [legacy/README.md](legacy/README.md) for preserved prototypes.
+# Update 10 — Fleet and shared crew (0.10.0)
+
+Run `START_WINDOWS.bat` (Node.js required for LAN). Select Multiplayer (host), enable the LAN controller service, then Open shared game. Pair up to eight phones with the displayed private network address and code. Assign one as pilot; the others can independently configure sensor consoles and relay observed contacts to the shared radar. Standalone `game/PLAY.html` remains available for solo play with original low-poly fleet meshes. Hosted mode automatically verifies and loads the full original six models, with adaptive LOD and an inspection screen. [Fleet and crew guide](docs/FLEET_CREW.md). No full remote game clients yet.
+
+> **Repository status:** Update 10 (v0.10.0) is the current playable release. Earlier offline-release wording below is historical. See [Living Dimensions](docs/LIVING_DIMENSIONS.md) for immersive flight, procedural scenery and moving traffic, [ROADMAP.md](ROADMAP.md) for the programme and [legacy/README.md](legacy/README.md) for preserved prototypes.
 
 # Update 09A — Living Dimensions
 

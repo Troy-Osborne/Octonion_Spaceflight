@@ -1,5 +1,3 @@
-Update 09A: 45/45 gameplay + 13/13 observatory + 9/9 living universe + 24/24 launcher and host = 91/91 automated checks passed. Chromium browser smoke checks passed for the living scene and the original observatory journey (HTML set_content). Windows, physical controllers and performance are not verified.
-
 PASS legacy octonion norm
 PASS legacy non-associativity
 PASS legacy quaternion rotation
@@ -60,6 +58,16 @@ PASS marked target aligns and flies through existing navigation
 PASS perpendicular preview works even when heading parallel and never mutates state
 PASS perpendicular preview retains existing tangential heading
 13/13 observatory checks passed
+PASS seeded scenery reproducible and finite
+PASS six independently moving vessel IDs stable
+PASS projection follows ship frame and differentiates hidden depth
+PASS camera rotation does not mutate ship
+PASS octonion turns act on full orthonormal frame
+PASS plane and octonion transforms differ for other frame axes
+PASS octonion turn and inverse restore frame
+PASS traffic contacts mark native coordinate snapshot without global mutation
+PASS near plane clips behind camera safely
+9/9 living universe checks passed
 PASS defaults and validated preference boundaries
 PASS standard gamepad mapping and button edges
 PASS custom joystick axis mapping, inversion and disabled button
@@ -85,7 +93,19 @@ PASS cross-origin phone request rejected
 PASS removed phone revoked
 PASS LAN service disabled and devices cleared
 24/24 launcher, input and host checks passed
-PASS observatory browser: ground to orbit, two independent slices, shared radar, provenance, pane limit, chart separation, align, fly and unmark; no page errors
-PASS browser: surface, boarding, interior, VTOL orbit, hidden scanner, contact, chart, zoom, autopilot; no page errors
-
-82/82 automated core/host checks; 2/2 Chromium UI journeys. Browser used set_content; physical hardware not tested.
+PASS malformed basis rejected
+PASS unauthenticated snapshot endpoint blocked
+PASS two independent sensor configurations
+PASS unassigned sensor can mark observed contact
+PASS invented target rejected
+PASS one authoritative mark delivered to main
+PASS no duplicate delivery
+PASS sensor cannot steer
+PASS sensor heartbeat does not extend pilot input
+PASS another main screen cannot seize active lease
+PASS sensor replay rejected
+PASS expired simulation unavailable
+PASS surface player cannot relay from ship
+PASS original full mesh bytes verified by host
+PASS LAN cannot read fleet/admin endpoints
+15/15 crew checks passed

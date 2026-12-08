@@ -1,3 +1,7 @@
+# Update 10 — Fleet and local crew
+
+See [Fleet and Crew](../docs/FLEET_CREW.md) for the current graphics, phone sensors and local hosting. Standalone PLAY.html contains the exact original six low-poly models; the hosted launcher supplies all three LODs. Older notes below are historical.
+
 # Update 09A — Living Dimensions
 
 See [Living Dimensions](../docs/LIVING_DIMENSIONS.md) for the restored immersive orbital renderer, new traffic, projections and controls. The previous guide below still applies.

@@ -1,3 +1,7 @@
+# Update 10 tests
+
+`node test_crew.cjs` covers the new phone sensor relay, input authority, snapshot validation, expiry, mesh asset verification and endpoint isolation. `python test_browser.py` now also exercises two phone contexts and full-resolution model inspection. See [FLEET_CREW.md](FLEET_CREW.md).
+
 # Update 08 regression checks
 
 Run `node game/test_observatory.cjs` from the release folder (or root `RUN_TESTS.bat`). This suite checks independent slices, native distance filtering, occlusion and signs, world/ship frames, canonical marks, deduplication and source provenance, chart separation, guidance and tangent geometry. Optional `python game/test_observatory_browser.py` walks the character from the planet into orbit and checks the actual UI. Chromium path can be set with CHROMIUM. Hardware tests still needed: Windows launcher, controllers, phones, low-end performance, keyboard-only terminal navigation.

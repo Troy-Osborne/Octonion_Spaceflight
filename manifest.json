@@ -1,6 +1,6 @@
 {
   "game": "octonion-spaceflight",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "files": [
     {
       "path": "START_WINDOWS.bat",
@@ -8,15 +8,15 @@
     },
     {
       "path": "RUN_TESTS.bat",
-      "sha256": "d83819dfbf58e4d39f831614ee91414b009ef10d44d1f2c8b71daba407dd17af"
+      "sha256": "4077c241083ede7e175788c3c2e8560bcfd31bb792dbb03ea1424c971ef140b5"
     },
     {
       "path": "launcher.html",
-      "sha256": "49fdad5b0b1ea3e404b5ce2a84ddedd8629f38940872d2cde3a429a7580cc2db"
+      "sha256": "da3596d22bfdc2af9e11d709702524dc5e2b410f1e39b736178fcc3e6e157d01"
     },
     {
       "path": "host.cjs",
-      "sha256": "5117bed92d1af3b7ad05e070e6212eb58cbc1096db46993e458c2421addd1953"
+      "sha256": "014e41ad7ece40154a8f303ac5b21f02876a1c53a3f72a3e59b1757083d951bc"
     },
     {
       "path": "input.js",
@@ -24,11 +24,11 @@
     },
     {
       "path": "phone.html",
-      "sha256": "614d9c8dd3767028e5a5a67a2f881c504edd90205084d78c840e4c87c2b8ae24"
+      "sha256": "d57a710193828d4c473b4283aa10913634e2aaabcdbf5c86419bc5cf16ed3bbb"
     },
     {
       "path": "game/PLAY.html",
-      "sha256": "b13da6ee9495862d8a128c33316e8cc35bcd27305f9e0431e3f4f6dc64391712"
+      "sha256": "2233abf657a51c81ac20a4a5851a5be76847e8fdad55ea0fab7932f7d5a1f064"
     },
     {
       "path": "game/core.js",
@@ -44,7 +44,7 @@
     },
     {
       "path": "game/ui.js",
-      "sha256": "adaa40aed93fa29cae4a43b2e4a593a2955a96285ea84a53024a3dc3c80cf715"
+      "sha256": "4037101d352da4d376ab9da3941803b787b0814fc75a4be79150a5b10f5e336d"
     },
     {
       "path": "game/flight-core.js",
@@ -56,11 +56,11 @@
     },
     {
       "path": "game/shell.html",
-      "sha256": "545288135669a57fcf775b695e63b3f879f5311acfdb9cfe3806bfacfbca251d"
+      "sha256": "c5229ec42e76062f8fac1954b06971a61401867fddcf0bbb0cf93b2b2bb7c2b9"
     },
     {
       "path": "game/bundle.py",
-      "sha256": "64a4cf6432fe9f945110a137a5e1c7c066b83cd305240fb6520a8f2c1860acd9"
+      "sha256": "82c22d44b272d1ecc432d670ca5e74997c675005cb9c04a496c2ed571483fc28"
     },
     {
       "path": "game/test.cjs",
@@ -76,11 +76,11 @@
     },
     {
       "path": "test.cjs",
-      "sha256": "4b2246e91d570a58279e92488d42e1c7388b2b6c1ab9fa8cdebee47fc335e610"
+      "sha256": "325d0a8f8eb7ca1bd9fb3208bfdb65372c9d680d0d9c1328df1661c40b722354"
     },
     {
       "path": "README.md",
-      "sha256": "83278ace63fec6e91c721287a588c8749e2a42e00ce99390df63766619e88e1f"
+      "sha256": "8050e6868fcd009b24d55bd6104fa56e25d76aab10b75b087fded2c349f0a704"
     },
     {
       "path": "docs/OBSERVATORY.md",
@@ -92,11 +92,11 @@
     },
     {
       "path": "docs/TESTING.md",
-      "sha256": "943ae2bb88643b6c1fd05d5584bc8115bfe43853da8e72e43a511f6c5c71e453"
+      "sha256": "deb22dd1c7c642adf766854e673107ddbf2ce29ccdf90a155d3e867f4dc72dd4"
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "sha256": "4598c93ebcb18fad8253a4143c230a2084e0565c2276d8949f43207dc63f7301"
+      "sha256": "755ecee2f9d123bdc92bf10ad01661d3c0b4488f0816d51257634f5732f2fa48"
     },
     {
       "path": "game/living.js",
@@ -104,7 +104,7 @@
     },
     {
       "path": "game/living-ui.js",
-      "sha256": "bab1d085dbfb80a01305069c3b779532e120895178ddedf3769119621a6bf127"
+      "sha256": "b9ba363518c6997b478d6a823dc927c2fd9d211de01a4ceb0b14eaa79b01fa63"
     },
     {
       "path": "game/test_living.cjs",
@@ -117,6 +117,42 @@
     {
       "path": "docs/LIVING_DIMENSIONS.md",
       "sha256": "89a2303d2e70df325d7c7ca9b81db657ac374cc1fd32b97edee395aa61a3bbeb"
+    },
+    {
+      "path": "crew.cjs",
+      "sha256": "4ae70ad3c232bb0103186e56869a5e04ec90980fb6381d527248d94dc28ec0fa"
+    },
+    {
+      "path": "test_crew.cjs",
+      "sha256": "278b0ad862bcde2761e3d24d14100d2dfea0b3286cae501ee1db15a8163bf596"
+    },
+    {
+      "path": "game/fleet-lite.js",
+      "sha256": "c68ee4c6646b4dfee47d381886378569d65c24106895edc633c6e8c8b1d6d9a0"
+    },
+    {
+      "path": "game/fleet-renderer.js",
+      "sha256": "070d997c61be10f27a0bd51c55da1351acdd7619263ead21afa04c027420be74"
+    },
+    {
+      "path": "game/fleet-scene.js",
+      "sha256": "2e60cc831cf5c5de80baeb46268a159e4896ab62b21b4ab5f32bf5eeac43e19f"
+    },
+    {
+      "path": "docs/FLEET_CREW.md",
+      "sha256": "b1ec2eb1cfcbde3661efc4305c3a71df2ba2b1778aaf436a7ff756db7b5f6e15"
+    },
+    {
+      "path": "test_browser.py",
+      "sha256": "9d6da9ccef46e1821fa07029e62a2c9c857c0dce0ccdac9afaf9c95e1ed81d36"
+    },
+    {
+      "path": "game/README.md",
+      "sha256": "bc30ee81f287fcadeadccda555008e8cbc664305a35411ec2b27727b213a9ad0"
+    },
+    {
+      "path": "docs/NETWORK.md",
+      "sha256": "c15d5c5c04f88c9d43193ef90ff1c3c936a47a938f34277429a772c75038a5cc"
     }
   ]
 }

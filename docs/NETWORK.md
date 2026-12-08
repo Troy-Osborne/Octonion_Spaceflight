@@ -1,3 +1,7 @@
+# Update 10 LAN crew extension
+
+See [FLEET_CREW.md](FLEET_CREW.md) for the current `/api/crew` and `/sensor` endpoints, validation, pilot authority and trust boundary. Older protocol description below remains useful for remote input.
+
 # Phone controller protocol v1
 
 ## Boundaries

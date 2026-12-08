@@ -1,3 +1,7 @@
+# Update 10 architecture extension
+
+The main-screen simulation remains the sole authority in this local co-op prototype. `crew.cjs` validates pose snapshots and instrument queries using the existing contact registry; `game/fleet-scene.js` maps imported mesh geometry into the current 8D projection without changing physical state. The local server provides exact archived assets, standalone embeds low detail. [Contract and limitations](FLEET_CREW.md).
+
 # Update 08 extension
 
 `observatory.js` contains the pure instrument geometry, radar merge and tangent preview; `observatory-ui.js` owns per-pane settings, rendering and local UI. `ui.js` integrates the optional console with the existing contact log and guidance. See [CONTACT_CONTRACT.md](CONTACT_CONTRACT.md) for the proposed network authority boundary, and [OBSERVATORY.md](OBSERVATORY.md) for semantics. Existing core flight state remains the only source of vessel pose. The launcher is still local-first.
