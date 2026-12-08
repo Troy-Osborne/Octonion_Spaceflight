@@ -1,3 +1,11 @@
+# Update 13 — Aster Horizons (0.13.0)
+
+Explore a deterministic 192 × 144 local surface region with wetlands, causeways, settlements, a drivable rover and five linked airfields. The original Aster outpost and story route remain. Fly manually, guide to an airport approach beacon, land and walk at another settlement. Three modular orbital ring assemblies enrich the native 8D landscape. Select a terrain preset in the game or use the optional SWI-Prolog recipe planner and import its JSON output.
+
+[Regional player and developer guide](docs/ASTER_HORIZONS.md) · [Project completion contract](docs/COMPLETION.md).
+
+The expanded region is available in solo and local shared-screen mode. The dedicated internet expedition retains its previous gameplay and persistent survey archive; regional server authority and full world saves remain planned. Core tests were executed in a JavaScript isolate; physical hardware, browser performance, Windows installation and SWI-Prolog execution were not verified for this milestone.
+
 # Update 12 — The Two Paths (0.12.0)
 
 Optional, character-first narrative adventure in the solo game. Meet Tavi on Aster, investigate the hidden Ana relay, study the Associator Rift and return to the Anchorage. Choices affect journal facts and subsequent conversations. Guided flight is available for unlocked story destinations; fast travel is restricted to previously visited destinations, in orbit and at rest. Collapse the story panel to play freely. Journal export/import and explicit restart are included. Dedicated multiplayer keeps its existing procedural SWI-Prolog expedition and is not affected by local story progress.
@@ -20,7 +28,7 @@ Six new native 8D wonders: E8, 8-cube, 24-cell, quaternionic Hopf fibres, octoni
 
 Run `START_WINDOWS.bat` (Node.js required for LAN). Select Multiplayer (host), enable the LAN controller service, then Open shared game. Pair up to eight phones with the displayed private network address and code. Assign one as pilot; the others can independently configure sensor consoles and relay observed contacts to the shared radar. Standalone `game/PLAY.html` remains available for solo play with original low-poly fleet meshes. Hosted mode automatically verifies and loads the full original six models, with adaptive LOD and an inspection screen. [Fleet and crew guide](docs/FLEET_CREW.md). No full remote game clients yet.
 
-> **Repository status:** Update 11 (v0.11.0) is the current playable release. Earlier offline-release wording below is historical. See [Living Dimensions](docs/LIVING_DIMENSIONS.md) for immersive flight, procedural scenery and moving traffic, [ROADMAP.md](ROADMAP.md) for the programme and [legacy/README.md](legacy/README.md) for preserved prototypes.
+> **Repository status:** Update 13 (v0.13.0) is the current development milestone. Earlier offline-release wording below is historical. See [Living Dimensions](docs/LIVING_DIMENSIONS.md) for immersive flight, procedural scenery and moving traffic, [ROADMAP.md](ROADMAP.md) for the programme and [legacy/README.md](legacy/README.md) for preserved prototypes.
 
 # Update 09A — Living Dimensions
 

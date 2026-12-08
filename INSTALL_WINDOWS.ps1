@@ -17,13 +17,13 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 try {
   Get-ChildItem -LiteralPath $source -Force | Where-Object { $_.Name -notin @('.git','node_modules','.octonion-managed') } | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $stage -Recurse -Force }
   $manifest = Get-Content -LiteralPath (Join-Path $stage 'manifest.json') -Raw | ConvertFrom-Json
-  if ($manifest.game -ne 'octonion-spaceflight' -or $manifest.version -ne '0.12.0') { throw 'Unexpected game or version.' }
+  if ($manifest.game -ne 'octonion-spaceflight' -or $manifest.version -ne '0.13.0') { throw 'Unexpected game or version.' }
   foreach ($entry in $manifest.files) {
     if ($entry.path -notmatch '^[-\w.]+(/[-\w.]+)*$' -or $entry.path.Split('/') -contains '..' -or $entry.path.Split('/') -contains '.') { throw 'Invalid manifest path.' }
     $file = Join-Path $stage $entry.path
     if (!(Test-Path -LiteralPath $file -PathType Leaf) -or (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.sha256) { throw "Checksum failed: $($entry.path)" }
   }
-  Set-Content -LiteralPath (Join-Path $stage $marker) -Value '0.12.0'
+  Set-Content -LiteralPath (Join-Path $stage $marker) -Value '0.13.0'
   if (Test-Path -LiteralPath $current) { Move-Item -LiteralPath $current -Destination $backup }
   try { Move-Item -LiteralPath $stage -Destination $current } catch { if ((Test-Path -LiteralPath $backup) -and !(Test-Path -LiteralPath $current)) { Move-Item -LiteralPath $backup -Destination $current }; throw }
   Write-Host "Installed: $current"

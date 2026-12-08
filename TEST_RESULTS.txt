@@ -123,3 +123,6 @@ PASS LAN cannot read fleet/admin endpoints
 
 PASS geometry browser: six models, full detail, octonion/plane, slice, auto-turn, shared radar, chart and guidance; no page errors
 Browser test loaded standalone HTML directly in Chromium; physical hardware not tested.
+
+Update 13 — Aster Horizons
+JavaScript isolate with actual core modules and an assertion adapter: 45/45 original flight/math, 21/21 story, 15/15 regional tests passed (81 checks). Standalone inline script parsed. Other Node host, browser, hardware, Windows and SWI-Prolog suites not rerun. No claim of performance or full roadmap completion.

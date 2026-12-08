@@ -8,6 +8,8 @@ node test_living.cjs
 if errorlevel 1 goto failed
 node test_story.cjs
 if errorlevel 1 exit /b 1
+node test_region.cjs
+if errorlevel 1 exit /b 1
 node test_geometry.cjs
 if errorlevel 1 goto failed
 echo ALL GAME CHECKS PASSED
