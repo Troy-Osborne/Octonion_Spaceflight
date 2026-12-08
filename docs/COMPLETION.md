@@ -1,0 +1,12 @@
+# Completion contract — living worlds and legacy
+
+The December 2026 Future Development Plan (pages 2–10) remains the acceptance baseline: offline, LAN and dedicated modes converge on one simulation, separate transport/storage adapters, optional logical adventures, deterministic worlds, typed assemblies, and measured release gates. Aster Horizons adds a regional surface milestone, not a declaration that the project is finished.
+
+- Consolidation: one version, manifest, reversible install, full flight/world/profile saves and migrations. Verify no-network continuation and interrupted install recovery.
+- Surface worlds: expand from bounded local charts to streamed sectors, mixed biomes (wetlands, coasts, forest, industrial), roads, docks, rail, airfields and linked settlements. Distinguish terrain height, surface collision and native orbital embedding. Add watercraft, cargo rovers, ground traffic, ramps, raised walkways and reachable interiors. Measure low-spec rendering and verify connectivity.
+- Space: preserve octonion orientation as central mechanic; expand modular rings, stations and factories into navigable assemblies with typed ports, nested structures, independent observation and resource constraints. Keep ray/projection distinction and test frame invariants.
+- Procedural logic: Prolog chooses and refines validated recipes from constraints, not arbitrary scripts. Extend the same versioned recipe schema to settlements, shipyards, habitats and stories; generate deterministic seeds, preserve confirmed observations separately from hypotheses, and require solvability/rollback tests.
+- Local and hosted: migrate regional simulation and story events to server authority; preserve phone controllers and per-person views. Implement reconnect, full state checkpoints, backup/restore, resource limits, multi-vessel navigation and cooperative cargo/repair. Test two physical phones and a gamepad; test real VPS upgrades with preserved volumes.
+- Final polish: story/free exploration parity, accessible controls, audio, optional high-quality cinematic jobs, tested low-spec Windows and mobile, developer guides and release archive. Do not claim completion before the PDF gates pass. Experimental sedenion systems remain isolated from standard physical rotations.
+
+The initial regional milestone deliberately does not retire the existing dedicated game or original legacy prototypes. Subsequent milestone ordering can adapt to measured regressions; feature claims must be backed by execution evidence.
