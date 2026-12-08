@@ -1,22 +1,10 @@
 {
   "game": "octonion-spaceflight",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "files": [
     {
       "path": ".dockerignore",
       "sha256": "f6ee44e57dbb54d40116d83c4875961d3f237aadf309f2355eabed3f40494c79"
-    },
-    {
-      "path": "README.md",
-      "sha256": "909cac9b5d785c75e66df8deb89517630f831bfeb7ff6b998e7a346561dabf0c"
-    },
-    {
-      "path": "RUN_TESTS.bat",
-      "sha256": "b3d40cc623dcd626e156413c5cea355cf76682612c5f4190a0fcdeea8fc56a19"
-    },
-    {
-      "path": "START_WINDOWS.bat",
-      "sha256": "89c4a21f6870a32bfcb68dcb08fdafdae67c6e0c7f92eb46999be3794ce22df2"
     },
     {
       "path": "crew.cjs",
@@ -27,20 +15,12 @@
       "sha256": "69aa73cf5bc3377a7d97f2e8d2bb773195815efe225af7f1be6f5b9306bbe14f"
     },
     {
-      "path": "dedicated/Caddyfile",
-      "sha256": "f9305a3fb2adcf32ebea10500414b6ba748671fa278dcbad576361880c0c59c3"
-    },
-    {
-      "path": "dedicated/Dockerfile",
-      "sha256": "dc6426753fd6bbb869ff7ae0686148eccf822296e62d033f434c9371a2dc3d67"
-    },
-    {
-      "path": "dedicated/README.md",
-      "sha256": "20d9b9ce1b56fd422ef071b5c061ee57bd9d7115d6b06926dc1e01eae347cd5a"
-    },
-    {
       "path": "dedicated/archive.cjs",
       "sha256": "94524182d7cd7ddc18f588e1ce95ebc59910c20ed37e5c4f521608b8593f1672"
+    },
+    {
+      "path": "dedicated/Caddyfile",
+      "sha256": "f9305a3fb2adcf32ebea10500414b6ba748671fa278dcbad576361880c0c59c3"
     },
     {
       "path": "dedicated/cinema.js",
@@ -63,8 +43,16 @@
       "sha256": "37ea27e885ef77a409389e03c5ff7d6b3e4feda0783ba6f9afebc418eec1ac87"
     },
     {
+      "path": "dedicated/Dockerfile",
+      "sha256": "dc6426753fd6bbb869ff7ae0686148eccf822296e62d033f434c9371a2dc3d67"
+    },
+    {
       "path": "dedicated/expedition.cjs",
       "sha256": "64b75d6ca7ef84fef92737ad891318396ef1efa19508552daee764e852ff226c"
+    },
+    {
+      "path": "dedicated/README.md",
+      "sha256": "20d9b9ce1b56fd422ef071b5c061ee57bd9d7115d6b06926dc1e01eae347cd5a"
     },
     {
       "path": "dedicated/server.cjs",
@@ -103,6 +91,10 @@
       "sha256": "fd7bafd0874fd614125344108f2ff110c019829dd368f07c7bab05a1c7b88f18"
     },
     {
+      "path": "docs/INSTALLATION.md",
+      "sha256": "630703bce29ce2105f5e7d2ee2f572e828c5686a320a7d7da7f6d83bc58d8934"
+    },
+    {
       "path": "docs/LIVING_DIMENSIONS.md",
       "sha256": "89a2303d2e70df325d7c7ca9b81db657ac374cc1fd32b97edee395aa61a3bbeb"
     },
@@ -115,20 +107,16 @@
       "sha256": "ac1fe3b1038221c2dd922f3c3b7eb217edb125a1969c662905854975eb6dbf15"
     },
     {
+      "path": "docs/STORY.md",
+      "sha256": "7ef6f8e8a72101ae2ddfd6a558305a908744d1584b27515bf31b34c2b8845db3"
+    },
+    {
       "path": "docs/TESTING.md",
       "sha256": "5cc1bceb742a6f523166f3c88c48e584d0f26f87d7ac465b1ed70fcf0def7137"
     },
     {
-      "path": "game/PLAY.html",
-      "sha256": "3782f86606c970d3070135e1b218b7328b168005d0f79367f42687632e42d23f"
-    },
-    {
-      "path": "game/README.md",
-      "sha256": "0801e42c06b8997f79e6cb2cbc9ddc2569c8ae0feb4433d8584f3316a63e4698"
-    },
-    {
       "path": "game/bundle.py",
-      "sha256": "9de05e4235f1a500f70d3694a85dbdd7b28330e663f135abee075303f8f04467"
+      "sha256": "40a429669a130612c31c8f51d87290baf8e86ee022092ff6c8e97430361f6bc1"
     },
     {
       "path": "game/core.js",
@@ -179,60 +167,100 @@
       "sha256": "899b56b23e3a5adbd0aad638fe965c4732f486b46f2d09157e50bf0efb5ddb21"
     },
     {
+      "path": "game/PLAY.html",
+      "sha256": "0a79b72d38228e1be0bff945c513a703e111fcf32a38217646f6200002d8b6d8"
+    },
+    {
+      "path": "game/README.md",
+      "sha256": "0801e42c06b8997f79e6cb2cbc9ddc2569c8ae0feb4433d8584f3316a63e4698"
+    },
+    {
+      "path": "game/RUN_TESTS.bat",
+      "sha256": "bb101853dc9dfde6866bfb503dea4ee737f31625fc4bcd9ffe354d36166fc7af"
+    },
+    {
       "path": "game/shell.html",
-      "sha256": "5bebf5571b50cf9618565e53a54161cf3f5024d20f066e86493034236f1a2d86"
+      "sha256": "c20ac53c1eda72ad5a8b410e6d72a66b8dc97df143c1fd2381901fa3b37f77cb"
     },
     {
-      "path": "game/test.cjs",
-      "sha256": "1393a221de25065a8ed97a0173eca5a0105cee05086d4a7b8966143d2860391f"
+      "path": "game/story-ui.js",
+      "sha256": "175abe543f044b47ece57b78390d1286733782776b8b1dcad5c7e270229861bd"
     },
     {
-      "path": "game/test_geometry.cjs",
-      "sha256": "4615b5f432234f42e59ae2e24056c43b925fc6cc63e5a2a00eafe1461cc51368"
+      "path": "game/story.js",
+      "sha256": "81c71c80379f29498d012a1f58fce676bfa6f1f7f2b35ca07bd068254939a7c1"
     },
     {
       "path": "game/test_geometry_browser.py",
       "sha256": "43159de493b9266e4ad720cf25a164e276aa3d51e6b85aad2442ab842dd2ccb4"
     },
     {
-      "path": "game/test_living.cjs",
-      "sha256": "d95eabf1ec31c7d0ab7bd86b35bcecb965e59ea2f51dabf8c95420c0988a2273"
+      "path": "game/test_geometry.cjs",
+      "sha256": "4615b5f432234f42e59ae2e24056c43b925fc6cc63e5a2a00eafe1461cc51368"
     },
     {
       "path": "game/test_living_browser.py",
       "sha256": "7dccb51ec8d24d2de49eaf501d1c403a534d0ce390e3ecbb3387af2ab167cbbb"
     },
     {
-      "path": "game/test_observatory.cjs",
-      "sha256": "db7cee845d37df2cd1c430b54602aa6a15e087100a14af30dda6b209e509fac1"
+      "path": "game/test_living.cjs",
+      "sha256": "d95eabf1ec31c7d0ab7bd86b35bcecb965e59ea2f51dabf8c95420c0988a2273"
     },
     {
       "path": "game/test_observatory_browser.py",
       "sha256": "51ab35feee3ac9db694d8aae18b0ace97de1de06be7628837ed5910e9c8db7ba"
     },
     {
+      "path": "game/test_observatory.cjs",
+      "sha256": "db7cee845d37df2cd1c430b54602aa6a15e087100a14af30dda6b209e509fac1"
+    },
+    {
+      "path": "game/test_story.cjs",
+      "sha256": "ccda0cd449512b14137921ceeac944d1766f85f98e4be32923598de9497e70bd"
+    },
+    {
+      "path": "game/test.cjs",
+      "sha256": "1393a221de25065a8ed97a0173eca5a0105cee05086d4a7b8966143d2860391f"
+    },
+    {
       "path": "game/ui.js",
-      "sha256": "a57ebca8b9a07cd98fed07a09619040ea840cfbab6b061c4531af257f71771bf"
+      "sha256": "d44cbc01da20d19efd07ccb26732398f1feca427c5297413231be8cd99e98601"
     },
     {
       "path": "host.cjs",
-      "sha256": "4bf7558c6c8e38ae9968ef6db169c4e548b652c4c9624c7658e8444f47e7b4fe"
+      "sha256": "b7475715d7142ba67d016f5eb7a11ec5bab7d720d78c781ad9dcdca471f6bc80"
     },
     {
       "path": "input.js",
       "sha256": "dd5728e45f4fb6d98ad7c744a6582903f3199ebb62a39976ee9369f4b551f54b"
     },
     {
+      "path": "INSTALL_WINDOWS.bat",
+      "sha256": "a55be28eed59cac56a9eeb51b94b350bf382899cbdcbaaee5d578bbb8a421335"
+    },
+    {
+      "path": "INSTALL_WINDOWS.ps1",
+      "sha256": "dbaf7da51c9baf8be6a44965c967d2f7e5a25be128e0e29a9f27bd1297abec91"
+    },
+    {
       "path": "launcher.html",
-      "sha256": "fe7f0efa16258a3bc43846f2d5d955012448ddd1f8692ae53dc7423b2b2805c9"
+      "sha256": "0548eb317e6b39326004b69497713b343270c66682d1aaf66a8d2bbcde2e6f11"
     },
     {
       "path": "phone.html",
       "sha256": "d57a710193828d4c473b4283aa10913634e2aaabcdbf5c86419bc5cf16ed3bbb"
     },
     {
-      "path": "test.cjs",
-      "sha256": "5b7c7d92c9d4f57ea1bc01db18e62c8f35bc85651e490e26a361c30b51bd1f83"
+      "path": "README.md",
+      "sha256": "493e3e189a32144de170c7be1554d6da9ca8823efac35e95cbdb03400bcd41b7"
+    },
+    {
+      "path": "RUN_TESTS.bat",
+      "sha256": "61fd081cb6c429c728ca6d355099dfb72f2f76a19351d7ae89a3cea4c3a49598"
+    },
+    {
+      "path": "START_WINDOWS.bat",
+      "sha256": "89c4a21f6870a32bfcb68dcb08fdafdae67c6e0c7f92eb46999be3794ce22df2"
     },
     {
       "path": "test_browser.py",
@@ -241,6 +269,10 @@
     {
       "path": "test_crew.cjs",
       "sha256": "278b0ad862bcde2761e3d24d14100d2dfea0b3286cae501ee1db15a8163bf596"
+    },
+    {
+      "path": "test.cjs",
+      "sha256": "c52d8d413d49962e622c264be77ccc1ed51e626e54d2cebdf154095b79c89504"
     }
   ]
 }
