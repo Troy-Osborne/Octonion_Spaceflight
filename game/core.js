@@ -19,7 +19,7 @@ function exit(s){if(!s.aboard||s.ship.phase!=='landed'||!near(s.deck,stations[0]
 function interact(s){if(!s.aboard){if(s.region?.driving)return R.toggleRover(s);if(board(s))return true;return s.region?R.toggleRover(s):false}let st=stations.find(t=>near(s.deck,t));if(!st)return false;if(st.id==='hatch')return exit(s);s.screen=st.id;s.notice=st.id==='pilot'?'Pilot controls active.':st.id==='scanner'?'Choose a sensor direction and select a contact.':'Optical raycast; hidden dimensions are not visible.';return true}
 function leaveScreen(s){s.screen='walk';s.notice='Walking inside the ship.'}
 function chooseCraft(s,type){if(s.aboard||s.region?.driving||s.ship.phase!=='landed'||!['vtol','runway'].includes(type))return false;
- if(s.region){const site=R.closest(R.world(s.region),s.ship);if(R.distance(site,s.person)>18||R.distance(site,s.ship)>18)return false;const loc=type==='vtol'?site.pad:site.runway;s.ship.type=type;s.ship.x=loc.x;s.ship.y=loc.y;s.ship.speed=0;s.ship.yaw=0;syncSurface(s);return true}
+ if(s.region){const site=R.closest(R.world(s.region),s.ship);if(R.distance(site,s.person)>18||R.distance(site,s.ship)>18)return false;const loc=type==='vtol'?site.pad:site.runway;s.ship.type=type;s.ship.x=loc.x;s.ship.y=loc.y;s.ship.speed=0;s.ship.yaw=type==='runway'?(loc.yaw||0):0;syncSurface(s);return true}
  s.ship.type=type;s.ship.x=type==='vtol'?pad.x:runway.x;s.ship.y=type==='vtol'?pad.y:runway.y;s.ship.speed=0;s.ship.yaw=0;syncSurface(s);return true}
 function surfaceHeight(s,x,y){return s.region?R.ground(s,x,y,terrain):terrain(x,y)}
 function surfaceWalk(s,a,b){const za=surfaceHeight(s,a.x,a.y),zb=surfaceHeight(s,b.x,b.y);return za!==null&&zb!==null&&Math.abs(zb-za)<=(s.region?.driving?.25:.15)}
@@ -45,7 +45,7 @@ function regionalFlight(s,k,dt){
 }
 function landRegion(s,id){if(!s.region||!s.aboard||s.ship.phase!=='orbit'||s.ship.orbitSpeed>.08||s.route)return false;
  const site=R.world(s.region).sites.find(v=>v.id===id);if(!site||norm(sub(s.ship.p,R.approach(site,PLANET,SCALE,CEILING)))>.35)return false;
- const sh=s.ship,loc=sh.type==='runway'?site.runway:site.pad;sh.x=loc.x;sh.y=loc.y;sh.alt=0;sh.speed=0;sh.yaw=0;sh.phase='landed';syncSurface(s);s.notice='Assisted approach complete: '+site.name;return true
+ const sh=s.ship,loc=sh.type==='runway'?site.runway:site.pad;sh.x=loc.x;sh.y=loc.y;sh.alt=0;sh.speed=0;sh.yaw=sh.type==='runway'?(loc.yaw||0):0;sh.phase='landed';syncSurface(s);s.notice='Assisted approach complete: '+site.name;return true
 }
 function enableRegion(s,raw){if(s.aboard||s.ship.phase!=='landed'||s.region?.driving||!near(s.person,{x:16,y:17},12)||!near(s.ship,pad,8))return false;if(s.region)for(const o of R.contacts(s.region,PLANET,SCALE,CEILING)){delete s.known[o.id];delete s.log[o.id];delete s.radar[o.id];if(s.selected===o.id)s.selected=null}
  s.region=R.create(raw);for(const o of R.contacts(s.region,PLANET,SCALE,CEILING)){s.known[o.id]=true;s.log[o.id]={id:o.id,name:o.name,p:o.p.slice(),kind:o.kind}}return true}

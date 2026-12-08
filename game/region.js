@@ -11,10 +11,10 @@ function smooth(x,y,seed,scale){let a=x/scale,b=y/scale,i=Math.floor(a),j=Math.f
 const home={id:'aster',name:'Aster Outpost',x:16,y:17,pad:{x:9,y:15},runway:{x:8,y:10,left:2,right:30,top:8.4,bottom:11.6},kind:'outpost'};
 const cache=new Map();
 function world(region){let p=profile(region.profile),key=JSON.stringify(p);if(cache.has(key))return cache.get(key);
- const sites=[home];for(const [i,[id,name,x,y,kind]] of [['reed','Reedwater Reserve',-33,42,'wetland'],['meridian','Meridian Aerodrome',82,22,'airport'],['lumen','Lumen Works',68,73,'industrial'],['ridge','Silver Ridge Observatory',-29,-24,'research']].entries()){
+ const sites=[home];for(let [i,[id,name,x,y,kind]] of [['reed','Reedwater Reserve',-33,42,'wetland'],['meridian','Meridian Aerodrome',82,22,'airport'],['lumen','Lumen Works',68,73,'industrial'],['ridge','Silver Ridge Observatory',-29,-24,'research']].entries()){
   x+=Math.floor(noise(i,8,p.seed)*9)-4;y+=Math.floor(noise(i,9,p.seed)*9)-4;
   const buildings=[];for(let j=0;j<p.density;j++)buildings.push({x:x-13+j*6,y:y+9,w:4,h:3,kind:j===0?kind:'habitat',hgt:1+Math.floor(noise(i,j,p.seed)*3)});
-  sites.push({id,name,x,y,kind,pad:{x:x-7,y:y+3},runway:{x:x-9,y:y-6,left:x-15,right:x+15,top:y-8,bottom:y-4},buildings});
+  sites.push({id,name,x,y,kind,pad:{x:x-7,y:y+3},runway:{x:x>32?x+9:x-9,y:y-6,left:x-15,right:x+15,top:y-8,bottom:y-4,yaw:x>32?Math.PI:0},buildings});
  }
  const roads=sites.slice(1).flatMap(s=>[{a:{x:16,y:17},b:{x:s.x,y:s.y},width:1.8},{a:{x:s.x,y:s.y},b:s.pad,width:1.6},{a:{x:s.x,y:s.y},b:{x:s.runway.x,y:s.runway.y},width:1.8}]);
  const w={profile:p,sites,roads};if(cache.size>=8)cache.delete(cache.keys().next().value);cache.set(key,w);return w
