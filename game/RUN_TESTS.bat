@@ -6,6 +6,8 @@ node test_observatory.cjs
 if errorlevel 1 goto failed
 node test_living.cjs
 if errorlevel 1 goto failed
+node test_geometry.cjs
+if errorlevel 1 goto failed
 echo ALL GAME CHECKS PASSED
 pause
 exit /b 0

@@ -1,3 +1,7 @@
+# Update 11
+
+Open Geometry atlas in orbital flight to explore six new forms; see [the Geometry Atlas guide](../docs/GEOMETRY_ATLAS.md).
+
 # Update 10 — Fleet and local crew
 
 See [Fleet and Crew](../docs/FLEET_CREW.md) for the current graphics, phone sensors and local hosting. Standalone PLAY.html contains the exact original six low-poly models; the hosted launcher supplies all three LODs. Older notes below are historical.

@@ -68,6 +68,17 @@ PASS octonion turn and inverse restore frame
 PASS traffic contacts mark native coordinate snapshot without global mutation
 PASS near plane clips behind camera safely
 9/9 living universe checks passed
+PASS 8-cube 256 vertices, 1024 edges, degree eight
+PASS E8 has 240 roots and 56 neighbours each
+PASS 24-cell has 24 vertices, 96 edges and degree eight
+PASS quaternionic Hopf fibres preserve base point under simultaneous right action
+PASS associator branches differ while every point remains unit
+PASS winding torus has constant radius in every complex plane
+PASS native embedding preserves length and is orthogonal
+PASS render edge budget unique, bounded and full detail exact
+PASS six native geometry beacons can be marked, charted and flown to
+PASS projection changes with hidden frame rotation
+10/10 geometry checks passed
 PASS defaults and validated preference boundaries
 PASS standard gamepad mapping and button edges
 PASS custom joystick axis mapping, inversion and disabled button
@@ -109,3 +120,6 @@ PASS surface player cannot relay from ship
 PASS original full mesh bytes verified by host
 PASS LAN cannot read fleet/admin endpoints
 15/15 crew checks passed
+
+PASS geometry browser: six models, full detail, octonion/plane, slice, auto-turn, shared radar, chart and guidance; no page errors
+Browser test loaded standalone HTML directly in Chromium; physical hardware not tested.

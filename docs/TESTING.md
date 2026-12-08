@@ -27,3 +27,6 @@ Optional browser tests require Python Playwright and Chromium. `python test_brow
 ## Reporting bugs
 
 Record release number, OS/browser, Node version, controller ID and mapping, relevant launcher/game mode and exact steps. Send terminal output, tests and screenshots. Avoid sharing live pairing code, device secrets or personal LAN addresses if publishing publicly. Existing simulation remains playable offline even if phone service cannot start.
+
+## Update 11
+Run `node game/test_geometry.cjs` and optionally `python game/test_geometry_browser.py`. See [GEOMETRY_ATLAS.md](GEOMETRY_ATLAS.md) for the exact mathematical scope.

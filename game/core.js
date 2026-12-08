@@ -1,6 +1,7 @@
 (function(root){'use strict';
 const F=typeof module!=='undefined'?require('./flight-core.js'):root.Flight;
 const L=typeof module!=='undefined'?require('./living.js'):root.Living;
+const A=typeof module!=='undefined'?require('./geometry.js'):root.GeometryAtlas;
 const {add,sub,mul,dot,norm,unit,rotate}=F, clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), axis=(i,sign=1)=>Array.from({length:8},(_,j)=>i===j?sign:0);
 const PLANET=[-9,0,0,0,0,0,0,0], SCALE=.05, CEILING=32, DT=1/60;
 const field={w:32,h:22}, pad={x:9,y:15}, runway={x:8,y:10};
@@ -29,7 +30,7 @@ function step(s,k,dt=DT,hidden=3){s.tick++;if(s.screen==='walk')movement(s,k,dt)
 function rayHit(origin,direction,objects,maxRange=80){let d=unit(direction),best=null;for(let o of objects){let v=sub(o.p,origin),b=dot(v,d),c=dot(v,v)-o.r*o.r,disc=b*b-c;if(disc<0)continue;let t=b-Math.sqrt(disc);if(t<.001)t=b+Math.sqrt(disc);if(t<.001||t>maxRange)continue;if(!best||t<best.t)best={object:o,t,point:add(origin,mul(d,t)),normal:unit(sub(add(origin,mul(d,t)),o.p))}}return best}
 function sensorFrame(sh,preset){let f=sh.frame;let i=preset.axis,sign=preset.sign||1;let d=mul(f[i],sign),u=f[i===0?1:0],v=f[i===2?1:2];if(i===1)u=f[0];let a=preset.angle||0,c=Math.cos(a),sn=Math.sin(a);return {d:add(mul(d,c),mul(u,sn)),u:add(mul(u,c),mul(d,-sn)),v}}
 function rayDirection(frame,x,y,zoom){return unit(add(frame.d,add(mul(frame.u,x/zoom),mul(frame.v,y/zoom))))}
-function objects(s){return contacts.concat(L.traffic(s.tick))}
+function objects(s){return contacts.concat(L.traffic(s.tick),A.contacts)}
 function select(s,o){if(!o||!objects(s).some(c=>c.id===o.id))return false;s.selected=o.id;s.log[o.id]={id:o.id,name:o.name,p:o.p.slice(),kind:o.kind};return true}
 function chart(s){if(!s.selected||!s.log[s.selected])return false;s.known[s.selected]=true;return true}
 function selected(s){return s.log[s.selected]||null}
