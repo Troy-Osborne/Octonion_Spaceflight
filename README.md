@@ -1,3 +1,9 @@
+# Update 12 — The Two Paths (0.12.0)
+
+Optional, character-first narrative adventure in the solo game. Meet Tavi on Aster, investigate the hidden Ana relay, study the Associator Rift and return to the Anchorage. Choices affect journal facts and subsequent conversations. Guided flight is available for unlocked story destinations; fast travel is restricted to previously visited destinations, in orbit and at rest. Collapse the story panel to play freely. Journal export/import and explicit restart are included. Dedicated multiplayer keeps its existing procedural SWI-Prolog expedition and is not affected by local story progress.
+
+[Story guide and rule architecture](docs/STORY.md) · [Windows installation and rollback](docs/INSTALLATION.md).
+
 # Shared expedition upgrade
 
 Walk with friends on the ship or ashore, approach a friendly haven, tilt the flight frame across hidden dimensions and render an orbital fly-by as a WebM. The dedicated server runs SWI-Prolog to generate destinations and revise predictions as crews survey them. [First voyage, cinema and VPS upgrade](dedicated/README.md).

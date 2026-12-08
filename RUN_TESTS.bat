@@ -8,6 +8,8 @@ node game\test_living.cjs
 if errorlevel 1 goto failed
 node game\test_geometry.cjs
 if errorlevel 1 goto failed
+node game\test_story.cjs
+if errorlevel 1 goto failed
 node test.cjs
 if errorlevel 1 goto failed
 node test_crew.cjs
