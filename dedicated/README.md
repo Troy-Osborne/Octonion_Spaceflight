@@ -2,6 +2,29 @@
 
 The VPS flies one Update 11 ship at 60 simulation steps per second. Each browser renders its own view from snapshots. The captain and up to eight guests share the ship, traffic and radar. Each person can inspect fleet models, change camera settings and configure dimensional instruments independently. The game starts aboard a landed VTOL with the pilot seat occupied.
 
+## First voyage with a phone crew
+
+Phone guests begin on the courier's deck. Drag the round pad to walk and watch the other crew markers. **Flight view** watches the shared cockpit. **Walk deck** returns to your own position. The captain assigns pilot authority from the crew selector. Manual forward and reverse acceleration in shared flight are 45% of the solo setting. Yaw and pitch run at 70% and VTOL climb at 72% of solo rates. Braking retains full authority.
+
+1. At the Aster pad, try **Go ashore**, walk around, then **Board ship**.
+2. As pilot, open **Navigation & rotation**, choose **Aster Anchorage** or a named haven, then **Approach & dock**. The ship gathers the crew, launches if needed, aligns in eight dimensions, brakes and docks. **Cancel approach** returns to manual flight. **Depart with crew** leaves the berth for free flight.
+3. In orbit, hold **Tilt +** or **Tilt −**. **Whole 3D frame** turns forward, side and up together into three distinct hidden axes. For example, targeting e3 turns them towards e3, e4 and e5. Choose an individual axis for a single rotation plane. The server keeps the axes orthonormal.
+4. At a generated haven, go ashore and choose **Survey this port** in Navigation. The survey is shared. Read the steward's activity, the confirmed facility and how many similar reports support the current prediction. The expedition is friendly to players.
+
+## Universe and survey records
+
+SWI-Prolog generates 48 havens with seeded 8D coordinates, materials, stewards, local activities and winding gardens. The Aster pad and Anchorage remain available. The default universe seed is 74021. An optional OCTO_UNIVERSE_SEED in dedicated/.env selects another universe (one to nine digits). Public predictions start from twelve authored survey examples. Prolog groups reports by material, counts the candidate facilities and selects the best-supported facility. Each newly surveyed haven contributes one observation, even if several guests visit it. The server retains counterexamples in the denominator. The Docker surveys volume keeps discoveries per seed across restarts. The active ship and passengers start fresh on restart.
+
+## Record and render an orbital fly-by
+
+Open **Cinematic studio** in orbit and press **Record orbital fly-by**. Fly and move the camera, then press **Finish take**, or let capture finish after ten seconds. **Save take** downloads the native camera path and generated scene catalogue. To render on another computer, open the game page there, expand Cinematic studio and use **Open take**. A saved take can render without joining the flight. Keep that browser tab open until the download finishes.
+
+Choose **Recorded pilot view** to replay your framing, or **Track ship from a fixed fly-by camera** to film the courier from beside its path. **Preview** exports 960 × 600. **Film** and **Archive** export 1920 × 1200 with eight and 64 spatial/temporal samples per frame respectively. The renderer interpolates the captured ship position, frame and camera, reconstructs traffic from simulation ticks and projects the native 8D geometry at high detail. Export is a silent, 24 fps VP8 WebM. Rendering runs on the viewing computer. Archive can be slow on integrated graphics. Desktop Chrome or Edge with WebCodecs VP8 encoding over HTTPS is recommended. **Cancel render** keeps the take. The live HUD and walking scenes are excluded.
+
+## Upgrade an existing dedicated flight
+
+From the checkout on feature/dedicated-flight, run `git pull --ff-only`, then run the same `sh dedicated/start.sh YOUR_HOSTNAME` command used during installation. Keep the existing dedicated/.env and any compose.override.yaml for an Nginx installation. Rebuilding restarts the flight and rotates the guest link. Open the captain link and copy a fresh crew invitation.
+
 ## Start a server
 
 Use a VPS with Git, OpenSSL, Docker Engine and Docker Compose v2. Point a DNS A record (and an AAAA record only if IPv6 works) at the VPS. Allow inbound TCP 80 and 443 in the VPS and provider firewalls. The bundled Caddy proxy needs those ports free for HTTPS. No display, GPU or desktop game process is required on the server.
@@ -12,7 +35,7 @@ From the repository root, substitute your real domain:
 sh dedicated/start.sh flight.example.com
 ```
 
-Open the **private captain link** printed in the terminal. Press **Copy crew link** and send that second link to your friend. They open it in their phone browser. The link grants access to this expedition. The captain link grants control over pilot assignment. For a first flight, hold **Climb** for about five seconds to reach orbit. Your friend can open **Digital viewports**, switch to a survey grid and tap a contact. Its mark appears on your radar. Select their displayed crew ID and choose **Assign pilot** to hand them the helm. Assign **Captain** to take it back.
+Open the **private captain link** printed in the terminal. Press **Copy crew link** and send that second link to your friend. They open it in their phone browser. The link grants access to this expedition. The captain link grants control over pilot assignment. For a first flight, hold **Climb** for about seven seconds to reach orbit. Your friend can open **Digital viewports**, switch to a survey grid and tap a contact. Its mark appears on your radar. Select their displayed crew ID and choose **Assign pilot** to hand them the helm. Assign **Captain** to take it back.
 
 The chart and instrument menus are local to each browser. The ship continues on its current trajectory when someone opens a menu or disconnects. Held controls expire after half a second without input. Idle seats expire after 90 seconds. Reloading the same tab normally resumes the same seat. Tap **Rejoin flight** if your seat expired. A new captain login takes the helm. Use one captain tab.
 
@@ -28,6 +51,6 @@ docker compose up -d
 
 Flight state is in memory. Restarting the flight service starts a new expedition and rotates the crew invitation. Copy a fresh crew link after restarting. The captain key is kept in the private dedicated/.env file. To rotate it, replace OCTO_HOST_KEY with a new random value and run the start script again.
 
-If HTTPS fails, check DNS, both firewalls and the Caddy logs. For a VPS with an existing reverse proxy, run Node 22+ directly with OCTO_HOST_KEY set to a random secret (32 characters minimum). Run `node dedicated/server.cjs` from the project root. It binds to 127.0.0.1:8780 by default. Proxy the full origin to that address over HTTPS, preserving the public Host header. Open the origin with /# followed by your host key. Public hosting uses this dedicated entry point. The Windows launcher and LAN pairing service have their own local workflow.
+If HTTPS fails, check DNS, both firewalls and the Caddy logs. For a VPS with an existing reverse proxy, install SWI-Prolog (swi-prolog-nox on Debian) and run Node 22+ directly with OCTO_HOST_KEY set to a random secret (32 characters minimum). Run `node dedicated/server.cjs` from the project root. It binds to 127.0.0.1:8780 by default. Proxy the full origin to that address over HTTPS, preserving the public Host header. Open the origin with /# followed by your host key. Public hosting uses this dedicated entry point. The Windows launcher and LAN pairing service have their own local workflow.
 
-Run `node --test dedicated/test.cjs` to exercise the server, alongside the existing repository tests.
+With swipl on PATH, run `node --test dedicated/test.cjs` to exercise the server, alongside the existing repository tests.

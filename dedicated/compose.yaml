@@ -4,8 +4,12 @@ services:
       context: ..
       dockerfile: dedicated/Dockerfile
     environment:
+      OCTO_SURVEY_DIR: /var/lib/octonion
+      OCTO_UNIVERSE_SEED: ${OCTO_UNIVERSE_SEED:-74021}
       OCTO_HOST_KEY: ${OCTO_HOST_KEY:?Run start.sh first}
     restart: unless-stopped
+    volumes:
+      - surveys:/var/lib/octonion
     read_only: true
     security_opt:
       - no-new-privileges:true
@@ -24,5 +28,6 @@ services:
       - certificates:/data
       - caddy_config:/config
 volumes:
+  surveys:
   certificates:
   caddy_config:

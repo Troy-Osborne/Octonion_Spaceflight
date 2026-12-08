@@ -12,11 +12,13 @@ const motion = new Set('wasdqzerb');
 const root = path.resolve(__dirname, '..');
 const fail = (status, message) => Object.assign(new Error(message), {status});
 
-function createFlight({hostKey, clock = Date.now}) {
+function createFlight({hostKey, clock = Date.now, seed=process.env.OCTO_UNIVERSE_SEED||'74021',
+  destinations=require('./universe.cjs').generate(seed),surveyDir=process.env.OCTO_SURVEY_DIR}) {
   if (!hostKey || hostKey.length < 32) throw Error('Set OCTO_HOST_KEY to a random secret of at least 32 characters');
   const invite = token(), clients = new Map();
   let host, pilot, keys = new Set(), inputAt = 0, axis = 3;
   const state = G.create();
+  const expedition=require('./expedition.cjs').expedition(state,destinations,require('./archive.cjs').archive(surveyDir,seed));
   // Start ready to launch, with instruments available to the first visitor.
   state.person = {...G.pad, z: 0};
   G.board(state);
@@ -24,6 +26,7 @@ function createFlight({hostKey, clock = Date.now}) {
   G.interact(state);
   function seat(id) {
     keys.clear();
+    expedition.clearRotation();
     pilot = id;
   }
   function prune() {
@@ -41,7 +44,7 @@ function createFlight({hostKey, clock = Date.now}) {
     if (!captain && [...clients.values()].filter(c => !c.captain).length >= 8)
       throw fail(409, 'All eight crew seats are occupied. Try again in 90 seconds.');
     const id = token(), label = crypto.randomBytes(3).toString('hex');
-    clients.set(id, {captain, label, seen:clock(), seq:-1, window:clock(), requests:0});
+    clients.set(id, {captain, label, seen:clock(), avatar:expedition.passenger(), seq:-1, window:clock(), requests:0});
     if (captain) {
       clients.delete(host);
       host = id;
@@ -60,20 +63,25 @@ function createFlight({hostKey, clock = Date.now}) {
       throw fail(400, 'Invalid controls');
     c.seq = b.seq;
     c.seen = clock();
+    const personal=b.walk===true || c.avatar.place!=='ship';
+    c.avatar.keys=new Set(personal?b.keys.filter(k=>motion.has(k)):[]);
+    c.avatar.at=clock();
     if (id === pilot) {
-      keys = new Set(b.keys.filter(k => motion.has(k)));
+      expedition.rotate(personal?null:b.rotation,clock());
+      keys = new Set(personal?[]:b.keys.filter(k => motion.has(k)));
       inputAt = clock();
       if (Number.isInteger(b.axis) && b.axis >= 3 && b.axis <= 7) axis = b.axis;
     }
     for (const a of b.actions) {
       if (!a || typeof a !== 'object') continue;
+      expedition.act(a,c,id===pilot,clients);
       if (a.op === 'seat' && c.captain) {
         const next = [...clients].find(([,v]) => v.label === a.target);
         if (next) seat(next[0]);
       } else if (a.op === 'observed') {
         if (a.profile && typeof a.profile === 'object')
           O.markObserved(state, a.id, a.profile, 'Scope '+c.label);
-      } else if (id === pilot) {
+      } else if (id === pilot && c.avatar.place==='ship') {
         switch (a.op) {
           case 'board': G.board(state); break;
           case 'interact': G.interact(state); break;
@@ -93,12 +101,16 @@ function createFlight({hostKey, clock = Date.now}) {
       }
     }
     const {ship, person, deck, aboard, screen, tick, route, radar, turnMode} = state;
-    return {label:c.label,world:{ship,person,deck,aboard,screen,tick,route,radar,turnMode}, pilot:id===pilot,
+    const {place,x,y}=c.avatar;
+    const people=[...clients.values()].filter(v=>v.avatar.place===place && clock()-v.seen<5000)
+      .map(v=>({label:v.label,x:v.avatar.x,y:v.avatar.y}));
+    return {label:c.label,avatar:{place,x,y},people,...expedition.status(),
+      ...(b.catalog || (Number.isInteger(b.revision) && b.revision!==expedition.revision)?{ports:expedition.ports,revision:expedition.revision}:{}),world:{ship,person,deck,aboard,screen,tick,route,radar,turnMode}, pilot:id===pilot,
       ...(c.captain ? {invite, seats:[...clients.values()].map(v=>({label:v.label,host:v.captain,active:v===clients.get(pilot)}))} : {})};
   }
   function step() {
     if (clock()-inputAt > 500) keys.clear();
-    G.step(state, keys, G.DT, axis);
+    expedition.step(keys,axis,clients,clock());
   }
   return {join,exchange,step};
 }
@@ -106,7 +118,7 @@ function createFlight({hostKey, clock = Date.now}) {
 function createServer(options) {
   const flight = createFlight(options);
   const template = fs.readFileSync(path.join(root,'game/PLAY.html'),'utf8');
-  const html = template.replace('</head>','<script src="/flight.js"></script></head>');
+  const html = template.replace('</head>','<link rel="stylesheet" href="/crew.css"><script src="/cinema.js"></script><script src="/deck.js"></script><script src="/flight.js"></script></head>');
   let last = performance.now(), acc = 0;
   const timer = setInterval(()=>{
     const now = performance.now();
@@ -123,6 +135,8 @@ function createServer(options) {
     try {
       if (req.method==='GET') {
         if (req.url==='/') return reply(200,'text/html; charset=utf-8',html);
+        const assets=new Map([['/deck.js','deck.js'],['/cinema.js','cinema.js'],['/crew.css','crew.css']]);
+        if (assets.has(req.url)) return reply(200,req.url.endsWith('.css')?'text/css':'text/javascript',fs.readFileSync(path.join(__dirname,assets.get(req.url))));
         if (req.url==='/flight.js') return reply(200,'text/javascript',fs.readFileSync(path.join(__dirname,'client.js')));
         if (req.url==='/fleet.js') return fleet(res);
       }

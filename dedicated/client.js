@@ -6,9 +6,9 @@ window.DedicatedFlight = function connectFlight(state, changed) {
     <button id="resumeFlight" hidden>Rejoin flight</button>
     <div id="captainTools" hidden><button id="inviteCrew">Copy crew link</button>
     <select aria-label="Pilot seat" id="pilotSeat"></select><button id="giveHelm">Assign pilot</button></div>
-    <div id="touchHelm" hidden aria-label="Flight controls"></div>`;
+`;
   document.querySelector('header').after(panel);
-  const status = panel.querySelector('[role=status]'), pad = panel.querySelector('#touchHelm');
+  const status = panel.querySelector('[role=status]');
   const key = location.hash.slice(1) || sessionStorage.getItem('flightKey');
   if (location.hash) {
     if (key !== sessionStorage.getItem('flightKey')) sessionStorage.removeItem('flightSession');
@@ -31,19 +31,8 @@ window.DedicatedFlight = function connectFlight(state, changed) {
   function clear() {held.clear(); taps.clear(); latestKeys=[];}
   window.addEventListener('blur',clear);
   document.addEventListener('visibilitychange',clear);
-  for (const [key,label] of Object.entries({w:'Forward',s:'Back',a:'Left',d:'Right',q:'Climb',z:'Descend',e:'Hidden +',r:'Hidden −',b:'Brake',interact:'Interact'})) {
-    const button=document.createElement('button');
-    button.textContent=label;
-    button.style.touchAction='none';
-    button.onpointerdown=e=>{
-      e.preventDefault();
-      button.setPointerCapture(e.pointerId);
-      if(key==='interact') command('interact');
-      else {held.set(e.pointerId,key); taps.add(key);}
-    };
-    button.onlostpointercapture=button.onpointerup=button.onpointercancel=e=>held.delete(e.pointerId);
-    pad.append(button);
-  }
+  const controls=ExpeditionDeck({state,enqueue,clear,held,taps,panel});
+  const cinema=FlightCinema(panel,state);
   const seat=panel.querySelector('#pilotSeat');
   panel.querySelector('#giveHelm').onclick=()=>enqueue('seat',{target:seat.value});
   panel.querySelector('#inviteCrew').onclick=async()=>{
@@ -62,21 +51,22 @@ window.DedicatedFlight = function connectFlight(state, changed) {
     s.selected=selected;
     if (pilot!==r.pilot) clear();
     pilot=r.pilot;
-    pad.hidden=!pilot;
+    controls.update(r);
+    cinema.sample(s,controls.ports());
     panel.querySelector('#captainTools').hidden=!r.invite;
     invite=r.invite;
     if (r.seats && JSON.stringify(r.seats)!==seatSignature) {
       seatSignature=JSON.stringify(r.seats);
       seat.replaceChildren(...r.seats.map(v=>new Option(v.host?'Captain':'Crew '+v.label,v.label,false,v.active)));
     }
-    status.textContent=pilot?'Pilot · connected':'Crew '+r.label+' · open Digital viewports to report contacts';
+    status.textContent=pilot?'Pilot · connected':'Crew '+r.label;
     changed();
   }
   async function poll() {
     if (pending) return;
     if (!key) {status.textContent='Open the private flight link from your captain.';return;}
     pending=true;
-    let delay=90;
+    let delay=90;const sent=performance.now();
     try {
       if (!session) {
         ({id:session}=await post('/join',{key}));
@@ -84,9 +74,10 @@ window.DedicatedFlight = function connectFlight(state, changed) {
       }
       const keys=document.hidden||performance.now()-lastSample>350?[]:[...new Set([...latestKeys,...held.values(),...taps])];
       taps.clear();
-      apply(await post('/flight',{seq:++seq,keys,axis,actions:actions.splice(0)}));
+      apply(await post('/flight',{seq:++seq,keys,axis,...controls.input(),actions:actions.splice(0)}));
+      delay=Math.max(18,90-(performance.now()-sent));
     } catch(e) {
-      clear(); pilot=false; actions=[]; pad.hidden=true;
+      clear(); pilot=false; actions=[]; controls.disconnect();
       if(e.status===401) {
         session=null;
         sessionStorage.removeItem('flightSession');
@@ -98,7 +89,7 @@ window.DedicatedFlight = function connectFlight(state, changed) {
         delay=null;
       }
       status.textContent='Flight disconnected · '+e.message;
-      delay=1500;
+      if(delay!==null) delay=1500;
     } finally {pending=false;if(delay!==null)setTimeout(poll,delay);}
   }
   // Existing cockpit actions operate on the shared ship through the server.
@@ -114,7 +105,8 @@ window.DedicatedFlight = function connectFlight(state, changed) {
   Observatory.unmark=(s,id)=>{command('unmark',{id});return pilot && unmark(s,id);};
   document.getElementById('reset').hidden=true;
   setTimeout(poll,0);
-  return {command, sample(keys,hidden,suppressed) {
+  return {command, deckVisible:controls.deckVisible, sample(keys,hidden,suppressed,view) {
+    controls.suppress(suppressed);cinema.view(view);
     latestKeys=suppressed?[]:[...keys];
     if(suppressed){held.clear();taps.clear();}
     axis=hidden;lastSample=performance.now();

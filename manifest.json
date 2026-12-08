@@ -8,11 +8,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "9019c1fd06fbe0cb4188e2ccc89adf0427fee1fb297205de73f3e3bfd8873b40"
+      "sha256": "909cac9b5d785c75e66df8deb89517630f831bfeb7ff6b998e7a346561dabf0c"
     },
     {
       "path": "RUN_TESTS.bat",
-      "sha256": "500ef7b65edfb9136c73ad690bc60e5e27bb2a2697a55f81ce01ed71aae0f71b"
+      "sha256": "b3d40cc623dcd626e156413c5cea355cf76682612c5f4190a0fcdeea8fc56a19"
     },
     {
       "path": "START_WINDOWS.bat",
@@ -32,23 +32,43 @@
     },
     {
       "path": "dedicated/Dockerfile",
-      "sha256": "e8dea5b46aa5857f1f9eaf88efe4f779d5b03ade139bdedf800d00b6f8102c2e"
+      "sha256": "dc6426753fd6bbb869ff7ae0686148eccf822296e62d033f434c9371a2dc3d67"
     },
     {
       "path": "dedicated/README.md",
-      "sha256": "75861cf3202330205f29609606ff88038c4d75eeb67ae4155f4d5e778842f9c6"
+      "sha256": "20d9b9ce1b56fd422ef071b5c061ee57bd9d7115d6b06926dc1e01eae347cd5a"
+    },
+    {
+      "path": "dedicated/archive.cjs",
+      "sha256": "94524182d7cd7ddc18f588e1ce95ebc59910c20ed37e5c4f521608b8593f1672"
+    },
+    {
+      "path": "dedicated/cinema.js",
+      "sha256": "501c7c72017ce68d800b36ea070df84eadce2c036f2271991c40e188cb11c6ed"
     },
     {
       "path": "dedicated/client.js",
-      "sha256": "278e1a176deb5217264e8bb90fa0f0f88044ca5ed72d3928c7b2b72940dbb78e"
+      "sha256": "c32455b1ecbe95b54d3ab8850bfed55f4fbd2c4af8dfe5277622ab5872b8cf68"
     },
     {
       "path": "dedicated/compose.yaml",
-      "sha256": "3aaa7b23357422e78b1aff990bb551b781114a57b4e3bd0f7abb09735718d688"
+      "sha256": "9628bce5fb23be7aa4749ceaed9f54cf2a6da58eec3726170146385ca79d4e4b"
+    },
+    {
+      "path": "dedicated/crew.css",
+      "sha256": "0fdbf6713356390698daac828386954f71163d8c82d945f69e40a39b24aa1306"
+    },
+    {
+      "path": "dedicated/deck.js",
+      "sha256": "37ea27e885ef77a409389e03c5ff7d6b3e4feda0783ba6f9afebc418eec1ac87"
+    },
+    {
+      "path": "dedicated/expedition.cjs",
+      "sha256": "64b75d6ca7ef84fef92737ad891318396ef1efa19508552daee764e852ff226c"
     },
     {
       "path": "dedicated/server.cjs",
-      "sha256": "8590d262c0b8830198fb339708fbf0ee4718e5c323ff15b14a072151eed07729"
+      "sha256": "b734bf74aab6df3c93d071b70d4145e56e807c6aaa34f39e52812517dd115734"
     },
     {
       "path": "dedicated/start.sh",
@@ -56,7 +76,15 @@
     },
     {
       "path": "dedicated/test.cjs",
-      "sha256": "22c21049b8b0c7e00a074ec6a5bcb691cfd177ed045c42aadacdee784318d09a"
+      "sha256": "9efca5d1fff30a242bc008a141fbb27b9c3ffdc1ea50fbb8090089b9508c2065"
+    },
+    {
+      "path": "dedicated/universe.cjs",
+      "sha256": "946e7d657fd827689007d5ae464d6ef043f286838fa3c88df2d8c7d03443a25a"
+    },
+    {
+      "path": "dedicated/universe.pl",
+      "sha256": "9f8e0e1a3e8c11faadb7ad6ef546bbec9747e4b1da9b887075b3d95a358510a8"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -92,7 +120,7 @@
     },
     {
       "path": "game/PLAY.html",
-      "sha256": "732d7d09c15697748dba03a22563f5fba565707f707954b2377838eca0298e68"
+      "sha256": "3782f86606c970d3070135e1b218b7328b168005d0f79367f42687632e42d23f"
     },
     {
       "path": "game/README.md",
@@ -104,7 +132,7 @@
     },
     {
       "path": "game/core.js",
-      "sha256": "d667be21a573c59a667f6073a89f6dde23ce0a14f44541f35ed9af74bef6e86c"
+      "sha256": "f51aadca4fa7cc0db9bddc6549a62e63dc0cfe0d4ba8d2cf249e8da755e65b5c"
     },
     {
       "path": "game/fleet-lite.js",
@@ -116,7 +144,7 @@
     },
     {
       "path": "game/fleet-scene.js",
-      "sha256": "2e60cc831cf5c5de80baeb46268a159e4896ab62b21b4ab5f32bf5eeac43e19f"
+      "sha256": "d1104c9287b2bfe0c8a5708d76362f069b7d834946a99027fd39269ede7a7dcc"
     },
     {
       "path": "game/flight-core.js",
@@ -124,7 +152,7 @@
     },
     {
       "path": "game/geometry-ui.js",
-      "sha256": "c28fb325663af8862834183c4224cd50df22cdbd6f3c196826cba9813b3e6006"
+      "sha256": "4f4894b58a63fac49a4dcbd57edf19bfacf69ea5e4ebd1182e2a38a3e7a53548"
     },
     {
       "path": "game/geometry.js",
@@ -136,7 +164,7 @@
     },
     {
       "path": "game/living-ui.js",
-      "sha256": "44e1445979fbaab4ce7f2e4eb3957d4189ddda2ea4cb06018af688ac6fb08292"
+      "sha256": "087483116e5296418e25197607b2a72509604bdc88806ddeef48fce2f8a03673"
     },
     {
       "path": "game/living.js",
@@ -184,7 +212,7 @@
     },
     {
       "path": "game/ui.js",
-      "sha256": "89c43523ebec6f529c5adffd514efb8f5c472b59b401075d9960c1df7e31d099"
+      "sha256": "a57ebca8b9a07cd98fed07a09619040ea840cfbab6b061c4531af257f71771bf"
     },
     {
       "path": "host.cjs",
