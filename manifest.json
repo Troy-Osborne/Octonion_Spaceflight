@@ -3,12 +3,16 @@
   "version": "0.11.0",
   "files": [
     {
+      "path": ".dockerignore",
+      "sha256": "f6ee44e57dbb54d40116d83c4875961d3f237aadf309f2355eabed3f40494c79"
+    },
+    {
       "path": "README.md",
-      "sha256": "63e1424d8e13a58a8acf9031520ad87aad22159eb681ab90feecb4236471c08d"
+      "sha256": "9019c1fd06fbe0cb4188e2ccc89adf0427fee1fb297205de73f3e3bfd8873b40"
     },
     {
       "path": "RUN_TESTS.bat",
-      "sha256": "89a72a2e035f00d54e9418284eb68fc9820ea42c91f969fc9dc41ecfebc517ee"
+      "sha256": "500ef7b65edfb9136c73ad690bc60e5e27bb2a2697a55f81ce01ed71aae0f71b"
     },
     {
       "path": "START_WINDOWS.bat",
@@ -17,6 +21,42 @@
     {
       "path": "crew.cjs",
       "sha256": "4ae70ad3c232bb0103186e56869a5e04ec90980fb6381d527248d94dc28ec0fa"
+    },
+    {
+      "path": "dedicated/.gitignore",
+      "sha256": "69aa73cf5bc3377a7d97f2e8d2bb773195815efe225af7f1be6f5b9306bbe14f"
+    },
+    {
+      "path": "dedicated/Caddyfile",
+      "sha256": "f9305a3fb2adcf32ebea10500414b6ba748671fa278dcbad576361880c0c59c3"
+    },
+    {
+      "path": "dedicated/Dockerfile",
+      "sha256": "e8dea5b46aa5857f1f9eaf88efe4f779d5b03ade139bdedf800d00b6f8102c2e"
+    },
+    {
+      "path": "dedicated/README.md",
+      "sha256": "75861cf3202330205f29609606ff88038c4d75eeb67ae4155f4d5e778842f9c6"
+    },
+    {
+      "path": "dedicated/client.js",
+      "sha256": "278e1a176deb5217264e8bb90fa0f0f88044ca5ed72d3928c7b2b72940dbb78e"
+    },
+    {
+      "path": "dedicated/compose.yaml",
+      "sha256": "3aaa7b23357422e78b1aff990bb551b781114a57b4e3bd0f7abb09735718d688"
+    },
+    {
+      "path": "dedicated/server.cjs",
+      "sha256": "8590d262c0b8830198fb339708fbf0ee4718e5c323ff15b14a072151eed07729"
+    },
+    {
+      "path": "dedicated/start.sh",
+      "sha256": "4160f86447daadfafe8e8caa0cf5d7ac1c77dce3d1bedd22766d027818054e5e"
+    },
+    {
+      "path": "dedicated/test.cjs",
+      "sha256": "22c21049b8b0c7e00a074ec6a5bcb691cfd177ed045c42aadacdee784318d09a"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -52,7 +92,7 @@
     },
     {
       "path": "game/PLAY.html",
-      "sha256": "e4fbd8517c417be5df7ed0047e3c27d5696bf58937c2457f61c1d01360ff6332"
+      "sha256": "732d7d09c15697748dba03a22563f5fba565707f707954b2377838eca0298e68"
     },
     {
       "path": "game/README.md",
@@ -144,11 +184,11 @@
     },
     {
       "path": "game/ui.js",
-      "sha256": "08dd0e86364fbb1f8b92dbcad142add18b00d2ece67183c2cac7acde3522018f"
+      "sha256": "89c43523ebec6f529c5adffd514efb8f5c472b59b401075d9960c1df7e31d099"
     },
     {
       "path": "host.cjs",
-      "sha256": "ced6dd750bba215f75ae610f5315b837cad61210c989174c22870f29a5a9dab3"
+      "sha256": "4bf7558c6c8e38ae9968ef6db169c4e548b652c4c9624c7658e8444f47e7b4fe"
     },
     {
       "path": "input.js",

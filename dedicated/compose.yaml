@@ -1,0 +1,28 @@
+services:
+  flight:
+    build:
+      context: ..
+      dockerfile: dedicated/Dockerfile
+    environment:
+      OCTO_HOST_KEY: ${OCTO_HOST_KEY:?Run start.sh first}
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - flight
+    environment:
+      FLIGHT_DOMAIN: ${FLIGHT_DOMAIN:?Run start.sh first}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+volumes:
+  certificates:
+  caddy_config:
