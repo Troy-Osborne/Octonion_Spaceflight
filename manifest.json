@@ -1,6 +1,6 @@
 {
   "game": "octonion-spaceflight",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "files": [
     {
       "path": ".dockerignore",
@@ -79,6 +79,14 @@
       "sha256": "755ecee2f9d123bdc92bf10ad01661d3c0b4488f0816d51257634f5732f2fa48"
     },
     {
+      "path": "docs/ASTER_HORIZONS.md",
+      "sha256": "bef45aef8d9fa70ff4aba3f4d8c1418fcb8695e8002c488861b2808dd46529cf"
+    },
+    {
+      "path": "docs/COMPLETION.md",
+      "sha256": "87ebba33956f2e031a307030b4a8705e82cb799af36cc0b541f135bd2c172b17"
+    },
+    {
       "path": "docs/CONTACT_CONTRACT.md",
       "sha256": "e9e2f0d92cdae15d59c59aee7cc95823eb48065cbd4d1f3909d6e621b9e6e8e9"
     },
@@ -116,11 +124,11 @@
     },
     {
       "path": "game/bundle.py",
-      "sha256": "40a429669a130612c31c8f51d87290baf8e86ee022092ff6c8e97430361f6bc1"
+      "sha256": "4a5e668de7973a3bda5e158197910643d21f2df682d527435e287ab44beef53a"
     },
     {
       "path": "game/core.js",
-      "sha256": "f51aadca4fa7cc0db9bddc6549a62e63dc0cfe0d4ba8d2cf249e8da755e65b5c"
+      "sha256": "fb34f76dfdc5f63b476c3fd94806291b7c6b7f77234decf303084f3aedeba24a"
     },
     {
       "path": "game/fleet-lite.js",
@@ -152,7 +160,7 @@
     },
     {
       "path": "game/living-ui.js",
-      "sha256": "087483116e5296418e25197607b2a72509604bdc88806ddeef48fce2f8a03673"
+      "sha256": "f4c6c58776002f0a5cf3e06cd32f8863b0664f136cae372c1c4f39c011e5cc90"
     },
     {
       "path": "game/living.js",
@@ -168,19 +176,27 @@
     },
     {
       "path": "game/PLAY.html",
-      "sha256": "0a79b72d38228e1be0bff945c513a703e111fcf32a38217646f6200002d8b6d8"
+      "sha256": "1b4f31f54f33b9da49b933b4214bb712783b36fb046d2c1fa2d3de6d2179d58b"
     },
     {
       "path": "game/README.md",
       "sha256": "0801e42c06b8997f79e6cb2cbc9ddc2569c8ae0feb4433d8584f3316a63e4698"
     },
     {
+      "path": "game/region-ui.js",
+      "sha256": "2ff2e7a4b718a7bdd350974a927aeda2f664775531d638b73dae03eb76d98834"
+    },
+    {
+      "path": "game/region.js",
+      "sha256": "0576125ea7bee8e790ea0ef6a039ea43def8db68daba3cc5e52b67b2ae53c059"
+    },
+    {
       "path": "game/RUN_TESTS.bat",
-      "sha256": "bb101853dc9dfde6866bfb503dea4ee737f31625fc4bcd9ffe354d36166fc7af"
+      "sha256": "14fc0795fcb3d208bbb33e569a8cf389a515110dc98b804ad05f11a4e9301039"
     },
     {
       "path": "game/shell.html",
-      "sha256": "c20ac53c1eda72ad5a8b410e6d72a66b8dc97df143c1fd2381901fa3b37f77cb"
+      "sha256": "5a7f8056b556945e80c10583fc00442eb637fdb0fe13bda1c1950d595848ab0d"
     },
     {
       "path": "game/story-ui.js",
@@ -215,6 +231,10 @@
       "sha256": "db7cee845d37df2cd1c430b54602aa6a15e087100a14af30dda6b209e509fac1"
     },
     {
+      "path": "game/test_region.cjs",
+      "sha256": "43f13c7821639d406e2d91f28e089be0ec4f385685719db47c47a21d9e0bb804"
+    },
+    {
       "path": "game/test_story.cjs",
       "sha256": "ccda0cd449512b14137921ceeac944d1766f85f98e4be32923598de9497e70bd"
     },
@@ -224,11 +244,11 @@
     },
     {
       "path": "game/ui.js",
-      "sha256": "d44cbc01da20d19efd07ccb26732398f1feca427c5297413231be8cd99e98601"
+      "sha256": "3f6e9b4b387ab7d2eab770325db668d037064c39fd624bc368d8498c8e0937ab"
     },
     {
       "path": "host.cjs",
-      "sha256": "b7475715d7142ba67d016f5eb7a11ec5bab7d720d78c781ad9dcdca471f6bc80"
+      "sha256": "a65229ef88013cd2f869fc2e7ed159765b57876126d2d6e6d9bba66e026556ec"
     },
     {
       "path": "input.js",
@@ -240,11 +260,11 @@
     },
     {
       "path": "INSTALL_WINDOWS.ps1",
-      "sha256": "dbaf7da51c9baf8be6a44965c967d2f7e5a25be128e0e29a9f27bd1297abec91"
+      "sha256": "e0b5cfc20146ac7b46722a9c8137d12c21110e25c2a0c6a03eff9e347afba77d"
     },
     {
       "path": "launcher.html",
-      "sha256": "0548eb317e6b39326004b69497713b343270c66682d1aaf66a8d2bbcde2e6f11"
+      "sha256": "fc636ea2e865bc9aef743132609261495ec2ae04911762a0584d6ed33f0db635"
     },
     {
       "path": "phone.html",
@@ -252,11 +272,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "493e3e189a32144de170c7be1554d6da9ca8823efac35e95cbdb03400bcd41b7"
+      "sha256": "0746b1a58b56d3c9f87ab86000012fbf33e2c46214fa0cc84069662f8f08f1ed"
     },
     {
       "path": "RUN_TESTS.bat",
-      "sha256": "61fd081cb6c429c728ca6d355099dfb72f2f76a19351d7ae89a3cea4c3a49598"
+      "sha256": "4fe6680c921f1ccef7a1183716727e8446b6baa90cd44facda291b031ec5d6e9"
     },
     {
       "path": "START_WINDOWS.bat",
@@ -271,8 +291,20 @@
       "sha256": "278b0ad862bcde2761e3d24d14100d2dfea0b3286cae501ee1db15a8163bf596"
     },
     {
+      "path": "TEST_RESULTS.txt",
+      "sha256": "d97c124ca145af48178656e696e39aad1a06f6780ed762858f0bfe369e90f357"
+    },
+    {
       "path": "test.cjs",
-      "sha256": "c52d8d413d49962e622c264be77ccc1ed51e626e54d2cebdf154095b79c89504"
+      "sha256": "7d617a35b98b5e02572d6afb02666c96184bbf5197913ef66e3963a61da9c91f"
+    },
+    {
+      "path": "tools/plan_region.cjs",
+      "sha256": "a5b12a15ef5919c2c44e0516db4a6ba34015c3a6cc2e05fd0352c8e5743fbf43"
+    },
+    {
+      "path": "tools/region_plan.pl",
+      "sha256": "05301f1324f77decf87a56b5e8cd54e93f1fcc527eb3be7c5109994b22f509d2"
     }
   ]
 }
