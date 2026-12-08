@@ -18,6 +18,8 @@ function createFlight({hostKey, clock = Date.now, seed=process.env.OCTO_UNIVERSE
   const invite = token(), clients = new Map();
   let host, pilot, keys = new Set(), inputAt = 0, axis = 3;
   const state = G.create();
+  // Same deterministic Aster terrain used by the standalone game.
+  if (!G.enableRegion(state,{seed:Number(seed)})) throw Error('Cannot initialise Aster region');
   const expedition=require('./expedition.cjs').expedition(state,destinations,require('./archive.cjs').archive(surveyDir,seed));
   // Start ready to launch, with instruments available to the first visitor.
   state.person = {...G.pad, z: 0};
@@ -106,7 +108,7 @@ function createFlight({hostKey, clock = Date.now, seed=process.env.OCTO_UNIVERSE
     const people=[...clients.values()].filter(v=>v.avatar.place===place && clock()-v.seen<5000)
       .map(v=>({label:v.label,x:v.avatar.x,y:v.avatar.y}));
     return {label:c.label,avatar:{place,x,y},people,...expedition.status(),
-      ...(b.catalog || (Number.isInteger(b.revision) && b.revision!==expedition.revision)?{ports:expedition.ports,revision:expedition.revision}:{}),world:{ship,person,deck,aboard,screen,tick,route,radar,turnMode}, pilot:id===pilot,
+      ...(b.catalog || (Number.isInteger(b.revision) && b.revision!==expedition.revision)?{ports:expedition.ports,revision:expedition.revision}:{}),world:{ship,person,deck,aboard,screen,tick,route,radar,turnMode,region:state.region}, pilot:id===pilot,
       ...(c.captain ? {invite, seats:[...clients.values()].map(v=>({label:v.label,host:v.captain,active:v===clients.get(pilot)}))} : {})};
   }
   function step() {

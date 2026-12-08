@@ -71,6 +71,7 @@ function expedition(state, destinations, archive) {
       if(stops.length){tour={stops,index:0,waitUntil:null};if(dock!==stops[0])approachPort(stops[0],clients);}
     }
     if(a.op==='tourStop' && tour)stopTour();
+    if(a.op==='route' && tour && Array.isArray(a.value) && a.value.length===8 && a.value.every(n=>Number.isFinite(n)&&Math.abs(n)<1e7))stopTour();
     if(a.op==='approach' && a.target!==dock && find(a.target)){tour=null;approachPort(a.target,clients);}
     if(a.op==='releaseDock' && dock){
       tour=null;

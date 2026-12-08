@@ -13,3 +13,5 @@
 .scenicMode #scene{display:block!important;border:0;background:#060d14}
 .scenicMode #canvas{width:100%;max-height:calc(100dvh - 155px);object-fit:contain}
 .scenicMode #scenicTools button,.scenicMode #scenicToggle{min-height:40px}
+
+.scenicMode #scene[hidden]{display:block!important}.scenicMode #canvas{cursor:default}

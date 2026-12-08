@@ -58,9 +58,10 @@ window.DedicatedFlight = function connectFlight(state, changed) {
     document.body.classList.toggle('scenicMode',scenic);scenicTools.hidden=!scenic;
     toggle.textContent=scenic?'Crew controls':'Passenger window';
     controls.suppress(scenic);
+    if(scenic)document.getElementById('scene').hidden=false;
   }
   toggle.onclick=()=>setScenic(!scenic);
-  panel.querySelector('#startVoyage').onclick=()=>{if(pilot&&confirm('Start the three-stop scenic cruise? The ship will launch and pause at each berth.'))enqueue('tourStart');};
+  panel.querySelector('#startVoyage').onclick=()=>{if(pilot&&confirm('Start the three-stop scenic cruise? The ship will launch and pause at each berth.')){clear();enqueue('tourStart');}};
   panel.querySelector('#stopVoyage').onclick=()=>enqueue('tourStop');
   panel.querySelector('#scenicFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{});};
   panel.querySelector('#scenicPhoto').onclick=()=>{const canvas=document.getElementById('canvas');canvas.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='octonion-view.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);},'image/png');};
@@ -91,12 +92,12 @@ window.DedicatedFlight = function connectFlight(state, changed) {
     const destination=r.approach?names.get(r.approach):r.dock?names.get(r.dock):'Free flight';
     const description=r.tour?'Cruise '+(r.tour.index+1)+'/'+r.tour.stops.length+' · '+(r.tour.waiting?'Visiting ':'Towards ')+(names.get(r.tour.stops[r.tour.index])||'destination'):destination;
     panel.querySelector('#voyageStatus').textContent=description;
-    panel.querySelector('#scenicPosition').textContent=description+' · '+r.world.ship.phase;
+    panel.querySelector('#scenicPosition').textContent=(description||'Shared expedition')+' · '+r.world.ship.phase;
     if (r.seats && JSON.stringify(r.seats)!==seatSignature) {
       seatSignature=JSON.stringify(r.seats);
       seat.replaceChildren(...r.seats.map(v=>new Option(v.host?'Captain':'Crew '+v.label,v.label,false,v.active)));
     }
-    status.textContent=pilot?'Pilot · connected':'Crew '+r.label;
+    status.textContent=scenic?'Crew '+r.label+' · seated view':pilot?'Pilot · connected':'Crew '+r.label;
     changed();
   }
   async function poll() {
@@ -143,7 +144,7 @@ window.DedicatedFlight = function connectFlight(state, changed) {
   document.getElementById('reset').hidden=true;
   setTimeout(poll,0);
   return {command,scenic:()=>scenic,scenicView, deckVisible:controls.deckVisible, sample(keys,hidden,suppressed,view) {
-    controls.suppress(suppressed||scenic);cinema.view(view);
+    controls.suppress(suppressed||scenic);cinema.view(scenic?{...scenicView(),focal:view.focal}:view);
     latestKeys=suppressed||scenic?[]:[...keys];
     if(suppressed||scenic){held.clear();taps.clear();}
     axis=hidden;lastSample=performance.now();
