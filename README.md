@@ -1,3 +1,7 @@
+# Dedicated multiplayer flight
+
+Host the Update 11 expedition on a VPS, open the captain link and choose **Copy crew link** to invite up to eight phone browsers. Fly together, share radar contacts and hand the helm to a guest. [VPS setup and first flight](dedicated/README.md).
+
 # Update 11 — Geometry of the Impossible (0.11.0)
 
 Six new native 8D wonders: E8, 8-cube, 24-cell, quaternionic Hopf fibres, octonion associator curves and a winding torus. Open Geometry atlas in orbital flight, study the models independently, then mark their beacons and fly to them. The full fleet and shared-screen phone crew remain available. See [Geometry atlas guide](docs/GEOMETRY_ATLAS.md).

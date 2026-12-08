@@ -12,6 +12,8 @@ node test.cjs
 if errorlevel 1 goto failed
 node test_crew.cjs
 if errorlevel 1 goto failed
+node --test dedicated/test.cjs
+if errorlevel 1 goto failed
 echo ALL CORE AND HOST TESTS PASSED
 pause
 exit /b 0
