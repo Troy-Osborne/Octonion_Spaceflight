@@ -1,3 +1,18 @@
+# Dedicated expansion: Sevenfold helm and manifold worlds
+
+In orbit, in Flight view, hold **Shift + 1–7** to rotate the complete eight-axis frame by right octonion multiplication. Add **Alt** (or **Ctrl**) to reverse; release the digit or Shift to stop. Most recent digit wins. Browser/OS shortcuts can intercept modifier combinations: the Navigation & rotation menu also offers Octonion multiplication, e1–e7 and held Tilt +/− on touch. The old plane rotation modes remain available. Rotation is server-owned, expires after 500 ms, and is ignored for nonpilots, scenic viewers and personal walking. It cancels an active guided approach in orbit.
+
+Prolog generates the original 48 havens unchanged plus 24 seed-stable wonder destinations. Eight wonders are visible initially; each three distinct wonder surveys unlock the next eight, up to 24. Existing survey archives reconstruct the unlocked batches on restart. This is bounded progressive discovery, not an infinite world generator. Facility predictions still learn from all recorded observations; geometry does not change when a prediction changes. Each wonder has a symbolic role, recipe, scale, native axis permutation and batch chosen by Prolog. Clients sample the geometry locally with a bounded cache and low-detail option.
+
+- Braided Commonwealth: a lifted trefoil station spine and sampled tube.
+- Woven Planet: a thicker lifted trefoil ringworld surface.
+- Linked Harbour: sampled Hopf fibres in S3 in R4.
+- Quaternionic Moon: sampled circles on an S3 shell in R4.
+
+All are embedded in R8. Trefoil recipes are classical knots in a distinguished R3 projection with a smooth fourth-coordinate lift; no claim of nontrivial knot type in unrestricted R8. The ringworld and moon currently use abstract dock/crew maps, not walkable native manifold surfaces. The dock beacon is offset from the structure. Approach & dock, then **Fly around this wonder** to take an eight-leg native-coordinate circuit and return to the berth. Manual input or Cancel circuit interrupts it. The circuit clears the sampled structure's bounding sphere; there is no general hull collision or docking-frame physics yet. Passengers can choose private views during the trip.
+
+Upgrade using the existing checkout and deployment instructions below. Preserve the survey volume and private configuration. Run `node --test dedicated/test_wonders.cjs dedicated/test_scenic.cjs dedicated/test.cjs` on a host with Node and SWI-Prolog. This increment targets the dedicated service, not the standalone HTML.
+
 # Scenic expedition (Update 13.1)
 
 Use your existing Docker deployment. From the captain page, choose **Start scenic cruise** and confirm after releasing controls. The shared ship launches, approaches Aster Anchorage and two nearby seeded havens, pauses for twelve seconds at each berth, then stays at the final berth. Current pilot can stop the cruise; manual flight input, a valid route command or a new approach supersedes it. Guests who went ashore are gathered aboard at the next automatic departure, just like assisted docking.

@@ -13,7 +13,7 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
   menu.className='expTools';
   menu.innerHTML=`<summary>Navigation &amp; rotation</summary><div>
     <label>Destination <select data-ports></select></label><button data-route>Approach &amp; dock</button>
-    <button data-launch>Depart with crew</button><button data-cancel>Cancel approach</button><button data-transfer></button>
+    <button data-launch>Depart with crew</button><button data-circuit hidden>Fly around this wonder</button><button data-cancel>Cancel approach</button><button data-transfer></button>
     <label>Rotate <select data-plane><option value="octonion">Octonion multiplication</option><option value="-1">Whole 3D frame</option><option value="0">Forward axis</option><option value="1">Side axis</option><option value="2">Up axis</option></select></label>
     <label>Towards <select data-axis></select></label>
     <button data-survey hidden>Survey this port</button><small data-hint></small><output data-orientation></output></div>`;
@@ -33,6 +33,7 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
   $('[data-survey]').onclick=()=>enqueue('survey');
   $('[data-gangway]').onclick=()=>transfer.click();
   $('[data-launch]').onclick=()=>enqueue('releaseDock');
+  $('[data-circuit]').onclick=()=>{if(current?.dock)enqueue('wonderCircuit',{target:current.dock});};
   const stickKeys=new Set();
   function move(e){
     if(stickId!==e.pointerId)return;
@@ -76,8 +77,10 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
     $('.controls').hidden=!personal&&!r.pilot;
     $('[data-view]').textContent=personal?'Flight view':'Walk deck';$('[data-view]').disabled=!ship;
     const near=personal?drawDeck(r,port):'';
-    $('.deckPlace').textContent=port?port.name+(near?' · '+near:''):r.launching?'Departing Aster':approach?'Approaching '+approach.name:dock?'Docked · '+dock.name:personal?'Courier · '+(near||'crew deck'):'Free flight';
+    $('.deckPlace').textContent=port?port.name+(near?' · '+near:''):r.launching?'Departing Aster':approach?'Approaching '+approach.name:dock?'Docked · '+dock.name:r.flyby?'Wonder circuit · '+(r.flyby.index+1)+'/'+r.flyby.total:personal?'Courier · '+(near||'crew deck'):'Free flight';
     $('[data-launch]').disabled=!dock||!ship||!r.pilot;
+    $('[data-circuit]').hidden=!dock?.wonder||!r.pilot||!ship;
+    $('[data-cancel]').textContent=r.flyby?'Cancel circuit':'Cancel approach';
     $('[data-gangway]').hidden=!dock;
     $('[data-gangway]').textContent=ship?'Go ashore':'Board ship';
     const read=$('[data-orientation]');
@@ -93,7 +96,7 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
     }
     transfer.textContent=ship?'Disembark':'Embark';transfer.disabled=!dock;
     $('[data-route]').disabled=!r.pilot||!ship||ports.value===r.dock;
-    $('[data-cancel]').disabled=!r.pilot||(!approach&&!r.launching);
+    $('[data-cancel]').disabled=!r.pilot||(!approach&&!r.launching&&!r.flyby);
     $('[data-survey]').hidden=!port?.sector;
     $('[data-survey]').disabled=!!port?.confirmed;
     $('[data-hint]').textContent=port?.total?`${port.steward} is ${port.event}. ${port.confirmed?'Survey confirmed '+port.facility+'. ':''}Across ${port.material} ports, ${port.support}/${port.total} reports support ${port.prediction||port.facility}.`:

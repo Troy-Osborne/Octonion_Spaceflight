@@ -16,9 +16,10 @@ function curves(port,quality='balanced'){
   }
   if(w.family==='trefoil_station'||w.family==='trefoil_world'){
     const planet=w.family==='trefoil_world',r=planet?.16:.09,m=quality==='low'?4:8;
-    line(knot,'#f6d596');
-    for(let j=0;j<m;j++)line(t=>tube(t,T*j/m,r),planet?'#69e5b8':'#f3b877');
-    for(let j=0;j<(quality==='low'?8:16);j++)line(v=>tube(T*j/(quality==='low'?8:16),v,r),'#83aee0');
+    const lift=(p,t)=>[...p,.32*Math.sin(5*t)];
+    line(t=>lift(knot(t),t),'#f6d596');
+    for(let j=0;j<m;j++)line(t=>lift(tube(t,T*j/m,r),t),planet?'#69e5b8':'#f3b877');
+    for(let j=0;j<(quality==='low'?8:16);j++)line(v=>{const t=T*j/(quality==='low'?8:16);return lift(tube(t,v,r),t);},'#83aee0');
   }else if(w.family==='hopf_harbour'){
     // Actual Hopf fibres on S3 in R4: (cos a e^it, sin a e^(it+i phi)).
     for(let j=0;j<(quality==='low'?6:12);j++){const a=.18+1.2*(j%3)/2,phi=T*j/7;line(t=>[1.4*Math.cos(a)*Math.cos(t),1.4*Math.cos(a)*Math.sin(t),1.4*Math.sin(a)*Math.cos(t+phi),1.4*Math.sin(a)*Math.sin(t+phi)],j%2?'#d0a4ff':'#73e8e0');}
@@ -27,6 +28,16 @@ function curves(port,quality='balanced'){
     for(let j=0;j<5;j++){const a=(j-2)*.45,b=Math.sqrt(1-a*a);for(let k=0;k<3;k++)line(t=>{const v=[0,0,0,a];v[k]=b*Math.cos(t);v[(k+1)%3]=b*Math.sin(t);return v.map(x=>1.4*x);},'#7dc6ff');}
   }
   return lines;
+}
+// Eight straight legs around a native 4D/3D structure, starting and ending at its berth.
+function circuit(port){
+  if(!valid(port.wonder)||!Array.isArray(port.p)||port.p.length!==8||!port.p.every(Number.isFinite))return [];
+  const {axes,scale}=port.wonder;
+  return Array.from({length:8},(_,i)=>{
+    if(i===7)return port.p.slice();
+    const t=Math.PI+(i+1)*T/8,p=port.p.slice();
+    p[axes[0]]+=3*scale*(1+Math.cos(t));p[axes[3]]+=3*scale*Math.sin(t);return p;
+  });
 }
 const cache=new Map();
 function install(){
@@ -46,5 +57,5 @@ function install(){
     ctx.restore();return hits;
   };
 }
-const api={valid,curves,install};if(typeof module!=='undefined')module.exports=api;else root.DedicatedWonders=api;
+const api={valid,curves,circuit,install};if(typeof module!=='undefined')module.exports=api;else root.DedicatedWonders=api;
 })(globalThis);

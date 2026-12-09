@@ -45,7 +45,7 @@ window.DedicatedFlight = function connectFlight(state, changed) {
   const controls=ExpeditionDeck({state,enqueue,clear,held,taps,panel});
   const cinema=FlightCinema(panel,state);
   function keyEvent(e,down){
-    const enabled=pilot&&!scenic&&!document.hidden&&!controls.input().walk&&!controls.deckVisible()&&state().ship.phase==='orbit'&&state().screen==='pilot'&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target?.tagName||'')&&!e.target?.isContentEditable;
+    const enabled=pilot&&!scenic&&!document.hidden&&!controls.input().walk&&!controls.deckVisible()&&state().ship.phase==='orbit'&&state().screen==='pilot'&&!/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||'')&&!e.target?.isContentEditable;
     if(!enabled){octo.clear();return;}
     if(octo.event(e,down)){e.preventDefault();e.stopImmediatePropagation();}
   }
@@ -97,7 +97,7 @@ window.DedicatedFlight = function connectFlight(state, changed) {
     panel.querySelector('#stopVoyage').hidden=!r.tour;
     const names=new Map(controls.ports().map(p=>[p.id,p.name]));
     const destination=r.approach?names.get(r.approach):r.dock?names.get(r.dock):'Free flight';
-    const description=r.tour?'Cruise '+(r.tour.index+1)+'/'+r.tour.stops.length+' · '+(r.tour.waiting?'Visiting ':'Towards ')+(names.get(r.tour.stops[r.tour.index])||'destination'):destination;
+    const description=r.flyby?'Wonder circuit '+(r.flyby.index+1)+'/'+r.flyby.total+' · '+names.get(r.flyby.target):r.tour?'Cruise '+(r.tour.index+1)+'/'+r.tour.stops.length+' · '+(r.tour.waiting?'Visiting ':'Towards ')+(names.get(r.tour.stops[r.tour.index])||'destination'):destination;
     panel.querySelector('#voyageStatus').textContent=description;
     panel.querySelector('#scenicPosition').textContent=(description||'Shared expedition')+' · '+r.world.ship.phase;
     if (r.seats && JSON.stringify(r.seats)!==seatSignature) {
