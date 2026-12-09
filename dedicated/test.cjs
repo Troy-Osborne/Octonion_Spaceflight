@@ -57,7 +57,7 @@ test('crew can walk and survey independently; autopilot docks, boards all and re
   const poll=(id,opts={})=>f.exchange(id,{seq:++seq,keys:[],actions:[],...opts});
   const start=poll(host,{catalog:true});
   const guest=f.join(start.invite).id, port={...start.ports.find(o=>o.sector)};
-  assert.equal(start.ports.length,50);
+  assert.equal(start.ports.length,58);
   assert.equal(port.actual,undefined);
   function advance(n){for(let i=0;i<n;i++){now+=1000/60;f.step();}}
   poll(guest,{walk:true,keys:['d']});advance(20);

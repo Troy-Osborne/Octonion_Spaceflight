@@ -28,7 +28,8 @@ window.DedicatedFlight = function connectFlight(state, changed) {
   let session = sessionStorage.getItem('flightSession'), seq = Date.now(), pilot = false;
   let invite, seatSignature='', latestKeys=[], axis=3, actions=[], pending=false;
   let lastSample=0;
-  const held=new Map(), taps=new Set();
+  const held=new Map(), taps=new Set(), octo=OctoKeys.create();
+  DedicatedWonders.install();
   const enqueue = (op, extra={}) => {if(!scenic&&actions.length<16) actions.push({op,...extra});};
   const command = (op, extra) => {if(pilot) enqueue(op, extra);};
   async function post(path,data) {
@@ -38,11 +39,18 @@ window.DedicatedFlight = function connectFlight(state, changed) {
     if (!res.ok) throw Object.assign(Error(result.error),{status:res.status});
     return result;
   }
-  function clear() {held.clear(); taps.clear(); latestKeys=[];}
+  function clear() {octo.clear();held.clear(); taps.clear(); latestKeys=[];}
   window.addEventListener('blur',clear);
   document.addEventListener('visibilitychange',clear);
   const controls=ExpeditionDeck({state,enqueue,clear,held,taps,panel});
   const cinema=FlightCinema(panel,state);
+  function keyEvent(e,down){
+    const enabled=pilot&&!scenic&&!document.hidden&&!controls.input().walk&&!controls.deckVisible()&&state().ship.phase==='orbit'&&state().screen==='pilot'&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target?.tagName||'')&&!e.target?.isContentEditable;
+    if(!enabled){octo.clear();return;}
+    if(octo.event(e,down)){e.preventDefault();e.stopImmediatePropagation();}
+  }
+  window.addEventListener('keydown',e=>keyEvent(e,true),true);
+  window.addEventListener('keyup',e=>keyEvent(e,false),true);
   const seat=panel.querySelector('#pilotSeat');
   panel.querySelector('#giveHelm').onclick=()=>enqueue('seat',{target:seat.value});
   async function copyInvite(mode){if(!invite)return;
@@ -111,7 +119,10 @@ window.DedicatedFlight = function connectFlight(state, changed) {
       }
       const keys=scenic||document.hidden||performance.now()-lastSample>350?[]:[...new Set([...latestKeys,...held.values(),...taps])];
       taps.clear();
-      apply(await post('/flight',{seq:++seq,keys,axis,...controls.input(),scenic,actions:scenic?[]:actions.splice(0)}));
+      const input=controls.input();
+      if(scenic||document.hidden||performance.now()-lastSample>350||input.walk||!pilot)octo.clear();
+      if(octo.value())input.rotation=octo.value();
+      apply(await post('/flight',{seq:++seq,keys,axis,...input,scenic,actions:scenic?[]:actions.splice(0)}));
       delay=Math.max(18,90-(performance.now()-sent));
     } catch(e) {
       clear(); pilot=false; actions=[]; controls.disconnect();
@@ -145,7 +156,7 @@ window.DedicatedFlight = function connectFlight(state, changed) {
   return {command,scenic:()=>scenic,scenicView, deckVisible:controls.deckVisible, sample(keys,hidden,suppressed,view) {
     controls.suppress(suppressed||scenic);cinema.view(scenic?{...scenicView(),focal:view.focal}:view);
     latestKeys=suppressed||scenic?[]:[...keys];
-    if(suppressed||scenic){held.clear();taps.clear();}
+    if(suppressed||scenic){octo.clear();held.clear();taps.clear();}
     axis=hidden;lastSample=performance.now();
   }};
 };

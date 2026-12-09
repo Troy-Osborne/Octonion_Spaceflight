@@ -34,7 +34,7 @@ function FlightCinema(panel,state) {
   get('save').onclick=()=>download(new Blob([JSON.stringify(take)],{type:'application/json'}),'octonion-flyby.json');
   const vector=v=>Array.isArray(v)&&v.length===8&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<1e7);
   function valid(t){
-    return t?.format==='octonion-take-1' && Array.isArray(t.ports)&&t.ports.length<=64 &&
+    return t?.format==='octonion-take-1' && Array.isArray(t.ports)&&t.ports.length<=80 &&
       t.ports.every(p=>vector(p.p)&&typeof p.name==='string'&&p.kind==='station'&&Number.isFinite(p.r)) &&
       Array.isArray(t.frames)&&t.frames.length>=2&&t.frames.length<=640&&
       t.frames.every((f,i)=>Number.isSafeInteger(f.tick)&&(!i||f.tick>t.frames[i-1].tick)&&vector(f.p)&&

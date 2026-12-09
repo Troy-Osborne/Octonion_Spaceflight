@@ -23,15 +23,23 @@ function expedition(state, destinations, archive) {
     }catch(e){console.error('Survey model update failed:',e.message);}
     finally{learning=false;}
   }
-  const ports=[home,anchorage,...publicPorts], find=id=>ports.find(p=>p.id===id);
+  const ports=[home,anchorage], active=[], find=id=>ports.find(p=>p.id===id);
+  // Survey evidence unlocks pre-generated, seed-stable batches. No per-tick Prolog calls.
+  function refresh(){
+    const surveyed=[...observations.keys()].filter(id=>publicPorts.some(p=>p.id===id&&p.wonder)).length;
+    const batch=Math.min(3,1+Math.floor(surveyed/3));
+    active.splice(0,active.length,...publicPorts.filter(p=>!p.wonder||p.wonder.batch<=batch));
+    ports.splice(2,ports.length-2,...active);
+  }
   function confirm(p){
     const actual=truths.get(p.id);
     observations.set(p.id,{material:p.material,actual});
-    p.confirmed=true;p.facility=actual;revision++;
+    p.confirmed=true;p.facility=actual;revision++;refresh();
   }
-  for(const id of archive.load())if(truths.has(id)&&!observations.has(id))confirm(find(id));
+  refresh();
+  for(const id of archive.load())if(truths.has(id)&&!observations.has(id))confirm(publicPorts.find(p=>p.id===id));
   if(observations.size)void revise();
-  state.destinations=publicPorts;
+  state.destinations=active;
   state.thrustScale=.45;state.steeringScale=.7;state.liftScale=.72;
   let dock='home', approach=null, rotation=null,launching=false,tour=null;
   const Scenic=require('./scenic.js');
@@ -94,6 +102,7 @@ function expedition(state, destinations, archive) {
       dock=null;
     }
     if(dock && dock!=='home'){state.tick++;return;}
+    if(rotation && now-rotation.at<=500 && state.ship.phase==='orbit' && approach){approach=null;state.route=null;}
     if(launching||approach){state.aboard=true;state.screen='pilot';}
     if(launching){
       G.step(state,new Set(['q','w']),G.DT,axis);
@@ -117,7 +126,11 @@ function expedition(state, destinations, archive) {
     }
     if(rotation && now-rotation.at<=500 && state.ship.phase==='orbit'){
       const {i,j,sign}=rotation;
-      for(let k=0;k<3;k++) if(k===i||i===-1){
+      if(rotation.kind==='octonion'){
+        const unit=G.F.ou(rotation.axis,sign*.48*G.DT);
+        state.ship.frame=state.ship.frame.map(v=>G.F.om(v,unit));
+        state.ship.h=state.ship.frame[0].slice();
+      }else for(let k=0;k<3;k++) if(k===i||i===-1){
         const extra=i===-1?3+(j-3+k)%5:j;
         G.frameTurn(state.ship.frame,k,extra,sign*.48*G.DT);
       }
@@ -127,7 +140,7 @@ function expedition(state, destinations, archive) {
     if(state.ship.phase==='landed' && state.ship.alt===0 && !keys.size) dock='home';
   }
   return {ports,get revision(){return revision;},passenger,act,step,clearRotation(){rotation=null;},rotate(raw,at){
-    rotation=raw && [-1,0,1,2].includes(raw.i) && [3,4,5,6,7].includes(raw.j) && [-1,1].includes(raw.sign)?{i:raw.i,j:raw.j,sign:raw.sign,at}:null;
+    rotation=raw && raw.kind==='octonion' && Number.isInteger(raw.axis) && raw.axis>=1 && raw.axis<=7 && [-1,1].includes(raw.sign)?{kind:'octonion',axis:raw.axis,sign:raw.sign,at}:raw && raw.kind===undefined && [-1,0,1,2].includes(raw.i) && [3,4,5,6,7].includes(raw.j) && [-1,1].includes(raw.sign)?{i:raw.i,j:raw.j,sign:raw.sign,at}:null;
   },status(){return {dock,approach,launching,tour:tour?{stops:tour.stops.slice(),index:tour.index,waiting:tour.waitUntil!==null}:null};}};
 }
 module.exports={expedition};

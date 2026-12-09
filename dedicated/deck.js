@@ -14,14 +14,15 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
   menu.innerHTML=`<summary>Navigation &amp; rotation</summary><div>
     <label>Destination <select data-ports></select></label><button data-route>Approach &amp; dock</button>
     <button data-launch>Depart with crew</button><button data-cancel>Cancel approach</button><button data-transfer></button>
-    <label>Rotate <select data-plane><option value="-1">Whole 3D frame</option><option value="0">Forward axis</option><option value="1">Side axis</option><option value="2">Up axis</option></select></label>
+    <label>Rotate <select data-plane><option value="octonion">Octonion multiplication</option><option value="-1">Whole 3D frame</option><option value="0">Forward axis</option><option value="1">Side axis</option><option value="2">Up axis</option></select></label>
     <label>Towards <select data-axis></select></label>
     <button data-survey hidden>Survey this port</button><small data-hint></small><output data-orientation></output></div>`;
   panel.append(menu);
   const $=sel=>overlay.querySelector(sel)||menu.querySelector(sel);
   const stick=$('.stick'),knob=stick.firstElementChild,canvas=$('.deckMap'),ctx=canvas.getContext('2d');
   const axis=$('[data-axis]'), ports=$('[data-ports]'), transfer=$('[data-transfer]');
-  for(let j=3;j<=7;j++)axis.add(new Option('e'+j,j));
+  function axes(){const old=axis.value;axis.replaceChildren();for(let j=$('[data-plane]').value==='octonion'?1:3;j<=7;j++)axis.add(new Option('e'+j,j));if([...axis.options].some(o=>o.value===old))axis.value=old;}
+  $('[data-plane]').onchange=()=>{neutral();axes();if(current)paint();};axes();
   let suppressed=false,revision=0,catalog=[],current,walk=true,wasPilot,rot=0,stickId=null,spinId=null;
   function neutral(){clear();rot=0;spinId=null;stickId=null;knob.style.transform='';}
   function switchView(value){walk=value;neutral();if(current)paint();}
@@ -83,6 +84,8 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
     read.hidden=!r.pilot||r.world.ship.phase!=='orbit';
     if(!read.hidden&&menu.open){
       const j=+axis.value,i=+$('[data-plane]').value,frame=r.world.ship.frame;
+      if($('[data-plane]').value==='octonion')read.textContent='Right multiplication by cos θ + e'+j+' sin θ · Shift+1–7; add Alt to reverse.';
+      else
       read.textContent=(i<0?[0,1,2]:[i]).map(k=>{
         const target=i<0?3+(j-3+k)%5:j;
         return ['Forward','Side','Up'][k]+' → e'+target+' '+Math.round(100*frame[k][target])+'%';
@@ -94,7 +97,7 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
     $('[data-survey]').hidden=!port?.sector;
     $('[data-survey]').disabled=!!port?.confirmed;
     $('[data-hint]').textContent=port?.total?`${port.steward} is ${port.event}. ${port.confirmed?'Survey confirmed '+port.facility+'. ':''}Across ${port.material} ports, ${port.support}/${port.total} reports support ${port.prediction||port.facility}.`:
-      personal?'Drag the pad or use WASD to walk. Open Navigation to go ashore.':'Drag to steer and thrust. Hold Tilt to rotate into the selected dimensions.';
+      personal?'Drag the pad or use WASD to walk. Open Navigation to go ashore.':'Shift + 1–7 rotates the octonion frame; add Alt or Ctrl to reverse. Or select Octonion multiplication and hold Tilt.';
   }
   ports.onchange=()=>{if(current)paint();};
   return {update(r){
@@ -104,5 +107,5 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
   },deckVisible:()=>!!current&&!overlay.hidden&&!canvas.hidden,
     suppress(flag){if(flag!==suppressed){suppressed=flag;if(current)paint();if(flag)neutral();}},
     disconnect(){current=null;neutral();overlay.hidden=true;},ports:()=>catalog,
-    input:()=>({catalog:!catalog.length,revision,walk:walk||current?.avatar.place!=='ship',rotation:rot?{i:+$('[data-plane]').value,j:+axis.value,sign:rot}:null})};
+    input:()=>({catalog:!catalog.length,revision,walk:walk||current?.avatar.place!=='ship',rotation:rot?($('[data-plane]').value==='octonion'?{kind:'octonion',axis:+axis.value,sign:rot}:{i:+$('[data-plane]').value,j:+axis.value,sign:rot}):null})};
 }

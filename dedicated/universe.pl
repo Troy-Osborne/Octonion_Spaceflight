@@ -48,6 +48,33 @@ port(I,D) :-
     D=_{axes:Axes,winding:Winding,lobes:Lobes,actual:Actual,steward:Steward,event:Event,id:Id,name:Name,p:P,kind:station,r:0.20,color:'#8bdccd',
         material:Material,facility:Facility,support:Hits,total:Total,sector:Band}.
 
+% The original 48 havens retain their seed sequence and IDs.
+% A symbolic role determines the manifold recipe, not its projected appearance.
+wonder_role(0,archive,trefoil_station,rock,'Braided Commonwealth').
+wonder_role(1,garden,trefoil_world,ice,'Woven Planet').
+wonder_role(2,nursery,hopf_harbour,reef,'Linked Harbour').
+wonder_role(3,archive,hypermoon,glass,'Quaternionic Moon').
+wonder_port(I,D) :-
+    Role is (I-1) mod 4,
+    wonder_role(Role,Actual,Family,Material,Title),
+    J is I+48, port(J,Base),
+    predict(Material,Facility,Hits,Total),
+    Batch is 1+(I-1)//8, Sector is Batch+1,
+    X is -8-8*((I-1) mod 4),
+    Y is 8*(((I-1)//4) mod 3)-8,
+    Z is 6+8*((I-1)//12),
+    Base.p=[_,_,_,A,B,C,E,F],
+    P=[X,Y,Z,A/10,B/10,C/10,E/10,F/10],
+    maplist(eval_number,P,Position),
+    format(atom(Id),'wonder-~d',[I]),
+    format(atom(Name),'~w ~d',[Title,I]),
+    random_between(80,110,Scale100), Scale is Scale100/100,
+    W=_{family:Family,scale:Scale,axes:Base.axes,batch:Batch,version:1},
+    D=Base.put(_{id:Id,name:Name,p:Position,material:Material,actual:Actual,
+       facility:Facility,support:Hits,total:Total,sector:Sector,wonder:W,
+       r:0.12,color:'#e6bc86'}).
+eval_number(X,Y) :- Y is X.
+
 main :- current_prolog_flag(argv,Args),run(Args).
 run([learn]) :- !, json_read_dict(current_input,Rows,[value_string_as(atom)]),
     forall(member(R,Rows),assertz(discovery(R.material,R.actual))),
@@ -56,4 +83,6 @@ run([learn]) :- !, json_read_dict(current_input,Rows,[value_string_as(atom)]),
     json_write_dict(current_output,Models).
 run([SeedText]) :-
     atom_number(SeedText,Seed),set_random(seed(Seed)),
-    findall(D,(between(1,48,I),port(I,D)),Ports),json_write_dict(current_output,Ports).
+    findall(D,(between(1,48,I),port(I,D)),Havens),
+    findall(W,(between(1,24,I),wonder_port(I,W)),Wonders),
+    append(Havens,Wonders,Ports),json_write_dict(current_output,Ports).

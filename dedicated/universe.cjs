@@ -5,7 +5,7 @@ function generate(seed=process.env.OCTO_UNIVERSE_SEED || '74021') {
   if (!/^[0-9]{1,9}$/.test(String(seed))) throw Error('Universe seed must be 1–9 digits');
   const data=execFileSync(process.env.SWIPL || 'swipl',['-q','-s',path.join(__dirname,'universe.pl'),'--',String(seed)],{encoding:'utf8',timeout:15000});
   const ports=JSON.parse(data);
-  if (ports.length!==48 || ports.some(v=>v.p.length!==8 || !v.p.every(Number.isFinite))) throw Error('Incomplete Prolog universe');
+  if (!Array.isArray(ports) || ports.length!==72 || new Set(ports.map(v=>v.id)).size!==72 || ports.some(v=>!Array.isArray(v.p)||v.p.length!==8 || !v.p.every(Number.isFinite) || (v.wonder&&!require('./wonders.js').valid(v.wonder)))) throw Error('Incomplete Prolog universe');
   return ports;
 }
 function learn(observations) {
