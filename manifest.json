@@ -24,11 +24,11 @@
     },
     {
       "path": "dedicated/cinema.js",
-      "sha256": "501c7c72017ce68d800b36ea070df84eadce2c036f2271991c40e188cb11c6ed"
+      "sha256": "c383d8657f661f9d2338af0b15c2eec0162c9ea6fc6a3b3b6e7f6c3b697e2518"
     },
     {
       "path": "dedicated/client.js",
-      "sha256": "2dd9829d5237399224305d90b899daa67720660fd08406e9e63c1056e28696fb"
+      "sha256": "db610270e7125ab72e587668f23e1ca90481c7b6dd96d9ed84c8338e8997aa27"
     },
     {
       "path": "dedicated/compose.yaml",
@@ -40,7 +40,7 @@
     },
     {
       "path": "dedicated/deck.js",
-      "sha256": "37ea27e885ef77a409389e03c5ff7d6b3e4feda0783ba6f9afebc418eec1ac87"
+      "sha256": "8e182c6e213da6a846944147fde38e38c97a356972f3033717c4baaea9029f2b"
     },
     {
       "path": "dedicated/Dockerfile",
@@ -48,11 +48,15 @@
     },
     {
       "path": "dedicated/expedition.cjs",
-      "sha256": "57a08cd49ab2bfb34e0eca322d726fd993b8c77032d8cd075f2506f5805823d1"
+      "sha256": "909ff29fda32580643af90d26ff9c7e04439d7fa17f83fc80f2c73e55fdde05b"
+    },
+    {
+      "path": "dedicated/octo-keys.js",
+      "sha256": "386082aeae7623bad16ce093c1623efbe19530f9e22fa540a647aea6332d44f0"
     },
     {
       "path": "dedicated/README.md",
-      "sha256": "b7edf0649fea81ca002246c3243fb4862c74d0b34e8fe3dbff69aa37b76c6671"
+      "sha256": "1362797865558702fd3b4573d423ba10bdc82897d15d510cf7621db483eedd46"
     },
     {
       "path": "dedicated/scenic.js",
@@ -60,7 +64,7 @@
     },
     {
       "path": "dedicated/server.cjs",
-      "sha256": "4a0da912fad9fc68567ac480c50575e224b8f7d0fdbd0bb94af62eae41fe6c7d"
+      "sha256": "929276f70bcec02d66822ea0247f2f3a83dff16df8940c51ef7d7a7b056b86ea"
     },
     {
       "path": "dedicated/start.sh",
@@ -71,16 +75,24 @@
       "sha256": "9c31cd513d6ef54502a25cee3f10dd13b9e7ad165f5eb701dac3d148e6df58cf"
     },
     {
+      "path": "dedicated/test_wonders.cjs",
+      "sha256": "cb96b9e9b53cf20783b06bb7104fec7ff979dab6c315484f9c1bda80c5359ec3"
+    },
+    {
       "path": "dedicated/test.cjs",
-      "sha256": "9efca5d1fff30a242bc008a141fbb27b9c3ffdc1ea50fbb8090089b9508c2065"
+      "sha256": "21819ea089b3599f7819caf8f7d2586bcfbffb099ab3218a57259de5529db9a2"
     },
     {
       "path": "dedicated/universe.cjs",
-      "sha256": "946e7d657fd827689007d5ae464d6ef043f286838fa3c88df2d8c7d03443a25a"
+      "sha256": "ec467122fbc3543e4f18587bd487b162cc546ccb14923a985e63b85c169d2b22"
     },
     {
       "path": "dedicated/universe.pl",
-      "sha256": "9f8e0e1a3e8c11faadb7ad6ef546bbec9747e4b1da9b887075b3d95a358510a8"
+      "sha256": "5a817591c0fdd105f448ed7b2e9f618935fca090f06aa7484d7e14fa9da688ec"
+    },
+    {
+      "path": "dedicated/wonders.js",
+      "sha256": "9137a13f6362136e6aca328dda681a66c615820825b4d179bfee1ba7bf25cc70"
     },
     {
       "path": "docs/ARCHITECTURE.md",
