@@ -20,7 +20,7 @@ function createFlight({hostKey, clock = Date.now, seed=process.env.OCTO_UNIVERSE
   const state = G.create();
   // Same deterministic Aster terrain used by the standalone game.
   if (!G.enableRegion(state,{seed:Number(seed)})) throw Error('Cannot initialise Aster region');
-  const expedition=require('./expedition.cjs').expedition(state,destinations,require('./archive.cjs').archive(surveyDir,seed));
+  const expedition=require('./expedition.cjs').expedition(state,destinations,require('./archive.cjs').archive(surveyDir,seed),seed);
   // Start ready to launch, with instruments available to the first visitor.
   state.person = {...G.pad, z: 0};
   G.board(state);
@@ -121,7 +121,7 @@ function createFlight({hostKey, clock = Date.now, seed=process.env.OCTO_UNIVERSE
 function createServer(options) {
   const flight = createFlight(options);
   const template = fs.readFileSync(path.join(root,'game/PLAY.html'),'utf8');
-  const html = template.replace('</head>','<link rel="stylesheet" href="/crew.css"><script src="/wonders.js"></script><script src="/octo-keys.js"></script><script src="/cinema.js"></script><script src="/deck.js"></script><script src="/scenic.js"></script><script src="/flight.js"></script></head>');
+  const html = template.replace('</head>','<link rel="stylesheet" href="/crew.css"><script src="/fractal.js"></script><script src="/wonders.js"></script><script src="/octo-keys.js"></script><script src="/cinema.js"></script><script src="/deck.js"></script><script src="/scenic.js"></script><script src="/flight.js"></script></head>');
   let last = performance.now(), acc = 0;
   const timer = setInterval(()=>{
     const now = performance.now();
@@ -138,7 +138,7 @@ function createServer(options) {
     try {
       if (req.method==='GET') {
         if (req.url==='/') return reply(200,'text/html; charset=utf-8',html);
-        const assets=new Map([['/wonders.js','wonders.js'],['/octo-keys.js','octo-keys.js'],['/deck.js','deck.js'],['/scenic.js','scenic.js'],['/cinema.js','cinema.js'],['/crew.css','crew.css']]);
+        const assets=new Map([['/fractal.js','fractal.js'],['/wonders.js','wonders.js'],['/octo-keys.js','octo-keys.js'],['/deck.js','deck.js'],['/scenic.js','scenic.js'],['/cinema.js','cinema.js'],['/crew.css','crew.css']]);
         if (assets.has(req.url)) return reply(200,req.url.endsWith('.css')?'text/css':'text/javascript',fs.readFileSync(path.join(__dirname,assets.get(req.url))));
         if (req.url==='/flight.js') return reply(200,'text/javascript',fs.readFileSync(path.join(__dirname,'client.js')));
         if (req.url==='/fleet.js') return fleet(res);

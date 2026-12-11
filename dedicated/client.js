@@ -30,6 +30,7 @@ window.DedicatedFlight = function connectFlight(state, changed) {
   let lastSample=0;
   const held=new Map(), taps=new Set(), octo=OctoKeys.create();
   DedicatedWonders.install();
+  FractalFrontier.install();
   const enqueue = (op, extra={}) => {if(!scenic&&actions.length<16) actions.push({op,...extra});};
   const command = (op, extra) => {if(pilot) enqueue(op, extra);};
   async function post(path,data) {
