@@ -21,10 +21,10 @@ function points(p,quality='balanced'){
   const c=Array(d).fill(0);c[0]=-.36;c[1]=.59;c[d-1]=p.fractal.offset;
   for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let k=0;k<n;k++){
     const xyz=[a,b,k].map(i=>3*i/(n-1)-1.5),z=Array(d).fill(0);
-    z[0]=xyz[0];z[1]=xyz[1];z[d-1]=xyz[2];
+    z[0]=xyz[0];z[1]=xyz[1];z[2]=xyz[2];
     if(d===8)z[4]=p.fractal.offset;
     const e=escape(c,p.fractal.iterations,z);
-    if(e===0||e>=7){const v=p.p.slice();v[0]+=3+xyz[0];v[1]+=xyz[1];v[d-1]+=xyz[2];out.push({p:v,e});}
+    if(e===0||e>=7){const v=p.p.slice();v[0]+=3+xyz[0];v[1]+=xyz[1];v[2]+=xyz[2];out.push({p:v,e});}
   }
   return out;
 }

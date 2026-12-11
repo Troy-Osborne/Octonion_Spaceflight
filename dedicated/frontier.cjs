@@ -31,18 +31,18 @@ function generate(seed,cells){
 // One outstanding child, at most one request per second, bounded active set.
 // Pins preserve a selected approach/dock/tour across cell changes.
 function frontier(seed,staticPorts,onChange,run=generate){
-  let active=[],last='',pending=false,next=0,desired='';
+  let active=[],last='',pending=false,next=0,desired='',latestPins=[];
   const cache=new Map();
   function apply(rows,pins){const byId=new Map(rows.map(p=>[p.id,p]));for(const p of active)if(pins.includes(p.id))byId.set(p.id,p);active=[...byId.values()];onChange(active);}
   function update(p,now,pins=[]){
     if(!Array.isArray(p)||p.length!==8||!p.every(x=>Number.isFinite(x)&&Math.abs(x)<1e7))return;
-    const k=key(cell(p));desired=k;
+    const k=key(cell(p));desired=k;latestPins=pins.slice();
     if(k===last||pending||now<next)return;
     if(cache.has(k)){last=k;apply(cache.get(k),pins);return;}
     pending=true;next=now+1000;
     Promise.resolve().then(()=>run(seed,neighborhood(p,staticPorts))).then(rows=>{
       if(cache.size>=16)cache.delete(cache.keys().next().value);cache.set(k,rows);
-      if(desired===k){last=k;apply(rows,pins);}
+      if(desired===k){last=k;apply(rows,latestPins);}
     }).catch(e=>console.error('Frontier generation:',e.message)).finally(()=>{pending=false;});
   }
   return {update};
