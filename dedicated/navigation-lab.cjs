@@ -5,12 +5,12 @@ const actions=['coast','thrust','brake',...Array.from({length:7},(_,i)=>['turn-'
 function create(seed,limit=256){
   if(!Number.isInteger(seed)||seed<0||seed>4294967295||!Number.isInteger(limit)||limit<1||limit>512)throw Error('Invalid episode');
   let x=seed>>>0;const rnd=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};
-  const s=G.create();s.aboard=true;s.screen='pilot';s.ship.phase='orbit';s.ship.p=Array(8).fill(0);s.ship.orbitSpeed=0;
+  const s=G.create();s.aboard=true;s.screen='pilot';s.ship.phase='orbit';s.ship.p=Array(8).fill(0);s.ship.orbitSpeed=0;s.thrustScale=.45;s.steeringScale=.7;
   const target=G.F.mul(G.F.unit(Array.from({length:8},()=>rnd()*2-1)),4+4*rnd());
   let steps=0,done=false;
   function observe(){
     const delta=G.F.sub(target,s.ship.p),distance=G.F.norm(delta);
-    return {schema:'octo.nav.observation/1',step:steps,local_delta:s.ship.frame.map(v=>G.F.dot(v,delta)),distance,speed:s.ship.orbitSpeed,done,success:distance<=.15&&s.ship.orbitSpeed<=.2};
+    return {schema:'octo.nav.observation/1',step:steps,local_delta:s.ship.frame.map(v=>G.F.dot(v,delta)),distance,turn_alignment:Array.from({length:7},(_,i)=>G.F.dot(G.F.om(s.ship.frame[0],G.F.ou(i+1,Math.PI/2)),delta)/Math.max(distance,1e-12)),speed:s.ship.orbitSpeed,done,success:distance<=.15&&s.ship.orbitSpeed<=.2};
   }
   function step(action){
     if(done||!actions.includes(action))throw Error('Invalid action or ended episode');
