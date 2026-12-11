@@ -104,7 +104,7 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
   }
   ports.onchange=()=>{if(current)paint();};
   return {update(r){
-    if(r.ports){const chosen=ports.value;revision=r.revision;catalog=r.ports;state().destinations=catalog.filter(o=>o.sector||o.frontier);ports.replaceChildren(...catalog.map(o=>new Option(o.name,o.id)));ports.value=chosen||'anchorage';}
+    if(r.ports){const chosen=ports.value;revision=r.revision;catalog=r.ports;state().destinations=catalog.filter(o=>o.sector||o.frontier);ports.replaceChildren(...catalog.map(o=>new Option(o.name,o.id)));ports.value=catalog.some(o=>o.id===chosen)?chosen:'anchorage';}
     if(wasPilot!==r.pilot){walk=!r.pilot;neutral();wasPilot=r.pilot;}
     current=r;paint();
   },deckVisible:()=>!!current&&!overlay.hidden&&!canvas.hidden,

@@ -21,7 +21,7 @@ function generate(seed,cells){
           const k=key(r.cell),c=expected.get(k);
           if(!c||!F.valid(r.fractal)||!Array.isArray(r.p)||r.p.length!==8||!r.p.every((v,i)=>v===12*c[i]+6))throw Error('Invalid frontier recipe');
           expected.delete(k);
-          return {id:'frontier-v1-'+seed+'-'+k,name:(r.fractal.family==='quaternion'?'Quaternion':'Octonion')+' observatory '+k,p:r.p,kind:'beacon',r:.18,color:'#a7c7ff',frontier:true,fractal:r.fractal};
+          return {id:'frontier-v1-'+Number(seed)+'-'+k,name:(r.fractal.family==='quaternion'?'Quaternion':'Octonion')+' observatory '+k,p:r.p,kind:'beacon',r:.18,color:'#a7c7ff',frontier:true,fractal:r.fractal};
         });resolve(result);
       }catch(e){reject(e);}
     });
