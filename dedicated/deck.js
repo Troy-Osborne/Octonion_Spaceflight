@@ -81,7 +81,7 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
     $('[data-launch]').disabled=!dock||!ship||!r.pilot;
     $('[data-circuit]').hidden=!dock?.wonder||!r.pilot||!ship;
     $('[data-cancel]').textContent=r.flyby?'Cancel circuit':'Cancel approach';
-    $('[data-gangway]').hidden=!dock;
+    $('[data-gangway]').hidden=!dock||!!dock.frontier;
     $('[data-gangway]').textContent=ship?'Go ashore':'Board ship';
     const read=$('[data-orientation]');
     read.hidden=!r.pilot||r.world.ship.phase!=='orbit';
@@ -94,7 +94,7 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
         return ['Forward','Side','Up'][k]+' → e'+target+' '+Math.round(100*frame[k][target])+'%';
       }).join('   ·   ');
     }
-    transfer.textContent=ship?'Disembark':'Embark';transfer.disabled=!dock;
+    transfer.textContent=ship?'Disembark':'Embark';transfer.disabled=!dock||!!dock.frontier;
     $('[data-route]').disabled=!r.pilot||!ship||ports.value===r.dock;
     $('[data-cancel]').disabled=!r.pilot||(!approach&&!r.launching&&!r.flyby);
     $('[data-survey]').hidden=!port?.sector;
@@ -104,7 +104,7 @@ function ExpeditionDeck({state,enqueue,clear,held,taps,panel}) {
   }
   ports.onchange=()=>{if(current)paint();};
   return {update(r){
-    if(r.ports){const chosen=ports.value;revision=r.revision;catalog=r.ports;state().destinations=catalog.filter(o=>o.sector);ports.replaceChildren(...catalog.map(o=>new Option(o.name,o.id)));ports.value=chosen||'anchorage';}
+    if(r.ports){const chosen=ports.value;revision=r.revision;catalog=r.ports;state().destinations=catalog.filter(o=>o.sector||o.frontier);ports.replaceChildren(...catalog.map(o=>new Option(o.name,o.id)));ports.value=catalog.some(o=>o.id===chosen)?chosen:'anchorage';}
     if(wasPilot!==r.pilot){walk=!r.pilot;neutral();wasPilot=r.pilot;}
     current=r;paint();
   },deckVisible:()=>!!current&&!overlay.hidden&&!canvas.hidden,

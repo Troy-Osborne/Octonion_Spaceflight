@@ -34,8 +34,8 @@ function FlightCinema(panel,state) {
   get('save').onclick=()=>download(new Blob([JSON.stringify(take)],{type:'application/json'}),'octonion-flyby.json');
   const vector=v=>Array.isArray(v)&&v.length===8&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<1e7);
   function valid(t){
-    return t?.format==='octonion-take-1' && Array.isArray(t.ports)&&t.ports.length<=80 &&
-      t.ports.every(p=>vector(p.p)&&typeof p.name==='string'&&p.kind==='station'&&Number.isFinite(p.r)) &&
+    return t?.format==='octonion-take-1' && Array.isArray(t.ports)&&t.ports.length<=100 &&
+      t.ports.every(p=>vector(p.p)&&typeof p.name==='string'&&(p.kind==='station'||(p.kind==='beacon'&&p.frontier===true&&FractalFrontier.valid(p.fractal)))&&Number.isFinite(p.r)) &&
       Array.isArray(t.frames)&&t.frames.length>=2&&t.frames.length<=640&&
       t.frames.every((f,i)=>Number.isSafeInteger(f.tick)&&(!i||f.tick>t.frames[i-1].tick)&&vector(f.p)&&
         Array.isArray(f.frame)&&f.frame.length===8&&f.frame.every(vector)&&f.view&&typeof f.view==='object')&&
@@ -145,7 +145,7 @@ function FlightCinema(panel,state) {
   }
   get('render').onclick=async()=>{rendering=true;canceled=false;buttons();try{await render();}catch(e){report(e.message);}finally{rendering=false;buttons();}};
   return {view(v){view=v||{};},sample(s,catalog){
-    ports=catalog.filter(p=>p.sector);
+    ports=catalog.filter(p=>p.sector||p.frontier);
     if(!recording)return;
     const frames=take.frames,elapsed=frames.length?s.tick-frames[0].tick:0;
     if(s.ship.phase!=='orbit'||elapsed>600||elapsed<0)return finish();

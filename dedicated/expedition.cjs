@@ -2,7 +2,7 @@
 const G=require('../game/core.js');
 const home={id:'home',name:'Aster landing pad',facility:'observatory',material:'basalt'};
 const anchorage={...G.contacts.find(o=>o.id==='anchorage'),facility:'shipyard',material:'alloy'};
-function expedition(state, destinations, archive) {
+function expedition(state, destinations, archive, seed='74021') {
   const observations=new Map(), truths=new Map(destinations.map(p=>[p.id,p.actual]));
   const publicPorts=destinations.map(({actual,...p})=>p);
   let revision=1, learning=false;
@@ -23,12 +23,13 @@ function expedition(state, destinations, archive) {
     }catch(e){console.error('Survey model update failed:',e.message);}
     finally{learning=false;}
   }
+  let frontierPorts=[];
   const ports=[home,anchorage], active=[], find=id=>ports.find(p=>p.id===id);
   // Survey evidence unlocks pre-generated, seed-stable batches. No per-tick Prolog calls.
   function refresh(){
     const surveyed=[...observations.keys()].filter(id=>publicPorts.some(p=>p.id===id&&p.wonder)).length;
     const batch=Math.min(3,1+Math.floor(surveyed/3));
-    active.splice(0,active.length,...publicPorts.filter(p=>!p.wonder||p.wonder.batch<=batch));
+    active.splice(0,active.length,...publicPorts.filter(p=>!p.wonder||p.wonder.batch<=batch),...frontierPorts);
     ports.splice(2,ports.length-2,...active);
   }
   function confirm(p){
@@ -43,6 +44,7 @@ function expedition(state, destinations, archive) {
   state.thrustScale=.45;state.steeringScale=.7;state.liftScale=.72;
   let dock='home', approach=null, rotation=null,launching=false,tour=null,flyby=null;
   const Scenic=require('./scenic.js'),W=require('./wonders.js');
+  const field=require('./frontier.cjs').frontier(seed,[...G.contacts,...publicPorts],rows=>{frontierPorts=rows;refresh();revision++;});
   function stopFlyby(){flyby=null;state.route=null;state.ship.orbitSpeed=0;}
   function approachPort(target,clients){
     for(const person of clients.values()) board(person);
@@ -64,7 +66,7 @@ function expedition(state, destinations, archive) {
   function board(c) {Object.assign(c.avatar,{place:'ship',x:7,y:5});c.avatar.keys.clear();}
   function act(a,c,isPilot,clients) {
     const v=c.avatar;
-    if(a.op==='ashore' && dock && v.place==='ship'){v.place=dock;v.x=2;v.y=5;v.keys.clear();}
+    if(a.op==='ashore' && dock && !find(dock)?.frontier && v.place==='ship'){v.place=dock;v.x=2;v.y=5;v.keys.clear();}
     if(a.op==='embark' && v.place===dock) board(c);
     if(a.op==='survey' && v.place===dock && truths.has(dock)){
       const p=find(dock);
@@ -95,6 +97,7 @@ function expedition(state, destinations, archive) {
     if(a.op==='cancel') {if(tour)stopTour();else{launching=false;approach=null;state.route=null;}}
   }
   function step(keys,axis,clients,now) {
+    if(state.ship.phase==='orbit')field.update(state.ship.p,now,[dock,approach,flyby?.target,...(tour?.stops||[])]);
     for(const c of clients.values()){
       const v=c.avatar;
       if(now-v.at>500) continue;
