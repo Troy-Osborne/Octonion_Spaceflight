@@ -143,6 +143,10 @@ function createServer(options) {
         if (req.url==='/flight.js') return reply(200,'text/javascript',fs.readFileSync(path.join(__dirname,'client.js')));
         if (req.url==='/geometry-lab'||req.url==='/geometry-lab/') return reply(200,'text/html; charset=utf-8',fs.readFileSync(path.join(root,'game/hypercomplex-lab.html')));
         if (['/hypercomplex.js','/hypercomplex-ui.js','/geometry-lab/hypercomplex.js','/geometry-lab/hypercomplex-ui.js'].includes(req.url)) return reply(200,'text/javascript',fs.readFileSync(path.join(root,'game',path.basename(req.url))));
+        const showcaseAssets=['split-showcase.html','split-pilot.js','split-showcase-data.js','split-showcase.js','split-showcase-ui.js','hypercomplex-lab.html'];
+        const showcasePath=req.url.split('?')[0];
+        if (showcasePath==='/split-showcase'||showcasePath==='/geometry-lab/split-showcase') return reply(200,'text/html; charset=utf-8',fs.readFileSync(path.join(root,'game/split-showcase.html')));
+        if (showcaseAssets.some(name=>showcasePath==='/'+name||showcasePath==='/geometry-lab/'+name)) return reply(200,showcasePath.endsWith('.html')?'text/html; charset=utf-8':'text/javascript',fs.readFileSync(path.join(root,'game',path.basename(showcasePath))));
         if (req.url==='/fleet.js') return fleet(res);
       }
       if (req.method!=='POST' || !['/join','/flight'].includes(req.url)) throw fail(404,'Unknown endpoint');
