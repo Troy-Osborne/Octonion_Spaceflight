@@ -1,0 +1,392 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Split Quaternion — Research Cinema</title>
+<style> *{box-sizing:border-box}body{margin:0;background:#060c15;color:#dfeef8;font:15px system-ui}main{max-width:1100px;margin:auto;padding:18px}a{color:#8adadf}h1{font-size:23px;margin:12px 0}canvas{width:100%;height:auto;background:#030711;border:1px solid #304b5f;border-radius:10px;display:block}section{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}button{font:inherit;color:#e0f2fa;background:#193649;border:1px solid #547589;border-radius:6px;padding:9px 13px}button:disabled{opacity:.4}input[type=range]{flex:1;min-width:100px}small,p{color:#a6bfd0}#status{min-height:1.5em}button:focus-visible{outline:2px solid #87e5de}</style>
+<main><a href="hypercomplex-lab.html">Geometry laboratory</a><h1>The indirect course — 45-second research cinema</h1><p>A recorded split-quaternion flight with cinematic camera motion. The route is replayed from native simulation actions; the null-cone mesh is mathematical, not generated footage.</p>
+<div id="health-summary" role="status" data-state="loading" style="padding:10px;border:1px solid #456d83;border-radius:6px;color:#a9f3e8;background:#122638;font-weight:600">NOT STARTED — browser scripts have not initialized.</div><noscript><p>JavaScript is disabled. Enable it to play the preview.</p></noscript><details open><summary>Startup checks and live process diagnostics</summary><pre id="health-report" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto">Waiting for startup…</pre><section><button id="health-copy">Copy diagnostics</button><button id="health-reload">Reload and recheck</button></section><textarea id="health-manual" hidden readonly style="width:100%;height:120px"></textarea></details><style>#health-summary[data-state=error],#health-summary[data-state=stalled]{color:#ffd0a0;border-color:#b97858}#health-summary[data-state=complete],#health-summary[data-state=ready]{color:#b0ffd8}</style><canvas id="screen" width="960" height="540"></canvas><section><button disabled id="play">Play preview</button><button disabled id="restart">Restart</button><button disabled id="full">Full screen</button><button disabled id="record">Record WebM (45s)</button><button id="stop" disabled>Stop recording</button><button disabled id="data">Save trial evidence</button></section><section><input disabled id="seek" type="range" min="0" max="45" step=".05" value="0" aria-label="Seek preview"><output id="clock">0.0 / 45s</output></section><p id="status" role="status">Ready.</p><small>Video recording uses your browser's MediaRecorder when available. Silent preview; no server-side encoding. Keep the tab visible while recording.</small></main>
+<script data-module="preview-health.js">
+/* Independent startup and playback watchdog. No network or credentials. */
+(function(root){'use strict';
+const VERSION='preview-health/1';
+function monitor(now=()=>performance.now()){
+ const s={schema:'octo.preview.diagnostics/1',version:VERSION,state:'loading',stage:'Starting browser scripts',checks:{},frames:0,time:0,recording:'idle',lastFrame:null,error:null};
+ let last=now(),started=last;
+ function stage(name,detail){s.stage=name;s.checks[name]=detail;}
+ function frame(t){if(!Number.isFinite(t)||t<0||t>45)throw Error('Invalid playback time');s.frames++;s.time=t;last=now();s.lastFrame=last;}
+ function state(name){if(s.state==='error')return;s.state=name;if(name==='playing')last=now();}
+ function fail(message){s.state='error';s.error=String(message).slice(0,400);}
+ function check(visible=true){
+  if(!visible||s.state==='error')return;
+  if(s.state==='loading'&&now()-started>10000)fail('Startup did not finish within 10 seconds. Reopen a complete extracted copy or use the self-contained preview.');
+  if(s.state==='playing'&&now()-last>3000){s.state='stalled';s.error='No rendered frame in 3 seconds. Press Play to retry or reload.';}
+ }
+ function snapshot(){return {...s,checks:{...s.checks},secondsSinceFrame:s.lastFrame===null?null:Math.max(0,(now()-s.lastFrame)/1000)};}
+ return {stage,frame,state,fail,check,snapshot,recording:v=>{s.recording=v;},retry:()=>{s.error=null;if(s.state!=='error')s.state='paused';}};
+}
+const api={VERSION,monitor};
+if(typeof module!=='undefined')module.exports=api;else root.PreviewHealth=api;
+if(typeof document==='undefined')return;
+const m=monitor(),$=id=>document.getElementById(id);let drawn=-1,lastState='',lastRefresh=-Infinity;
+function update(force=false){
+ const s=m.snapshot(),n=performance.now();
+ if(!force&&s.state===lastState&&n-lastRefresh<500)return;
+ lastRefresh=n;lastState=s.state;
+ const summary=$('health-summary'),report=$('health-report');
+ if(summary){summary.dataset.state=s.state;summary.textContent=({
+  loading:'Checking preview…',ready:'READY — startup and first frame verified',playing:'PLAYING — rendered frames advancing',paused:'PAUSED — preview ready',hidden:'PAUSED — tab hidden',complete:'COMPLETE — 45-second preview finished',stalled:'STALLED — playback needs attention',error:'FAILED — see diagnostic details'
+ })[s.state]||s.state;}
+ if(report)report.textContent=JSON.stringify({...s,secondsSinceFrame:s.secondsSinceFrame===null?null:+s.secondsSinceFrame.toFixed(2)},null,2);
+}
+function fail(e){m.fail(e instanceof Error?e.message:String(e));update(true);for(const id of ['play','restart','seek','record','stop']){const el=$(id);if(el)el.disabled=true;}}
+root.PreviewBoot={stage:(a,b)=>{m.stage(a,b);update(true);},frame:t=>{m.frame(t);update();},state:v=>{m.state(v);update(true);},recording:v=>{m.recording(v);update(true);},fail,retry:()=>{m.retry();update(true);},snapshot:m.snapshot};
+window.addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT')fail('Script could not load: '+String(e.target.getAttribute('src')||'inline script').split(/[?#]/)[0].split('/').pop());else if(e.message)fail(e.message);},true);
+window.addEventListener('unhandledrejection',e=>fail(e.reason?.message||'Unhandled playback error'));
+$('health-copy').onclick=async()=>{const v=JSON.stringify(m.snapshot(),null,2);try{await navigator.clipboard.writeText(v);$('health-copy').textContent='Copied diagnostics';}catch{const input=$('health-manual');input.hidden=false;input.value=v;input.focus();input.select();}};
+$('health-reload').onclick=()=>location.reload();
+setInterval(()=>{m.check(!document.hidden);update();},500);
+update(true);
+})(globalThis);
+</script>
+<script data-module="hypercomplex.js">
+/* Algebraic flight research modes. Real coordinate ordering is part of the API. */
+(function(root){'use strict';
+const zero=n=>Array(n).fill(0),basis=(n,i)=>zero(n).map((_,j)=>+(j===i));
+const add=(a,b)=>a.map((x,i)=>x+b[i]),scale=(a,s)=>a.map(x=>x*s),sub=(a,b)=>add(a,scale(b,-1)),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>Math.hypot(...a);
+const unit=a=>{const n=norm(a);return n>1e-12&&Number.isFinite(n)?scale(a,1/n):null;};
+const conjugate=a=>a.map((x,i)=>i?-x:x);
+// (a,b)(c,d)=(ac+gamma*conj(d)b, da+b*conj(c)).
+// gamma=-1 normally; +1 at the second doubling for split H.
+function cd(x,y,split=false){
+  if(x.length===1)return [x[0]*y[0]];
+  const n=x.length/2,a=x.slice(0,n),b=x.slice(n),c=y.slice(0,n),d=y.slice(n);
+  const m=(u,v)=>cd(u,v,split),g=split&&x.length===4?1:-1;
+  return [...add(m(a,c),scale(m(conjugate(d),b),g)),...add(m(d,a),m(b,conjugate(c)))];
+}
+function matrix(x,y){
+  const a=Array.from({length:4},(_,i)=>x.slice(4*i,4*i+4)),b=Array.from({length:4},(_,i)=>y.slice(4*i,4*i+4));
+  return [0,1,2,3].flatMap(i=>{const r=i>>1,c=i&1;return add(cd(a[2*r],b[c]),cd(a[2*r+1],b[2+c]));});
+}
+// Real Clifford Cl(3,0): bitmask basis, e1²=e2²=e3²=+1.
+function clifford(a,b){
+  const out=zero(8);
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+    let sign=1;for(let k=0;k<3;k++)if(i&(1<<k))for(let l=0;l<k;l++)if(j&(1<<l))sign=-sign;
+    out[i^j]+=sign*a[i]*b[j];
+  }
+  return out;
+}
+// Compile bilinear products from the small reference multiplications.
+// Every basis-pair product is zero or a signed basis vector here.
+function compiled(n,ref){
+  const table=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>{
+    const v=ref(basis(n,i),basis(n,j));return v.flatMap((x,k)=>x?[[k,x]]:[]);
+  }));
+  return (a,b)=>{const o=zero(n);for(let i=0;i<n;i++)if(a[i])for(let j=0;j<n;j++)if(b[j])for(const [k,c] of table[i][j])o[k]+=a[i]*b[j]*c;return o;};
+}
+const scalar=(n)=>basis(n,0),mi=add(basis(16,0),basis(16,12));
+const cdMode=(id,label,n,split=false)=>({id,label,n,multiply:compiled(n,(a,b)=>cd(a,b,split)),identity:scalar(n),
+  generators:Array.from({length:n-1},(_,i)=>basis(n,i+1)),quadratic:a=>a.reduce((s,x,i)=>s+x*x*(split&&i>=2?-1:1),0),
+  metric:split?'split signature (2,2)':'positive coordinate quadratic form',
+  native:split?'boost/rotation with Euclidean heading normalization':n>8?'normalized algebra product; not an isometry':'norm-preserving right multiplication'});
+const registry=Object.freeze({
+  quaternion:cdMode('quaternion','Quaternion',4),
+  octonion:cdMode('octonion','Octonion',8),
+  sedenion:cdMode('sedenion','Sedenion',16),
+  'cd-32':cdMode('cd-32','32D Cayley–Dickson',32),
+  'clifford-3':{id:'clifford-3',label:'Clifford Cl(3,0)',n:8,multiply:compiled(8,clifford),identity:scalar(8),generators:Array.from({length:7},(_,i)=>basis(8,i+1)),quadratic:a=>dot(a,a),metric:'Euclidean coefficient norm squared',native:'normalized right geometric product; boosts for square +1 generators'},
+  'split-quaternion':cdMode('split-quaternion','Split quaternion',4,true),
+  'matrix-quaternion':{id:'matrix-quaternion',label:'2 × 2 quaternion matrices',n:16,multiply:compiled(16,matrix),identity:mi,
+    generators:[sub(basis(16,0),basis(16,12)),...Array.from({length:16},(_,i)=>i).filter(i=>i!==0&&i!==12).map(i=>basis(16,i))],
+    quadratic:a=>dot(a,a),metric:'Frobenius coordinate norm squared',native:'normalized right matrix product; not an isometry'},
+  'euclidean-8':{id:'euclidean-8',label:'Euclidean control (8D)',n:8,multiply:(a,b)=>cd(a,b),identity:scalar(8),
+    generators:Array.from({length:7},(_,i)=>basis(8,i+1)),quadratic:a=>dot(a,a),metric:'Euclidean',native:'coordinate-plane steering; octonion pattern generator only'}
+});
+function mode(id){if(typeof id!=='string'||!Object.hasOwn(registry,id))throw Error('Unknown geometry');return registry[id];}
+function describe(id){
+  const m=mode(id);return {id:m.id,label:m.label,dimension:m.n,metric:m.metric,steering:m.native,
+    actions:['coast','thrust','brake',...m.generators.flatMap((_,i)=>['turn-'+(i+1)+'+','turn-'+(i+1)+'-'])],
+    coordinate_order:m.id==='matrix-quaternion'?'row-major Q00,Q01,Q10,Q11; each real,i,j,k':m.id==='clifford-3'?'blade bitmask 0..7: 1,e1,e2,e12,e3,e13,e23,e123':'Cayley-Dickson recursive pair order',
+    generators:m.generators.map(v=>v.slice()),distance:'Euclidean coordinate distance',dt:.2};
+}
+function turn(id,h,index,sign,steering='native'){
+  const m=mode(id),theta=sign*.16;
+  if(!Number.isInteger(index)||index<1||index>=m.n||![-1,1].includes(sign)||!['native','plane'].includes(steering))throw Error('Invalid turn');
+  if(!Array.isArray(h)||h.length!==m.n||!h.every(Number.isFinite)||Math.abs(norm(h)-1)>1e-6)throw Error('Invalid heading');
+  if(steering==='plane'||id==='euclidean-8'){
+    const v=h.slice(),c=Math.cos(theta),s=Math.sin(theta);
+    v[0]=c*h[0]-s*h[index];v[index]=s*h[0]+c*h[index];return v;
+  }
+  const g=m.generators[index-1],boost=(id==='split-quaternion'&&index>=2)||(id==='clifford-3'&&[1,2,4].includes(index));
+  const factor=add(scale(m.identity,boost?Math.cosh(theta):Math.cos(theta)),scale(g,boost?Math.sinh(theta):Math.sin(theta)));
+  // Direction-only simulation: never divide by an indefinite norm or assume
+  // sedenion/matrix multiplication is a Euclidean isometry.
+  return unit(m.multiply(h,factor))||h.slice();
+}
+const rng=seed=>{let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};};
+function hash(seed,id,cell){let h=(seed^2166136261)>>>0;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;for(const x of cell)h=Math.imul(h^(x>>>0),16777619)>>>0;return h;}
+const cellOf=p=>p.map(x=>Math.floor(x/8+.5));
+function cellRecipe(id,seed,cell){
+  const m=mode(id);if(!Array.isArray(cell)||cell.length!==m.n||!cell.every(x=>Number.isInteger(x)&&Math.abs(x)<=1e6))throw Error('Invalid cell');
+  const r=rng(hash(seed,id,cell)),p=cell.map(x=>8*x+(r()-.5)*1.5);
+  const a=unit(zero(m.n).map(()=>r()*2-1))||basis(m.n,0),b=unit(zero(m.n).map(()=>r()*2-1))||basis(m.n,1);
+  const family=r()<.25?'relay':['sedenion','cd-32'].includes(id)?'annihilation-lattice':id==='split-quaternion'?'null-cone-ribbons':id==='matrix-quaternion'?'matrix-braids':id==='clifford-3'?'blade-orbits':'product-orbits';
+  return {id:id+':'+seed+':'+cell.join(','),family,p,a,b,phase:r()*6.283185307179586};
+}
+function neighborhood(id,seed,p){
+  const c=cellOf(p),cells=[c];for(let i=0;i<c.length;i++)for(const sign of [-1,1]){const v=c.slice();v[i]+=sign;cells.push(v);}
+  return cells.map(v=>cellRecipe(id,seed,v));
+}
+// Recursive product orbit with explicit parenthesization, bounded amplitude.
+// These are algebra-driven procedural shapes, not geodesic manifolds or exact Julia sets.
+function shape(id,f,quality='low'){
+  const m=mode(id),n=quality==='high'?96:48,pts=[];
+  let z=f.a.slice();
+  if(f.family==='null-cone-ribbons'){
+    for(let i=0;i<n;i++){const t=f.phase+i*2*Math.PI/n,u=2*t+.4*Math.sin(3*t);pts.push(add(f.p,scale([Math.cos(t),Math.sin(t),Math.cos(u),Math.sin(u)],1.2)));}
+    return pts;
+  }
+  if(f.family==='annihilation-lattice'){
+    const u=unit(add(basis(m.n,3),basis(m.n,10))),v=unit(sub(basis(m.n,6),basis(m.n,15)));
+    // Both nonzero and u*v=0 in the embedded 16D subalgebra. Near-pair
+    // perturbations expose cancellation, not a claimed full zero-divisor locus.
+    for(let i=0;i<n;i++){const t=f.phase+i*2*Math.PI/n,eps=.5*Math.sin(3*t);
+      const x=add(u,scale(f.a,eps*Math.cos(t))),y=add(v,scale(f.b,eps*Math.sin(t)));
+      const w=m.multiply(x,y);
+      pts.push(add(f.p,scale(add(w,scale(u,.25*Math.cos(t))),2.4)));
+    }
+    return pts;
+  }
+  if(f.family==='matrix-braids'){
+    // Rank-one Hermitian projectors P=uu*, u=(q cos t,r sin t), |u|=1.
+    const q=unit(f.a.slice(0,4))||basis(4,0),r=unit(f.b.slice(0,4))||basis(4,0);
+    for(let i=0;i<n;i++){const t=f.phase+i*2*Math.PI/n,u=scale(q,Math.cos(t)),v=scale(r,Math.sin(t));
+      const P=[...cd(u,conjugate(u)),...cd(u,conjugate(v)),...cd(v,conjugate(u)),...cd(v,conjugate(v))];
+      pts.push(add(f.p,scale(sub(P,scale(mi,.5)),2.4)));
+    }
+    return pts;
+  }
+  for(let i=0;i<n;i++){
+    const t=f.phase+i*.23;
+    const left=m.multiply(z,f.b),right=m.multiply(f.a,m.multiply(z,f.b));
+    const mix=add(scale(left,Math.cos(t)),scale(right,Math.sin(t)));
+    z=unit(add(mix,scale(f.a,.17)))||f.a.slice();
+    const radial=1.2+.65*Math.sin(t*2);
+    pts.push(add(f.p,scale(z,radial)));
+  }
+  return pts;
+}
+function create({geometry='octonion',seed=42,limit=512,steering='native',task='navigate'}={}){
+  const m=mode(geometry),d=describe(geometry);
+  if(!Number.isInteger(seed)||seed<0||seed>4294967295||!Number.isInteger(limit)||limit<1||limit>4096||!['native','plane'].includes(steering)||!['navigate','explore'].includes(task))throw Error('Invalid episode');
+  let p=zero(m.n),h=unit(m.identity),speed=0,step=0,done=false,contacts=[],last=null;
+  const r=rng(seed),target=scale(unit(zero(m.n).map(()=>r()*2-1))||basis(m.n,0),5);
+  function world(){
+    const k=cellOf(p).join(',');if(last!==k){last=k;contacts=neighborhood(geometry,seed,p);}
+    return {schema:'octo.geometry.world/1',geometry,seed,cell:cellOf(p),contacts:contacts.map(f=>({...f,p:f.p.slice(),a:f.a.slice(),b:f.b.slice()}))};
+  }
+  function observe(){
+    const delta=sub(target,p),distance=norm(delta);
+    return {schema:'octo.geometry.observation/1',geometry,seed,steering,task,step,position:p.slice(),heading:h.slice(),target:target.slice(),delta,distance,speed,
+      heading_alignment:dot(h,delta)/Math.max(distance,1e-12),quadratic:m.quadratic(h),done,success:distance<=.18&&speed<=.2};
+  }
+  function advance(action){
+    if(done||!d.actions.includes(action))throw Error('Invalid action or ended episode');
+    const before=observe();
+    if(action.startsWith('turn-'))h=turn(geometry,h,Number(action.slice(5,-1)),action.endsWith('+')?1:-1,steering);
+    if(action==='thrust')speed=Math.min(3,speed+.2);
+    if(action==='brake')speed=Math.max(0,speed-.6);
+    p=add(p,scale(h,speed*.2));step++;
+    let o=observe();done=step>=limit||(task==='navigate'&&o.success)||o.distance>2048;o=observe();
+    return {...o,reward:before.distance-o.distance-.002*speed+(o.success&&!before.success?5:0)};
+  }
+  return {describe:()=>({...d,steering_mode:steering,task,limit}),observe,step:advance,world};
+}
+function multiply(id,a,b){const m=mode(id);if(![a,b].every(v=>Array.isArray(v)&&v.length===m.n&&v.every(Number.isFinite)))throw Error('Invalid algebra operands');return m.multiply(a,b);}
+const api={multiply,clifford,ids:Object.keys(registry),describe,create,turn,shape,cellRecipe,neighborhood,cellOf,cd,matrix,norm,unit,dot,add,scale,sub};
+if(typeof module!=='undefined')module.exports=api;else root.Hypercomplex=api;
+})(globalThis);
+</script>
+<script data-module="split-pilot.js">
+/* Native split-quaternion course planning. No coordinate-plane steering. */
+(function(root){'use strict';
+const H=typeof module!=='undefined'?require('./hypercomplex.js'):root.Hypercomplex;
+const Q=v=>v[0]*v[0]+v[1]*v[1]-v[2]*v[2]-v[3]*v[3];
+const {norm,add,sub,scale,dot}=H;
+function plan(delta,margin=.7){
+ if(!Array.isArray(delta)||delta.length!==4||!delta.every(Number.isFinite)||!Number.isFinite(margin)||margin<=0||margin>=1)throw Error('Invalid split course');
+ const p=Math.hypot(delta[0],delta[1]),n=Math.hypot(delta[2],delta[3]);
+ if(n<=p*margin)return [delta.slice()];
+ const u=p>1e-10?[-delta[1]/p,delta[0]/p]:[1,0],k=n/(2*margin);
+ const a=[delta[0]/2+k*u[0],delta[1]/2+k*u[1],delta[2]/2,delta[3]/2];
+ return [a,sub(delta,a)];
+}
+function createPilot({margin=.7,arrival=.10,model=null,predict=null}={}){
+ if(!Number.isFinite(arrival)||arrival<=0||arrival>=.18)throw Error('Invalid arrival radius');
+ let waypoint=null,goal=null,legs=[],index=0,replans=0;
+ const turns=['turn-1+','turn-1-','turn-2+','turn-2-','turn-3+','turn-3-'];
+ const turn=(h,a)=>model&&predict?predict(model,h,a):H.turn('split-quaternion',h,Number(a[5]),a.endsWith('+')?1:-1,'native');
+ function orient(h,u){
+   let beam=[{h,score:dot(h,u),first:null}],best=beam[0];
+   for(let depth=0;depth<4;depth++){
+     const expanded=[];
+     for(const node of beam)for(const a of turns){
+       const v=turn(node.h,a),score=dot(v,u),r={h:v,score,first:node.first||a};expanded.push(r);
+       if(score>best.score+1e-9)best=r;
+     }
+     expanded.sort((a,b)=>b.score-a.score);beam=expanded.slice(0,6);
+   }
+   return best;
+ }
+ function replan(o){
+   let p=o.position.slice();
+   legs=plan(sub(o.target,p),margin).map(v=>(p=add(p,v)).slice());
+   waypoint=legs[0];index=0;goal=o.target.slice();replans++;
+ }
+ function action(o){
+   if(o.geometry!=='split-quaternion'||o.steering!=='native')throw Error('Split native pilot only');
+   if(!goal||norm(sub(goal,o.target))>1e-8)replan(o);
+   if(o.distance<=.18)return 'brake';
+   if(o.speed<=.2&&norm(sub(waypoint,o.position))<=arrival){
+     if(++index<legs.length)waypoint=legs[index];else replan(o);
+   }
+   let delta=sub(waypoint,o.position),d=norm(delta);
+   if(d<1e-9)return 'brake';
+   if(o.speed<=.01&&Math.hypot(delta[2],delta[3])>Math.hypot(delta[0],delta[1])*.95){
+     replan(o);delta=sub(waypoint,o.position);d=norm(delta);
+   }
+   const u=scale(delta,1/d),alignment=dot(o.heading,u),stopping=o.speed*o.speed/6+.2*o.speed;
+   if(o.speed>0&&d<arrival+stopping)return 'brake';
+   const next=orient(o.heading,u);
+   if(next.first&&next.score-alignment>.001)return o.speed>.01?'brake':next.first;
+   if(alignment<.7)return o.speed>0?'brake':'coast';
+   return o.speed<2.8?'thrust':'coast';
+ }
+ return {action,status:()=>({waypoint:waypoint&&waypoint.slice(),legs:legs.map(v=>v.slice()),index,replans})};
+}
+const api={Q,plan,createPilot};
+if(typeof module!=='undefined')module.exports=api;else root.SplitPilot=api;
+})(globalThis);
+</script>
+<script data-module="split-showcase-data.js">
+globalThis.SplitShowcaseData={"schema":"octo.split.showcase/1","seed":463,"limit":512,"actions":["turn-2+","turn-1-","turn-1-","turn-1-","turn-1-","turn-2+","turn-3+","turn-3+","turn-3+","turn-3+","thrust","thrust","thrust","thrust","thrust","thrust","thrust","thrust","brake","brake","brake","turn-1+","turn-3+","turn-2-","turn-3-","thrust","thrust","thrust","thrust","thrust","thrust","thrust","thrust","thrust","brake","brake","brake","turn-1+","turn-3-","turn-3-","thrust","brake","thrust","brake","turn-1-","turn-1-","turn-1-","turn-1-","turn-1-","turn-1-","turn-1-","turn-1-","turn-1-","turn-3+","turn-1-","turn-3+","turn-1-","turn-3+","turn-1-","turn-1-","turn-1-","turn-1-","turn-1-","turn-1-","turn-2-","turn-1-","turn-2-","turn-2-","turn-2-","turn-1-","turn-2-","turn-1-","turn-2-","thrust","thrust","thrust","thrust","thrust","thrust","thrust","thrust","thrust","thrust","thrust","thrust","brake","brake","brake","brake"],"expected":{"distance":0.17187711726082633,"steps":89,"targetQ":-14.13999746461405,"minQ":0.27906859711459403},"trials":[{"seed":401,"targetQ":11.491441583500007,"success":true,"distance":0.16981064882594443,"steps":53,"minQ":0.3938968813773879,"baselineSuccess":true,"baselineDistance":0.1763885167461472},{"seed":409,"targetQ":-19.812739403715376,"success":true,"distance":0.15163135955921728,"steps":139,"minQ":0.10752654732112935,"baselineSuccess":false,"baselineDistance":4.940079514266575},{"seed":419,"targetQ":-11.124022476441226,"success":true,"distance":0.13037010183960163,"steps":114,"minQ":0.16163740834033902,"baselineSuccess":false,"baselineDistance":4.876513734714005},{"seed":421,"targetQ":-22.703314887169114,"success":true,"distance":0.15917633040038706,"steps":110,"minQ":0.1288272276018029,"baselineSuccess":false,"baselineDistance":4.773923186907995},{"seed":431,"targetQ":-19.254501157274916,"success":true,"distance":0.16975171876341918,"steps":113,"minQ":0.3028245995287098,"baselineSuccess":false,"baselineDistance":4.769292699451258},{"seed":433,"targetQ":-18.37680252426608,"success":true,"distance":0.17999183181587755,"steps":116,"minQ":0.22052011118832798,"baselineSuccess":false,"baselineDistance":5},{"seed":439,"targetQ":-0.8980804024952835,"success":true,"distance":0.10162574067679164,"steps":105,"minQ":0.4124917912796244,"baselineSuccess":false,"baselineDistance":2.353461899705549},{"seed":443,"targetQ":-23.444749290416766,"success":true,"distance":0.16767341688112633,"steps":111,"minQ":0.18286142247878318,"baselineSuccess":false,"baselineDistance":4.646058771798867},{"seed":449,"targetQ":10.299432264903345,"success":true,"distance":0.1660451156426367,"steps":55,"minQ":0.302469642326066,"baselineSuccess":true,"baselineDistance":0.15394702875860253},{"seed":457,"targetQ":-0.01035235436057036,"success":true,"distance":0.1552375886847203,"steps":103,"minQ":0.28704430832909744,"baselineSuccess":false,"baselineDistance":1.5774236193719595},{"seed":461,"targetQ":12.94885163120659,"success":true,"distance":0.126376680874468,"steps":46,"minQ":0.5143155057308978,"baselineSuccess":true,"baselineDistance":0.1680705740111691},{"seed":463,"targetQ":-14.13999746461405,"success":true,"distance":0.17187711726082633,"steps":89,"minQ":0.27906859711459403,"baselineSuccess":false,"baselineDistance":5}],"calibrationProbes":42};
+</script>
+<script data-module="split-showcase.js">
+/* Cinematic rendering of a recorded native split-quaternion action sequence. */
+(function(root){'use strict';
+const H=typeof module!=='undefined'?require('./hypercomplex.js'):root.Hypercomplex;
+const P=typeof module!=='undefined'?require('./split-pilot.js'):root.SplitPilot;
+const DURATION=45,START=9,END=36;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t;
+function replay(data){
+ if(!data||data.schema!=='octo.split.showcase/1'||!Array.isArray(data.actions)||data.actions.length>512)throw Error('Invalid recorded flight');
+ const e=H.create({geometry:'split-quaternion',seed:data.seed,limit:data.limit}),frames=[e.observe()];
+ for(const action of data.actions){const o=e.step(action);if(P.Q(o.heading)<=0)throw Error('Unexpected heading cone');frames.push(o);}
+ const last=frames[frames.length-1];
+ if(!last.success||last.step!==data.expected.steps||Math.abs(last.distance-data.expected.distance)>1e-8||P.Q(last.target)>=0)throw Error('Recorded flight did not replay');
+ return frames;
+}
+function timeline(frames,t){
+ t=clamp(t,0,DURATION);
+ const k=clamp((t-START)/(END-START),0,1)*(frames.length-1),i=Math.floor(k),j=Math.min(i+1,frames.length-1),f=k-i,a=frames[i],b=frames[j];
+ return {time:t,scene:t<START?'geometry':t<END?'flight':'arrival',index:i,fraction:f,position:a.position.map((v,k)=>lerp(v,b.position[k],f)),heading:H.unit(a.heading.map((v,k)=>lerp(v,b.heading[k],f)))||a.heading.slice(),distance:lerp(a.distance,b.distance,f),speed:lerp(a.speed,b.speed,f),target:a.target.slice(),success:t>=END&&frames[frames.length-1].success};
+}
+// Orthogonal 4D rotations followed by a bounded 3D perspective projection.
+function rotate(v,i,j,a){const c=Math.cos(a),s=Math.sin(a),x=v[i],y=v[j];v[i]=c*x-s*y;v[j]=s*x+c*y;}
+function projector(t,center,zoom=1){
+ return p=>{const v=H.sub(p,center);rotate(v,0,3,.52*Math.sin(t*.21));rotate(v,1,3,.4+t*.045);rotate(v,0,2,.63+t*.075);rotate(v,1,2,.22*Math.cos(t*.17));const depth=12+v[2],f=zoom*330/Math.max(3,depth);return [480+v[0]*f,268-v[1]*f,clamp(1/(1+Math.abs(v[3])*.22),.18,1),depth];};
+}
+function nullMesh(radius=3.4,nu=48,nv=24){
+ const pts=[];for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=2*Math.PI*i/nu,b=2*Math.PI*j/nv;pts.push([radius*Math.cos(a),radius*Math.sin(a),radius*Math.cos(b),radius*Math.sin(b)]);}
+ return {pts,nu,nv};
+}
+function makeRenderer(canvas,frames,data){
+ const ctx=canvas.getContext('2d'),mesh=nullMesh(),target=frames[0].target,stars=[];
+ let seed=987654321;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ for(let i=0;i<200;i++)stars.push([rnd()*960,rnd()*540,rnd()*.85+.15,rnd()]);
+ const path=frames.map(o=>o.position),plan=P.plan(target),waypoint=plan.length>1?plan[0]:target;
+ function line(a,b,color,width=1,alpha=1){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.globalAlpha=1;}
+ function label(x,y,s,size=12,color='#d5eff8',weight=400){ctx.globalAlpha=1;ctx.fillStyle=color;ctx.font=weight+' '+size+'px system-ui,sans-serif';ctx.fillText(s,x,y);}
+ function marker(p,color){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],8,0,Math.PI*2);ctx.stroke();line([p[0]-12,p[1]],[p[0]+12,p[1]],color,.8);line([p[0],p[1]-12],[p[0],p[1]+12],color,.8);}
+ function draw(t){
+  const a=timeline(frames,t),intro=a.scene==='geometry',arrival=a.scene==='arrival';
+  ctx.setTransform(canvas.width/960,0,0,canvas.height/540,0,0);
+  const bg=ctx.createRadialGradient(480,260,20,480,260,600);bg.addColorStop(0,'#102b43');bg.addColorStop(.5,'#0a1528');bg.addColorStop(1,'#03050c');ctx.fillStyle=bg;ctx.fillRect(0,0,960,540);
+  for(const [x,y,r,p] of stars){ctx.globalAlpha=.25+.35*Math.sin(p*6+t*.4)**2;ctx.fillStyle='#a5c8ed';ctx.fillRect(x,y,r,r);}ctx.globalAlpha=1;
+  const center=intro?[0,0,0,0]:H.scale(target,.38),pr=projector(t,center,intro?1.85:1.65);
+  const vertices=mesh.pts.map(p=>pr(p));
+  // The fixed-radius Q=0 section is a torus; all points satisfy Q=0.
+  for(let i=0;i<mesh.nu;i++)for(let j=0;j<mesh.nv;j++){
+   const k=i*mesh.nv+j,v=vertices[k],color=j<mesh.nv/2?'#4de5db':'#a58bff';
+   if(j%3===0)line(v,vertices[((i+1)%mesh.nu)*mesh.nv+j],color,.75,(intro?.38:.15)*v[2]);
+   if(i%4===0)line(v,vertices[i*mesh.nv+(j+1)%mesh.nv],color,.8,(intro?.48:.19)*v[2]);
+  }
+  if(!intro){
+   const start=pr(path[0]),end=pr(target),wp=pr(waypoint);
+   ctx.setLineDash([5,6]);line(start,end,'#ea826d',1.5,.7);line(start,wp,'#7bafc4',1,.55);line(wp,end,'#7bafc4',1,.55);ctx.setLineDash([]);
+   for(let i=1;i<path.length;i++)line(pr(path[i-1]),pr(path[i]),'#51758f',1,.30);
+   for(let i=1;i<=a.index;i++){const q=pr(path[i-1]),r=pr(path[i]);line(q,r,'#5df5d0',3,.22);line(q,r,'#d4fff1',1.5,.9);}
+   const ship=pr(a.position),h=pr(H.add(a.position,H.scale(a.heading,.85)));
+   line(pr(path[a.index]),ship,'#d4fff1',1.5);marker(end,'#f6cb77');marker(wp,'#70adc6');
+   label(end[0]+13,end[1]-8,'TARGET',11,'#f6cb77',700);label(wp[0]+12,wp[1]+15,'WAYPOINT',10,'#9fbed5');
+   const glow=ctx.createRadialGradient(ship[0],ship[1],1,ship[0],ship[1],25);glow.addColorStop(0,'#c6fff8');glow.addColorStop(.25,'#56e9d4aa');glow.addColorStop(1,'#56e9d400');ctx.fillStyle=glow;ctx.fillRect(ship[0]-25,ship[1]-25,50,50);
+   line(ship,h,'#f5ffff',2);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ship[0],ship[1],4,0,Math.PI*2);ctx.fill();
+  }
+  const shade=ctx.createLinearGradient(0,0,0,130);shade.addColorStop(0,'#030711ed');shade.addColorStop(1,'#03071100');ctx.fillStyle=shade;ctx.fillRect(0,0,960,135);
+  label(32,35,'OCTONION SPACEFLIGHT  /  RESEARCH CINEMA',12,'#7dc4d5',700);
+  label(32,76,intro?'THE NULL RIBBON':arrival?'ARRIVAL BEYOND THE CONE':'THE INDIRECT COURSE',30,'#edf8ff',700);
+  label(32,101,intro?'Split quaternion · Q = x₀² + x₁² − x₂² − x₃²':arrival?'Native boost-and-rotation flight · target acquired':'Recorded native flight · measured actuator model',14,'#b8d3e5');
+  ctx.fillStyle='#030711dc';ctx.fillRect(0,427,960,113);
+  if(intro){label(32,458,'A rotating projection of Q = 0',17,'#77e7db',700);label(32,482,'Equal positive and negative plane radii form this four-dimensional null section.',13);label(32,505,'Next: the pilot reaches a target with negative Q using positive-Q headings only.',13);}
+  else {
+   label(32,453,'RANGE  '+a.distance.toFixed(3),16,'#e3f8fd',700);
+   label(283,453,'SPEED  '+a.speed.toFixed(2),16,'#e3f8fd',700);
+   label(523,453,'HEADING Q  '+P.Q(a.heading).toFixed(3),16,'#77e7db',700);
+   label(32,480,'Target displacement Q: '+P.Q(target).toFixed(3)+'  ·  '+(a.index)+' / '+(frames.length-1)+' simulation actions',13,'#afc9db');
+   label(32,505,arrival?'12 / 12 successful trials · prior controller 3 / 12 · 42 calibration measurements':'Green: actual trajectory   /   Amber: target   /   Dashed red: unavailable direct heading',13,arrival?'#77e7db':'#afc9db',arrival?700:400);
+  }
+  ctx.fillStyle='#294052';ctx.fillRect(32,525,896,3);ctx.fillStyle='#59d9c3';ctx.fillRect(32,525,896*t/DURATION,3);
+ }
+ return {draw};
+}
+const api={DURATION,START,END,replay,timeline,nullMesh,projector,makeRenderer};
+if(typeof module!=='undefined')module.exports=api;else root.SplitShowcase=api;
+})(globalThis);
+</script>
+<script data-module="split-showcase-ui.js">
+'use strict';
+(function(){
+const $=id=>document.getElementById(id),canvas=$('screen'),S=globalThis.SplitShowcase,D=globalThis.SplitShowcaseData;
+const boot=globalThis.PreviewBoot;
+let frames,renderer;try{
+ if(!globalThis.Hypercomplex||!globalThis.SplitPilot||!S||!D)throw Error('Required preview module missing. Use the complete self-contained HTML.');
+ boot.stage('Modules','Loaded');
+ frames=S.replay(D);boot.stage('Native trajectory','Verified '+frames.length+' states; arrival error '+frames.at(-1).distance.toFixed(6));
+ const context=canvas.getContext('2d');if(!context)throw Error('Canvas 2D context unavailable');
+ renderer=S.makeRenderer(canvas,frames,D);boot.stage('Canvas','2D context available');
+}catch(e){boot.fail(e);$('status').textContent=e.message;return;}
+let t=0,running=false,last=0,raf=0,recorder=null,chunks=[],stream=null;
+function show(){renderer.draw(t);$('seek').value=t;$('clock').textContent=t.toFixed(1)+' / 45s';boot.frame(t);}
+function pause(state='paused'){running=false;cancelAnimationFrame(raf);$('play').textContent='Play preview';boot.state(state);}
+function tick(now){if(!running)return;try{if(boot.snapshot().state==='stalled'){pause('stalled');if(recorder?.state==='recording')recorder.stop();return;}t=Math.min(45,t+Math.min(.25,Math.max(0,(now-last)/1000)));last=now;show();if(t>=45){pause('complete');if(recorder?.state==='recording')recorder.stop();return;}raf=requestAnimationFrame(tick);}catch(e){pause();boot.fail(e);if(recorder?.state==='recording')recorder.stop();}}
+function play(){if(boot.snapshot().state==='error')return;if(running&&boot.snapshot().state!=='stalled')return;cancelAnimationFrame(raf);boot.retry();if(t>=45)t=0;running=true;last=performance.now();boot.state('playing');$('play').textContent='Pause';raf=requestAnimationFrame(tick);}
+function save(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+function lock(value){for(const id of ['play','restart','seek','record'])$(id).disabled=value||boot.snapshot().state==='error'||(id==='record'&&!supported);$('stop').disabled=!value;}
+$('play').onclick=()=>running&&boot.snapshot().state!=='stalled'?pause():play();$('restart').onclick=()=>{pause();t=0;show();play();};
+$('seek').oninput=()=>{pause();t=Number($('seek').value);show();};
+$('full').onclick=()=>{const req=canvas.requestFullscreen;if(req)req.call(canvas).catch(e=>$('status').textContent=e.message);};
+$('data').onclick=()=>save(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}),'split-showcase-evidence.json');
+const mime=typeof MediaRecorder!=='undefined'&&typeof MediaRecorder.isTypeSupported==='function'?['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x)):null;
+const supported=!!mime&&typeof canvas.captureStream==='function';$('record').disabled=!supported;boot.stage('WebM recording',supported?mime:'Unavailable; playback is still supported');
+if(!supported)$('status').textContent='Preview ready; this browser does not support canvas video recording.';
+$('record').onclick=()=>{if(recorder)return;try{
+ pause();t=0;show();chunks=[];stream=canvas.captureStream(24);
+ if(!supported)throw Error('WebM encoding unavailable');
+ recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2800000});
+ recorder.ondataavailable=e=>{if(e.data.size){chunks.push(e.data);boot.recording('capturing · '+chunks.reduce((n,c)=>n+c.size,0)+' bytes');}};
+ recorder.onstop=()=>{if(boot.snapshot().state!=='error'&&boot.snapshot().state!=='stalled'&&boot.snapshot().state!=='hidden')pause(t>=45?'complete':'paused');const blob=new Blob(chunks,{type:recorder.mimeType});stream.getTracks().forEach(x=>x.stop());recorder=null;stream=null;lock(false);if(blob.size)save(blob,'split-quaternion-research-cinema.webm');boot.recording(blob.size?(t>=45?'complete':'partial')+' · '+blob.size+' bytes':'failed · zero bytes');$('status').textContent=blob.size?(t>=45?'Full recording produced; download requested.':'Partial recording produced; download requested.'):'Recording returned no video data.';};
+ recorder.onerror=()=>{boot.recording('encoder error');if(recorder?.state==='recording')recorder.stop();$('status').textContent='Recording encountered an error.';};
+ recorder.start(1000);boot.recording('waiting for first encoded chunk');lock(true);$('status').textContent='Recording the actual rendered preview…';play();
+ }catch(e){stream?.getTracks().forEach(x=>x.stop());stream=null;recorder=null;lock(false);boot.recording('failed: '+e.message);$('status').textContent=e.message;}};
+$('stop').onclick=()=>{if(recorder?.state==='recording')recorder.stop();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause('hidden');if(recorder?.state==='recording')recorder.stop();}});
+try{show();const pixel=canvas.getContext('2d').getImageData(480,270,1,1).data;if(pixel[3]===0)throw Error('First rendered frame is transparent');boot.stage('First frame','Canvas draw and pixel read passed');boot.state('ready');lock(false);$('full').disabled=false;$('data').disabled=false;$('status').textContent=supported?'Ready — press Play preview.':'Ready — video encoding unavailable, playback works.';if(new URLSearchParams(location.search).get('autoplay')==='1')play();}catch(e){boot.fail(e);}
+})();
+</script></html>

@@ -59,3 +59,6 @@ This is a diagnostic for a specific policy, not evidence that a geometry is impo
 | matrix-quaternion | 3 | 0 | 6.579 |
 | euclidean-8 | 3 | 0 | 5.000 |
 Do not generalize from this small public panel. Full development/evaluation traces can be generated locally by the benchmark.
+
+## Geometry acquisition extension
+See [Geometry discovery and measured piloting](GEOMETRY_DISCOVERY.md) for masked-basis probes, fitted multiplication tensors, sampled basis induction, cancellation witnesses and the measured actuator-model pilot. This is a separate experimental layer; v1 results above remain intact.
