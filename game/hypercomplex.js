@@ -16,8 +16,25 @@ function matrix(x,y){
   const a=Array.from({length:4},(_,i)=>x.slice(4*i,4*i+4)),b=Array.from({length:4},(_,i)=>y.slice(4*i,4*i+4));
   return [0,1,2,3].flatMap(i=>{const r=i>>1,c=i&1;return add(cd(a[2*r],b[c]),cd(a[2*r+1],b[2+c]));});
 }
+// Real Clifford Cl(3,0): bitmask basis, e1²=e2²=e3²=+1.
+function clifford(a,b){
+  const out=zero(8);
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+    let sign=1;for(let k=0;k<3;k++)if(i&(1<<k))for(let l=0;l<k;l++)if(j&(1<<l))sign=-sign;
+    out[i^j]+=sign*a[i]*b[j];
+  }
+  return out;
+}
+// Compile bilinear products from the small reference multiplications.
+// Every basis-pair product is zero or a signed basis vector here.
+function compiled(n,ref){
+  const table=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>{
+    const v=ref(basis(n,i),basis(n,j));return v.flatMap((x,k)=>x?[[k,x]]:[]);
+  }));
+  return (a,b)=>{const o=zero(n);for(let i=0;i<n;i++)if(a[i])for(let j=0;j<n;j++)if(b[j])for(const [k,c] of table[i][j])o[k]+=a[i]*b[j]*c;return o;};
+}
 const scalar=(n)=>basis(n,0),mi=add(basis(16,0),basis(16,12));
-const cdMode=(id,label,n,split=false)=>({id,label,n,multiply:(a,b)=>cd(a,b,split),identity:scalar(n),
+const cdMode=(id,label,n,split=false)=>({id,label,n,multiply:compiled(n,(a,b)=>cd(a,b,split)),identity:scalar(n),
   generators:Array.from({length:n-1},(_,i)=>basis(n,i+1)),quadratic:a=>a.reduce((s,x,i)=>s+x*x*(split&&i>=2?-1:1),0),
   metric:split?'split signature (2,2)':'positive coordinate quadratic form',
   native:split?'boost/rotation with Euclidean heading normalization':n>8?'normalized algebra product; not an isometry':'norm-preserving right multiplication'});
@@ -25,8 +42,10 @@ const registry=Object.freeze({
   quaternion:cdMode('quaternion','Quaternion',4),
   octonion:cdMode('octonion','Octonion',8),
   sedenion:cdMode('sedenion','Sedenion',16),
+  'cd-32':cdMode('cd-32','32D Cayley–Dickson',32),
+  'clifford-3':{id:'clifford-3',label:'Clifford Cl(3,0)',n:8,multiply:compiled(8,clifford),identity:scalar(8),generators:Array.from({length:7},(_,i)=>basis(8,i+1)),quadratic:a=>dot(a,a),metric:'Euclidean coefficient norm squared',native:'normalized right geometric product; boosts for square +1 generators'},
   'split-quaternion':cdMode('split-quaternion','Split quaternion',4,true),
-  'matrix-quaternion':{id:'matrix-quaternion',label:'2 × 2 quaternion matrices',n:16,multiply:matrix,identity:mi,
+  'matrix-quaternion':{id:'matrix-quaternion',label:'2 × 2 quaternion matrices',n:16,multiply:compiled(16,matrix),identity:mi,
     generators:[sub(basis(16,0),basis(16,12)),...Array.from({length:16},(_,i)=>i).filter(i=>i!==0&&i!==12).map(i=>basis(16,i))],
     quadratic:a=>dot(a,a),metric:'Frobenius coordinate norm squared',native:'normalized right matrix product; not an isometry'},
   'euclidean-8':{id:'euclidean-8',label:'Euclidean control (8D)',n:8,multiply:(a,b)=>cd(a,b),identity:scalar(8),
@@ -36,7 +55,7 @@ function mode(id){if(typeof id!=='string'||!Object.hasOwn(registry,id))throw Err
 function describe(id){
   const m=mode(id);return {id:m.id,label:m.label,dimension:m.n,metric:m.metric,steering:m.native,
     actions:['coast','thrust','brake',...m.generators.flatMap((_,i)=>['turn-'+(i+1)+'+','turn-'+(i+1)+'-'])],
-    coordinate_order:m.id==='matrix-quaternion'?'row-major Q00,Q01,Q10,Q11; each real,i,j,k':'Cayley-Dickson recursive pair order',
+    coordinate_order:m.id==='matrix-quaternion'?'row-major Q00,Q01,Q10,Q11; each real,i,j,k':m.id==='clifford-3'?'blade bitmask 0..7: 1,e1,e2,e12,e3,e13,e23,e123':'Cayley-Dickson recursive pair order',
     generators:m.generators.map(v=>v.slice()),distance:'Euclidean coordinate distance',dt:.2};
 }
 function turn(id,h,index,sign,steering='native'){
@@ -47,7 +66,7 @@ function turn(id,h,index,sign,steering='native'){
     const v=h.slice(),c=Math.cos(theta),s=Math.sin(theta);
     v[0]=c*h[0]-s*h[index];v[index]=s*h[0]+c*h[index];return v;
   }
-  const g=m.generators[index-1],boost=id==='split-quaternion'&&index>=2;
+  const g=m.generators[index-1],boost=(id==='split-quaternion'&&index>=2)||(id==='clifford-3'&&[1,2,4].includes(index));
   const factor=add(scale(m.identity,boost?Math.cosh(theta):Math.cos(theta)),scale(g,boost?Math.sinh(theta):Math.sin(theta)));
   // Direction-only simulation: never divide by an indefinite norm or assume
   // sedenion/matrix multiplication is a Euclidean isometry.
@@ -59,8 +78,8 @@ const cellOf=p=>p.map(x=>Math.floor(x/8+.5));
 function cellRecipe(id,seed,cell){
   const m=mode(id);if(!Array.isArray(cell)||cell.length!==m.n||!cell.every(x=>Number.isInteger(x)&&Math.abs(x)<=1e6))throw Error('Invalid cell');
   const r=rng(hash(seed,id,cell)),p=cell.map(x=>8*x+(r()-.5)*1.5);
-  const a=unit(zero(m.n).map(()=>r()*2-1)),b=unit(zero(m.n).map(()=>r()*2-1));
-  const family=r()<.25?'relay':id==='sedenion'?'annihilation-lattice':id==='split-quaternion'?'null-cone-ribbons':id==='matrix-quaternion'?'matrix-braids':'product-orbits';
+  const a=unit(zero(m.n).map(()=>r()*2-1))||basis(m.n,0),b=unit(zero(m.n).map(()=>r()*2-1))||basis(m.n,1);
+  const family=r()<.25?'relay':['sedenion','cd-32'].includes(id)?'annihilation-lattice':id==='split-quaternion'?'null-cone-ribbons':id==='matrix-quaternion'?'matrix-braids':id==='clifford-3'?'blade-orbits':'product-orbits';
   return {id:id+':'+seed+':'+cell.join(','),family,p,a,b,phase:r()*6.283185307179586};
 }
 function neighborhood(id,seed,p){
@@ -72,6 +91,30 @@ function neighborhood(id,seed,p){
 function shape(id,f,quality='low'){
   const m=mode(id),n=quality==='high'?96:48,pts=[];
   let z=f.a.slice();
+  if(f.family==='null-cone-ribbons'){
+    for(let i=0;i<n;i++){const t=f.phase+i*2*Math.PI/n,u=2*t+.4*Math.sin(3*t);pts.push(add(f.p,scale([Math.cos(t),Math.sin(t),Math.cos(u),Math.sin(u)],1.2)));}
+    return pts;
+  }
+  if(f.family==='annihilation-lattice'){
+    const u=unit(add(basis(m.n,3),basis(m.n,10))),v=unit(sub(basis(m.n,6),basis(m.n,15)));
+    // Both nonzero and u*v=0 in the embedded 16D subalgebra. Near-pair
+    // perturbations expose cancellation, not a claimed full zero-divisor locus.
+    for(let i=0;i<n;i++){const t=f.phase+i*2*Math.PI/n,eps=.5*Math.sin(3*t);
+      const x=add(u,scale(f.a,eps*Math.cos(t))),y=add(v,scale(f.b,eps*Math.sin(t)));
+      const w=m.multiply(x,y);
+      pts.push(add(f.p,scale(add(w,scale(u,.25*Math.cos(t))),2.4)));
+    }
+    return pts;
+  }
+  if(f.family==='matrix-braids'){
+    // Rank-one Hermitian projectors P=uu*, u=(q cos t,r sin t), |u|=1.
+    const q=unit(f.a.slice(0,4))||basis(4,0),r=unit(f.b.slice(0,4))||basis(4,0);
+    for(let i=0;i<n;i++){const t=f.phase+i*2*Math.PI/n,u=scale(q,Math.cos(t)),v=scale(r,Math.sin(t));
+      const P=[...cd(u,conjugate(u)),...cd(u,conjugate(v)),...cd(v,conjugate(u)),...cd(v,conjugate(v))];
+      pts.push(add(f.p,scale(sub(P,scale(mi,.5)),2.4)));
+    }
+    return pts;
+  }
   for(let i=0;i<n;i++){
     const t=f.phase+i*.23;
     const left=m.multiply(z,f.b),right=m.multiply(f.a,m.multiply(z,f.b));
@@ -108,6 +151,7 @@ function create({geometry='octonion',seed=42,limit=512,steering='native',task='n
   }
   return {describe:()=>({...d,steering_mode:steering,task,limit}),observe,step:advance,world};
 }
-const api={ids:Object.keys(registry),describe,create,turn,shape,cellRecipe,neighborhood,cellOf,cd,matrix,norm,unit,dot,add,scale,sub};
+function multiply(id,a,b){const m=mode(id);if(![a,b].every(v=>Array.isArray(v)&&v.length===m.n&&v.every(Number.isFinite)))throw Error('Invalid algebra operands');return m.multiply(a,b);}
+const api={multiply,clifford,ids:Object.keys(registry),describe,create,turn,shape,cellRecipe,neighborhood,cellOf,cd,matrix,norm,unit,dot,add,scale,sub};
 if(typeof module!=='undefined')module.exports=api;else root.Hypercomplex=api;
 })(globalThis);
