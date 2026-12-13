@@ -3,16 +3,19 @@ const H=require('../game/hypercomplex.js');
 const DEV=[11,23,41],EVAL=[101,103,107],LIMIT=256;
 function teacher(o,d){
   if(o.distance<=.18||o.speed>0&&o.distance<.18+o.speed**2/6+.2*o.speed)return 'brake';
-  if(o.heading_alignment<.995){
-    if(o.speed>.01)return 'brake';
-    let best='coast',score=o.heading_alignment;
+  let best='coast',score=o.heading_alignment;
+  if(o.heading_alignment<.9995){
     for(const a of d.actions.slice(3)){
       const h=H.turn(o.geometry,o.heading,Number(a.slice(5,-1)),a.endsWith('+')?1:-1,o.steering);
       const alignment=H.dot(h,o.delta)/Math.max(o.distance,1e-12);
-      if(alignment>score+1e-10){score=alignment;best=a;}
+      if(alignment>score+1e-5){score=alignment;best=a;}
     }
-    return best;
+    if(best!=='coast'&&score-o.heading_alignment>.0005)
+      return o.speed>.01?'brake':best;
+    if(o.heading_alignment<.5)return o.speed>0?'brake':'coast';
   }
+  // Accept the best reachable discrete alignment instead of waiting forever
+  // for an exact angle. A later step can refine as the displacement changes.
   return o.speed<2.8?'thrust':'coast';
 }
 function features(o){

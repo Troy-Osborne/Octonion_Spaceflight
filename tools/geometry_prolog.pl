@@ -2,14 +2,14 @@
 :- use_module(library(process)).
 :- use_module(library(http/json)).
 :- use_module(library(readutil)).
+:- use_module(library(time)).
 geometry_call(In, Out, Request, Response) :-
-    atom_json_dict(Line, Request, []),
     % atom_json_dict can emit whitespace; force one-line transport below.
     atom_json_dict(Compact, Request, [width(0)]),
-    atom(Line), format(In, '~w~n', [Compact]), flush_output(In),
+    format(In, '~w~n', [Compact]), flush_output(In),
     read_line_to_string(Out, Reply),
     Reply \== end_of_file,
-    atom_json_dict(Reply, Response, []),
+    atom_string(ReplyAtom,Reply), atom_json_dict(ReplyAtom, Response, []),
     \+ get_dict(error, Response, _).
 geometry_demo :-
     setup_call_cleanup(
@@ -19,4 +19,4 @@ geometry_demo :-
         geometry_call(In,Out,_{op:reset,configuration:_{geometry:"sedenion",seed:42,limit:16}},Initial),
         geometry_call(In,Out,_{op:step,action:"turn-15+"},Next),
         writeln(Initial),writeln(Next))),
-      (close(In),close(Out),process_wait(Pid,_))).
+      (close(In),close(Out),catch(process_kill(Pid,term),_,true),process_wait(Pid,_))).

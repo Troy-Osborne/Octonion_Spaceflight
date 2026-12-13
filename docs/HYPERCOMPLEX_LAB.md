@@ -29,3 +29,18 @@ python3 -m unittest discover -s tools -p test_geometry_client.py
 ```
 Run these on a trusted checkout with Node 18+ and Python 3.10+. For low-end PCs use the low point count, no rendering on worker runs. No measured VPS resource benchmark yet. A real release should verify browser and dedicated HTTP paths, run existing dedicated tests with SWI-Prolog, and regenerate the installer manifest if shipping a Windows installer.
 Math references: Oregon State, Geometry of the Octonions, Sedenions (https://sites.science.oregonstate.edu/coursewikis/GO/book/go/sedenions.html); recursive Cayley–Dickson convention matches existing flight-core.js. No external library code copied.
+
+### Initial executed reference check
+A single fixed evaluation seed (101), 256 actions, reference policy only, run in a JavaScript isolate (not Node CI). Native vs plane terminal distances, including failures:
+
+| Mode | Native distance | Native success | Plane distance | Plane success |
+|---|---:|---|---:|---|
+| quaternion | 0.156 | true | 0.168 | true |
+| octonion | 0.168 | true | 0.176 | true |
+| sedenion | 0.174 | true | 0.154 | true |
+| cd-32 | 0.179 | true | 0.518 | false |
+| clifford-3 | 2.150 | false | 0.176 | true |
+| split-quaternion | 5.000 | false | 0.168 | true |
+| matrix-quaternion | 0.179 | true | 0.144 | true |
+| euclidean-8 | 0.176 | true | 0.176 | true |
+This is a diagnostic for a specific policy, not evidence that a geometry is impossible to navigate. The full learned-policy suite should be run separately.
