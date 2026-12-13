@@ -1,0 +1,144 @@
+{
+  "schema": "octo.split.pilot_results/1",
+  "scope": "JS isolate execution; measured linear actuator model, explicit route planner; not native NSR training",
+  "seeds": [
+    401,
+    409,
+    419,
+    421,
+    431,
+    433,
+    439,
+    443,
+    449,
+    457,
+    461,
+    463
+  ],
+  "limit": 512,
+  "arrival": 0.1,
+  "modelProbes": 42,
+  "results": [
+    {
+      "seed": 401,
+      "targetQ": 11.491441583500007,
+      "success": true,
+      "distance": 0.16981064882594443,
+      "steps": 53,
+      "minQ": 0.3938968813773879,
+      "baselineSuccess": true,
+      "baselineDistance": 0.1763885167461472
+    },
+    {
+      "seed": 409,
+      "targetQ": -19.812739403715376,
+      "success": true,
+      "distance": 0.15163135955921728,
+      "steps": 139,
+      "minQ": 0.10752654732112935,
+      "baselineSuccess": false,
+      "baselineDistance": 4.940079514266575
+    },
+    {
+      "seed": 419,
+      "targetQ": -11.124022476441226,
+      "success": true,
+      "distance": 0.13037010183960163,
+      "steps": 114,
+      "minQ": 0.16163740834033902,
+      "baselineSuccess": false,
+      "baselineDistance": 4.876513734714005
+    },
+    {
+      "seed": 421,
+      "targetQ": -22.703314887169114,
+      "success": true,
+      "distance": 0.15917633040038706,
+      "steps": 110,
+      "minQ": 0.1288272276018029,
+      "baselineSuccess": false,
+      "baselineDistance": 4.773923186907995
+    },
+    {
+      "seed": 431,
+      "targetQ": -19.254501157274916,
+      "success": true,
+      "distance": 0.16975171876341918,
+      "steps": 113,
+      "minQ": 0.3028245995287098,
+      "baselineSuccess": false,
+      "baselineDistance": 4.769292699451258
+    },
+    {
+      "seed": 433,
+      "targetQ": -18.37680252426608,
+      "success": true,
+      "distance": 0.17999183181587755,
+      "steps": 116,
+      "minQ": 0.22052011118832798,
+      "baselineSuccess": false,
+      "baselineDistance": 5
+    },
+    {
+      "seed": 439,
+      "targetQ": -0.8980804024952835,
+      "success": true,
+      "distance": 0.10162574067679164,
+      "steps": 105,
+      "minQ": 0.4124917912796244,
+      "baselineSuccess": false,
+      "baselineDistance": 2.353461899705549
+    },
+    {
+      "seed": 443,
+      "targetQ": -23.444749290416766,
+      "success": true,
+      "distance": 0.16767341688112633,
+      "steps": 111,
+      "minQ": 0.18286142247878318,
+      "baselineSuccess": false,
+      "baselineDistance": 4.646058771798867
+    },
+    {
+      "seed": 449,
+      "targetQ": 10.299432264903345,
+      "success": true,
+      "distance": 0.1660451156426367,
+      "steps": 55,
+      "minQ": 0.302469642326066,
+      "baselineSuccess": true,
+      "baselineDistance": 0.15394702875860253
+    },
+    {
+      "seed": 457,
+      "targetQ": -0.01035235436057036,
+      "success": true,
+      "distance": 0.1552375886847203,
+      "steps": 103,
+      "minQ": 0.28704430832909744,
+      "baselineSuccess": false,
+      "baselineDistance": 1.5774236193719595
+    },
+    {
+      "seed": 461,
+      "targetQ": 12.94885163120659,
+      "success": true,
+      "distance": 0.126376680874468,
+      "steps": 46,
+      "minQ": 0.5143155057308978,
+      "baselineSuccess": true,
+      "baselineDistance": 0.1680705740111691
+    },
+    {
+      "seed": 463,
+      "targetQ": -14.13999746461405,
+      "success": true,
+      "distance": 0.17187711726082633,
+      "steps": 89,
+      "minQ": 0.27906859711459403,
+      "baselineSuccess": false,
+      "baselineDistance": 5
+    }
+  ],
+  "showcaseSeed": 463
+}

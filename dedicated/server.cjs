@@ -136,6 +136,7 @@ function createServer(options) {
     res.setHeader('X-Frame-Options','DENY');
     function reply(status,type,data) {res.writeHead(status,{'Content-Type':type});res.end(data);}
     try {
+      if (require('./preview-routes.cjs').preview(req,res)) return;
       if (req.method==='GET') {
         if (req.url==='/') return reply(200,'text/html; charset=utf-8',html);
         const assets=new Map([['/fractal.js','fractal.js'],['/wonders.js','wonders.js'],['/octo-keys.js','octo-keys.js'],['/deck.js','deck.js'],['/scenic.js','scenic.js'],['/cinema.js','cinema.js'],['/crew.css','crew.css']]);

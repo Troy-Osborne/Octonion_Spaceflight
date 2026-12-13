@@ -101,3 +101,6 @@ Original Update 06 gameplay remains: walk WASD to the VTOL ship, E board, walk t
 - [Measured test output](TEST_RESULTS.txt)
 
 Run **RUN_TESTS.bat** or `node game/test.cjs` and `node test.cjs`. Optional browser harness: `python test_browser.py`; see testing notes for environment limitations. No automatic downloads or executable mods. All code is included. Keep previous releases as backups; this is an offline release and does not modify GitHub.
+
+## Research cinema and diagnostics
+Open /split-showcase?autoplay=1 on the dedicated server, or game/split-showcase.html directly. The preview is self-contained; [troubleshooting and health checks](docs/PREVIEW_TROUBLESHOOTING.md). Geometry lab: /geometry-lab. These are isolated browser sessions, not changes to the shared ship.

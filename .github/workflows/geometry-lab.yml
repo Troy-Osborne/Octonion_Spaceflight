@@ -1,0 +1,29 @@
+name: Geometry laboratory
+on:
+  push:
+    branches: [feature/geometry-discovery, feature/split-quaternion-pilot, 'fix/preview-*']
+  pull_request:
+    branches: [main, feature/dedicated-flight, feature/hypercomplex-worlds, feature/geometry-discovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y swi-prolog-nox
+      - run: node --test tools/test_geometry_lab.cjs tools/test_geometry_benchmark.cjs tools/test_geometry_discovery.cjs tools/test_split_pilot.cjs tools/test_split_showcase.cjs tools/test_preview_health.cjs tools/test_preview_routes.cjs
+      - run: python -m unittest discover -s tools -p test_geometry_client.py
+      - run: swipl -q -s tools/geometry_discovery_prolog.pl -g discovery_demo -t halt
+      - run: node --test dedicated/test.cjs dedicated/test_scenic.cjs dedicated/test_wonders.cjs
+      - run: node tools/check-preview.cjs
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tools/test_preview_browser.py
