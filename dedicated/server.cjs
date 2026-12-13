@@ -141,6 +141,8 @@ function createServer(options) {
         const assets=new Map([['/wonders.js','wonders.js'],['/octo-keys.js','octo-keys.js'],['/deck.js','deck.js'],['/scenic.js','scenic.js'],['/cinema.js','cinema.js'],['/crew.css','crew.css']]);
         if (assets.has(req.url)) return reply(200,req.url.endsWith('.css')?'text/css':'text/javascript',fs.readFileSync(path.join(__dirname,assets.get(req.url))));
         if (req.url==='/flight.js') return reply(200,'text/javascript',fs.readFileSync(path.join(__dirname,'client.js')));
+        if (req.url==='/geometry-lab'||req.url==='/geometry-lab/') return reply(200,'text/html; charset=utf-8',fs.readFileSync(path.join(root,'game/hypercomplex-lab.html')));
+        if (['/hypercomplex.js','/hypercomplex-ui.js','/geometry-lab/hypercomplex.js','/geometry-lab/hypercomplex-ui.js'].includes(req.url)) return reply(200,'text/javascript',fs.readFileSync(path.join(root,'game',path.basename(req.url))));
         if (req.url==='/fleet.js') return fleet(res);
       }
       if (req.method!=='POST' || !['/join','/flight'].includes(req.url)) throw fail(404,'Unknown endpoint');
