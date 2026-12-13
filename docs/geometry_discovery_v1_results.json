@@ -1,0 +1,380 @@
+{
+  "schema": "octo.geometry.discovery_results/1",
+  "scope": "JavaScript isolate execution of new module; no Node or native NSR",
+  "seeds": [
+    211,
+    223,
+    227
+  ],
+  "limit": 256,
+  "results": [
+    {
+      "geometry": "quaternion",
+      "associativity": "basis_verified",
+      "commutativity": "counterexample",
+      "probes": 42,
+      "learned": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.15215729395605174,
+          "steps": 126
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.1425969684375289,
+          "steps": 94
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.17726418235866204,
+          "steps": 65
+        }
+      ],
+      "teacher": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.15215729395605174,
+          "steps": 126
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.1425969684375289,
+          "steps": 94
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.17726418235866204,
+          "steps": 65
+        }
+      ]
+    },
+    {
+      "geometry": "octonion",
+      "associativity": "counterexample",
+      "commutativity": "counterexample",
+      "probes": 210,
+      "learned": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.1426014100094331,
+          "steps": 181
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.1412323528300306,
+          "steps": 183
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.17358185372798618,
+          "steps": 145
+        }
+      ],
+      "teacher": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.1426014100094331,
+          "steps": 181
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.1412323528300306,
+          "steps": 183
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.17358185372798618,
+          "steps": 145
+        }
+      ]
+    },
+    {
+      "geometry": "sedenion",
+      "associativity": "counterexample",
+      "commutativity": "counterexample",
+      "probes": 930,
+      "learned": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.17304827512527055,
+          "steps": 201
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.17651939539736317,
+          "steps": 188
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.15593844200626045,
+          "steps": 159
+        }
+      ],
+      "teacher": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.17304827512527055,
+          "steps": 201
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.17651939539736317,
+          "steps": 188
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.15593844200626045,
+          "steps": 159
+        }
+      ]
+    },
+    {
+      "geometry": "cd-32",
+      "associativity": "counterexample",
+      "commutativity": "counterexample",
+      "probes": 3906,
+      "learned": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.14554915441570287,
+          "steps": 212
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.15799129779168994,
+          "steps": 247
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.14777393895186713,
+          "steps": 241
+        }
+      ],
+      "teacher": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.14554915441570287,
+          "steps": 212
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.15799129779168994,
+          "steps": 247
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.14777393895186713,
+          "steps": 241
+        }
+      ]
+    },
+    {
+      "geometry": "clifford-3",
+      "associativity": "unknown",
+      "commutativity": "counterexample",
+      "probes": 210,
+      "learned": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.17720427349471685,
+          "steps": 132
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.17592747807490144,
+          "steps": 163
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.16071783303942555,
+          "steps": 107
+        }
+      ],
+      "teacher": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.17720427349471685,
+          "steps": 132
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.17592747807490144,
+          "steps": 163
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.16071783303942555,
+          "steps": 107
+        }
+      ]
+    },
+    {
+      "geometry": "split-quaternion",
+      "associativity": "basis_verified",
+      "commutativity": "counterexample",
+      "probes": 42,
+      "learned": [
+        {
+          "seed": 211,
+          "success": false,
+          "distance": 4.857808801687538,
+          "steps": 256
+        },
+        {
+          "seed": 223,
+          "success": false,
+          "distance": 5,
+          "steps": 256
+        },
+        {
+          "seed": 227,
+          "success": false,
+          "distance": 2.9813210476132834,
+          "steps": 256
+        }
+      ],
+      "teacher": [
+        {
+          "seed": 211,
+          "success": false,
+          "distance": 4.857808801687538,
+          "steps": 256
+        },
+        {
+          "seed": 223,
+          "success": false,
+          "distance": 5,
+          "steps": 256
+        },
+        {
+          "seed": 227,
+          "success": false,
+          "distance": 2.9813210476132834,
+          "steps": 256
+        }
+      ]
+    },
+    {
+      "geometry": "matrix-quaternion",
+      "associativity": "unknown",
+      "commutativity": "counterexample",
+      "probes": 930,
+      "learned": [
+        {
+          "seed": 211,
+          "success": false,
+          "distance": 3.3590426987524475,
+          "steps": 256
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.15625148731830527,
+          "steps": 179
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.15196196798178782,
+          "steps": 207
+        }
+      ],
+      "teacher": [
+        {
+          "seed": 211,
+          "success": false,
+          "distance": 3.3590426987524475,
+          "steps": 256
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.15625148731830527,
+          "steps": 179
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.15196196798178782,
+          "steps": 207
+        }
+      ]
+    },
+    {
+      "geometry": "euclidean-8",
+      "associativity": "counterexample",
+      "commutativity": "counterexample",
+      "probes": 210,
+      "learned": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.1440759713444339,
+          "steps": 121
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.15710794124991107,
+          "steps": 120
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.14904893979034947,
+          "steps": 118
+        }
+      ],
+      "teacher": [
+        {
+          "seed": 211,
+          "success": true,
+          "distance": 0.1440759713444339,
+          "steps": 121
+        },
+        {
+          "seed": 223,
+          "success": true,
+          "distance": 0.15710794124991107,
+          "steps": 120
+        },
+        {
+          "seed": 227,
+          "success": true,
+          "distance": 0.14904893979034947,
+          "steps": 118
+        }
+      ]
+    }
+  ]
+}

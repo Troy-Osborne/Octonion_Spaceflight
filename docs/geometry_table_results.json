@@ -1,0 +1,255 @@
+{
+  "schema": "octo.geometry.table_results/1",
+  "scope": "JS isolate, learned tensor, finite basis checks and sparse zero-divisor search; not independent algebra proof",
+  "results": [
+    {
+      "geometry": "quaternion",
+      "products": 16,
+      "associativity": "basis_verified_on_fitted_table",
+      "identity": true,
+      "zeroDivisor": null,
+      "zeroTests": 256,
+      "rank": 4
+    },
+    {
+      "geometry": "octonion",
+      "products": 64,
+      "associativity": "counterexample",
+      "identity": true,
+      "zeroDivisor": null,
+      "zeroTests": 4096,
+      "rank": 8
+    },
+    {
+      "geometry": "sedenion",
+      "products": 256,
+      "associativity": "counterexample",
+      "identity": true,
+      "zeroDivisor": {
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "b": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0
+        ]
+      },
+      "zeroTests": 223,
+      "rank": 16
+    },
+    {
+      "geometry": "cd-32",
+      "products": 1024,
+      "associativity": "counterexample",
+      "identity": true,
+      "zeroDivisor": {
+        "a": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "b": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "zeroTests": 138,
+      "rank": 32
+    },
+    {
+      "geometry": "clifford-3",
+      "products": 64,
+      "associativity": "basis_verified_on_fitted_table",
+      "identity": true,
+      "zeroDivisor": {
+        "a": [
+          1,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "b": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "zeroTests": 14,
+      "rank": 8
+    },
+    {
+      "geometry": "split-quaternion",
+      "products": 16,
+      "associativity": "basis_verified_on_fitted_table",
+      "identity": true,
+      "zeroDivisor": {
+        "a": [
+          0,
+          1,
+          -1,
+          0
+        ],
+        "b": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "zeroTests": 6,
+      "rank": 4
+    },
+    {
+      "geometry": "matrix-quaternion",
+      "products": 256,
+      "associativity": "basis_verified_on_fitted_table",
+      "identity": true,
+      "zeroDivisor": {
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "b": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "zeroTests": 1,
+      "rank": 8
+    },
+    {
+      "geometry": "euclidean-8",
+      "products": 64,
+      "associativity": "counterexample",
+      "identity": true,
+      "zeroDivisor": null,
+      "zeroTests": 4096,
+      "rank": 8
+    }
+  ]
+}

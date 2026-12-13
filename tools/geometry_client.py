@@ -130,6 +130,20 @@ class GeometryClient:
     def world(self):
         return self.request("world")
 
+    def probe_reset(self, geometry, seed=42, budget=1024, blind=False, steering="native"):
+        """Independent instrument; no change to active flight episode."""
+        return self.request("probe_reset", configuration=dict(geometry=geometry, seed=seed,
+            budget=budget, blind=blind, steering=steering))
+
+    def probe_describe(self):
+        return self.request("probe_describe")
+
+    def probe_product(self, a, b):
+        return self.request("probe_product", a=list(a), b=list(b))
+
+    def probe_turn(self, heading, action):
+        return self.request("probe_turn", heading=list(heading), action=action)
+
 def policy_inputs(o):
     """Version 1: variable length (2n+5), normalized, explicit ordering."""
     d=max(o["distance"],1e-12)
