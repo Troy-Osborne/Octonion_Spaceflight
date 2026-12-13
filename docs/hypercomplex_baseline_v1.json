@@ -1,0 +1,619 @@
+{
+  "schema": "octo.geometry.baseline_summary/1",
+  "scope": "actual JavaScript isolate execution of checked-in compare; not Node, native SNN or VPS test",
+  "source_revision": "3dd6b207d29e5150db4ec41649eacc8911fdf9af",
+  "steering": "native",
+  "development": [
+    11,
+    23,
+    41
+  ],
+  "evaluation": [
+    101,
+    103,
+    107
+  ],
+  "limit": 256,
+  "results": [
+    {
+      "geometry": "quaternion",
+      "teacher": {
+        "success": 3,
+        "meanDistance": 0.14875449419693412,
+        "results": [
+          {
+            "seed": 101,
+            "success": true,
+            "steps": 131,
+            "distance": 0.15615616153525316
+          },
+          {
+            "seed": 103,
+            "success": true,
+            "steps": 112,
+            "distance": 0.14176648012171142
+          },
+          {
+            "seed": 107,
+            "success": true,
+            "steps": 103,
+            "distance": 0.1483408409338378
+          }
+        ]
+      },
+      "learned": {
+        "success": 0,
+        "meanDistance": 39.42821391673036,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 35.88141464761793
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 39.01865515056299
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 43.38457195201015
+          }
+        ]
+      },
+      "neutral": {
+        "success": 0,
+        "meanDistance": 4.999999999999999,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          }
+        ]
+      }
+    },
+    {
+      "geometry": "octonion",
+      "teacher": {
+        "success": 3,
+        "meanDistance": 0.15932725002649314,
+        "results": [
+          {
+            "seed": 101,
+            "success": true,
+            "steps": 137,
+            "distance": 0.16824762173533087
+          },
+          {
+            "seed": 103,
+            "success": true,
+            "steps": 185,
+            "distance": 0.14078370012705488
+          },
+          {
+            "seed": 107,
+            "success": true,
+            "steps": 178,
+            "distance": 0.1689504282170937
+          }
+        ]
+      },
+      "learned": {
+        "success": 0,
+        "meanDistance": 10.120018319302583,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 11.286990719003466
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 12.734311395804397
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 6.338752843099887
+          }
+        ]
+      },
+      "neutral": {
+        "success": 0,
+        "meanDistance": 5,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 5.000000000000001
+          }
+        ]
+      }
+    },
+    {
+      "geometry": "sedenion",
+      "teacher": {
+        "success": 3,
+        "meanDistance": 0.17355888566533936,
+        "results": [
+          {
+            "seed": 101,
+            "success": true,
+            "steps": 192,
+            "distance": 0.17396739084151672
+          },
+          {
+            "seed": 103,
+            "success": true,
+            "steps": 170,
+            "distance": 0.17759361238025234
+          },
+          {
+            "seed": 107,
+            "success": true,
+            "steps": 184,
+            "distance": 0.16911565377424898
+          }
+        ]
+      },
+      "learned": {
+        "success": 0,
+        "meanDistance": 5.028763956037788,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 5.086291868113364
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          }
+        ]
+      },
+      "neutral": {
+        "success": 0,
+        "meanDistance": 5,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          }
+        ]
+      }
+    },
+    {
+      "geometry": "cd-32",
+      "teacher": {
+        "success": 2,
+        "meanDistance": 0.19590913419064074,
+        "results": [
+          {
+            "seed": 101,
+            "success": true,
+            "steps": 228,
+            "distance": 0.178537307070115
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 0.23369803188330027
+          },
+          {
+            "seed": 107,
+            "success": true,
+            "steps": 235,
+            "distance": 0.175492063618507
+          }
+        ]
+      },
+      "learned": {
+        "success": 0,
+        "meanDistance": 5,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 5.000000000000001
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          }
+        ]
+      },
+      "neutral": {
+        "success": 0,
+        "meanDistance": 5,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 5.000000000000001
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          }
+        ]
+      }
+    },
+    {
+      "geometry": "clifford-3",
+      "teacher": {
+        "success": 1,
+        "meanDistance": 2.4334423710212483,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 2.1495793643399606
+          },
+          {
+            "seed": 103,
+            "success": true,
+            "steps": 101,
+            "distance": 0.15074774872378333
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 5.000000000000001
+          }
+        ]
+      },
+      "learned": {
+        "success": 0,
+        "meanDistance": 31.183935834029587,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 27.289415660911132
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 37.903161293800935
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 28.359230547376693
+          }
+        ]
+      },
+      "neutral": {
+        "success": 0,
+        "meanDistance": 5,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 5.000000000000001
+          }
+        ]
+      }
+    },
+    {
+      "geometry": "split-quaternion",
+      "teacher": {
+        "success": 2,
+        "meanDistance": 1.7810108276553027,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 103,
+            "success": true,
+            "steps": 105,
+            "distance": 0.17849428558907676
+          },
+          {
+            "seed": 107,
+            "success": true,
+            "steps": 185,
+            "distance": 0.16453819737683226
+          }
+        ]
+      },
+      "learned": {
+        "success": 0,
+        "meanDistance": 9.777707029780137,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 12.829887050768736
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 11.503234038571675
+          }
+        ]
+      },
+      "neutral": {
+        "success": 0,
+        "meanDistance": 4.999999999999999,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          }
+        ]
+      }
+    },
+    {
+      "geometry": "matrix-quaternion",
+      "teacher": {
+        "success": 3,
+        "meanDistance": 0.16766019041625432,
+        "results": [
+          {
+            "seed": 101,
+            "success": true,
+            "steps": 198,
+            "distance": 0.1793639554429968
+          },
+          {
+            "seed": 103,
+            "success": true,
+            "steps": 219,
+            "distance": 0.14961505106872128
+          },
+          {
+            "seed": 107,
+            "success": true,
+            "steps": 225,
+            "distance": 0.17400156473704484
+          }
+        ]
+      },
+      "learned": {
+        "success": 0,
+        "meanDistance": 6.579328493701266,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 9.7379854811038
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          }
+        ]
+      },
+      "neutral": {
+        "success": 0,
+        "meanDistance": 5,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          }
+        ]
+      }
+    },
+    {
+      "geometry": "euclidean-8",
+      "teacher": {
+        "success": 3,
+        "meanDistance": 0.1538161417031729,
+        "results": [
+          {
+            "seed": 101,
+            "success": true,
+            "steps": 109,
+            "distance": 0.17561681479707617
+          },
+          {
+            "seed": 103,
+            "success": true,
+            "steps": 119,
+            "distance": 0.14068647096391873
+          },
+          {
+            "seed": 107,
+            "success": true,
+            "steps": 103,
+            "distance": 0.14514513934852377
+          }
+        ]
+      },
+      "learned": {
+        "success": 0,
+        "meanDistance": 5,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 5.000000000000001
+          }
+        ]
+      },
+      "neutral": {
+        "success": 0,
+        "meanDistance": 5,
+        "results": [
+          {
+            "seed": 101,
+            "success": false,
+            "steps": 256,
+            "distance": 4.999999999999999
+          },
+          {
+            "seed": 103,
+            "success": false,
+            "steps": 256,
+            "distance": 5
+          },
+          {
+            "seed": 107,
+            "success": false,
+            "steps": 256,
+            "distance": 5.000000000000001
+          }
+        ]
+      }
+    }
+  ]
+}

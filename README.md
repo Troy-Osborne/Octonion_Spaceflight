@@ -101,3 +101,6 @@ Original Update 06 gameplay remains: walk WASD to the VTOL ship, E board, walk t
 - [Measured test output](TEST_RESULTS.txt)
 
 Run **RUN_TESTS.bat** or `node game/test.cjs` and `node test.cjs`. Optional browser harness: `python test_browser.py`; see testing notes for environment limitations. No automatic downloads or executable mods. All code is included. Keep previous releases as backups; this is an offline release and does not modify GitHub.
+
+## Experimental hypercomplex navigation laboratory
+Open [game/hypercomplex-lab.html](game/hypercomplex-lab.html) locally, or /geometry-lab on a dedicated server built from this branch. Eight separate algebra/control modes, deterministic procedural worlds, manual navigation and local neural-policy interfaces. [Research protocol and run commands](docs/HYPERCOMPLEX_LAB.md). This is an isolated experimental simulation, not a change to the shared ship.

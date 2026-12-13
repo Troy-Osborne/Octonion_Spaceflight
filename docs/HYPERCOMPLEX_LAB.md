@@ -44,3 +44,18 @@ A single fixed evaluation seed (101), 256 actions, reference policy only, run in
 | matrix-quaternion | 0.179 | true | 0.144 | true |
 | euclidean-8 | 0.176 | true | 0.176 | true |
 This is a diagnostic for a specific policy, not evidence that a geometry is impossible to navigate. The full learned-policy suite should be run separately.
+
+### Full fixed-panel initial comparison
+[Machine-readable baseline summary](hypercomplex_baseline_v1.json). Actual JS execution of the teacher, trained linear imitation ANN and neutral policies on the full three-seed evaluation panel (not Node CI or a native spiking organism).
+
+| Mode | Reference success /3 | Learned success /3 | Learned mean terminal distance |
+|---|---:|---:|---:|
+| quaternion | 3 | 0 | 39.428 |
+| octonion | 3 | 0 | 10.120 |
+| sedenion | 3 | 0 | 5.029 |
+| cd-32 | 2 | 0 | 5.000 |
+| clifford-3 | 1 | 0 | 31.184 |
+| split-quaternion | 2 | 0 | 9.778 |
+| matrix-quaternion | 3 | 0 | 6.579 |
+| euclidean-8 | 3 | 0 | 5.000 |
+Do not generalize from this small public panel. Full development/evaluation traces can be generated locally by the benchmark.
