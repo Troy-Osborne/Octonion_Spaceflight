@@ -2,7 +2,7 @@
 window.DedicatedFlight = function connectFlight(state, changed) {
   const panel = document.createElement('section');
   panel.className = 'card';
-  panel.innerHTML = `<strong>Shared flight</strong> <span role="status"></span>
+  panel.innerHTML = `<strong>Shared flight</strong> <a href="/geometry-lab" target="_blank" rel="noopener">Geometry laboratory</a> · <a href="/split-showcase?autoplay=1" target="_blank" rel="noopener">45-second preview</a> <span role="status"></span>
     <button id="resumeFlight" hidden>Rejoin flight</button>
     <div id="captainTools" hidden><button id="inviteCrew">Copy crew link</button><button id="inviteScenic">Copy scenic link</button>
     <select aria-label="Pilot seat" id="pilotSeat"></select><button id="giveHelm">Assign pilot</button></div>
