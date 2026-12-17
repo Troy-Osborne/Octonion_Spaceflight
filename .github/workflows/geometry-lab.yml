@@ -25,6 +25,13 @@ jobs:
       - run: swipl -q -s tools/geometry_discovery_prolog.pl -g discovery_demo -t halt
       - run: node --test dedicated/test.cjs dedicated/test_scenic.cjs dedicated/test_wonders.cjs
       - run: node --test dedicated/test_navigation_lab.cjs tools/test_interior_lab.cjs
+      - run: node --test dedicated/test_transfer_lab.cjs
+      - run: node dedicated/transfer-lab.cjs transfer-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matched-steering-transfer
+          path: transfer-results.json
+          retention-days: 14
       - run: node tools/check-preview.cjs
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python tools/test_preview_browser.py
