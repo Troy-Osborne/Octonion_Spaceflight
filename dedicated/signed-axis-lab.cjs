@@ -107,7 +107,7 @@ function permutation(seed){
 const seeds=[10007,987654321,2147483647,4000000001];
 function campaign(){
   const rows=[];
-  function add(seed,m,mode,family,n,orient=null){const {trace,...r}=episode(seed,m,mode,family,128,n,orient);rows.push(r);}
+  function add(seed,m,mode,family,n,orient=null){const {trace,...r}=episode(seed,m,mode,family,128,n,orient);rows.push(!r.exact||(orient&&r.terminal!=='aligned')?{...r,trace}:r);}
   for(let n=1;n<=7;n++)for(let mask=0;mask<2**n;mask++)for(const seed of seeds)
     for(const mode of ['single','paired','directed'])add(seed,signs(n,mask),mode,'sign',n);
   const maps=new Map();for(let j=0;maps.size<64;j++){const m=permutation(70001+7919*j);maps.set(m.join(','),m);}
