@@ -22,7 +22,7 @@ function infer(frame,target,observed,allowed){
 }
 function episode(seed,mapping,mode='single',family='sign',limit=128,active=7,orientation=null){
   if(!validate(mapping)||!['single','paired','directed'].includes(mode)||!['sign','permutation'].includes(family)||
-     !Number.isInteger(active)||active<1||active>7||!['greedy','lookahead',null].includes(orientation))throw Error('invalid condition');
+     !Number.isInteger(active)||active<1||active>7||!['greedy','lookahead','lookahead3',null].includes(orientation))throw Error('invalid condition');
   if(family==='sign'&&(mapping.some((k,i)=>Math.abs(k)!==i+1)||mapping.slice(active).some((k,i)=>k!==active+i+1)))throw Error('unexpected sign mapping');
   if(family==='permutation'&&active!==7)throw Error('permutation needs seven axes');
   const env=L.create(seed,limit);let o=env.observe(),frame=frame0(),target=o.local_delta.slice();
@@ -60,34 +60,35 @@ function episode(seed,mapping,mode='single',family='sign',limit=128,active=7,ori
   }
   // Scoring only: no hidden signs used in the learned policy.
   const exact=learned.every((k,i)=>k===mapping[i]),diagnosticAlignment=o.local_delta[0]/o.distance;
-  let terminal=diagnosisFailure||'diagnosis only',planned=null;
+  let terminal=diagnosisFailure||'diagnosis only';
   function choices(h){return identity().flatMap(k=>[k,-k]).map(k=>{
     const next=F.om(h,F.ou(Math.abs(k),Math.sign(k)*theta));
     return {k,h:next,p:F.dot(next,target)/F.norm(target)};
   });}
   if(orientation&&learned.every(k=>k!==null)&&!diagnosisFailure){
+    const depth=orientation==='greedy'?1:orientation==='lookahead'?2:3;
     while(!o.done&&o.local_delta[0]/o.distance<.996){
       const p=o.local_delta[0]/o.distance;
-      if(planned===null){
-        const opts=choices(frame[0]).sort((a,b)=>b.p-a.p);
-        planned=opts[0].k;
-        if(opts[0].p<=p+1e-12&&orientation==='lookahead'){
-          let best={p,first:null,second:null};
-          for(const a of opts)for(const b of choices(a.h))if(b.p>best.p+1e-12)best={p:b.p,first:a.k,second:b.k};
-          if(best.first===null){terminal='two-step plateau';break;}
-          planned=best.first;
-          const second=best.second;
-          // First of a two-action plan; each action still counts against budget.
-          const j=learned.findIndex(k=>Math.abs(k)===Math.abs(planned));
-          act(j,Math.sign(planned*learned[j]),false);
-          frame=rotated(frame,planned);
-          planned=second;
-          if(o.done)break;
-        }else if(opts[0].p<=p+1e-12){terminal='one-step plateau';break;}
+      let best={p,actions:[]};
+      // Prefer one improving move. Only search deeper when greedy is stuck.
+      // Plans are model predictions, not extra simulator observations.
+      for(let d=1;d<=depth&&!best.actions.length&&o.step+d<=limit;d++){
+        function visit(h,remaining,actions){
+          for(const a of choices(h)){
+            const next=[...actions,a.k];
+            if(remaining===1){if(a.p>best.p+1e-12)best={p:a.p,actions:next};}
+            else visit(a.h,remaining-1,next);
+          }
+        }
+        visit(frame[0],d,[]);
       }
-      const j=learned.findIndex(k=>Math.abs(k)===Math.abs(planned));
-      act(j,Math.sign(planned*learned[j]),false);
-      frame=rotated(frame,planned);planned=null;
+      if(!best.actions.length){terminal='depth-'+depth+' plateau';break;}
+      for(const k of best.actions){
+        const j=learned.findIndex(v=>Math.abs(v)===Math.abs(k));
+        act(j,Math.sign(k*learned[j]),false);
+        frame=rotated(frame,k);
+        if(o.done||o.local_delta[0]/o.distance>=.996)break;
+      }
     }
     if(o.local_delta[0]/o.distance>=.996)terminal='aligned';
     else if(o.done)terminal='budget';
@@ -111,19 +112,19 @@ function campaign(){
     for(const mode of ['single','paired','directed'])add(seed,signs(n,mask),mode,'sign',n);
   const maps=new Map();for(let j=0;maps.size<64;j++){const m=permutation(70001+7919*j);maps.set(m.join(','),m);}
   for(const m of maps.values())for(const seed of seeds)for(const mode of ['single','paired'])add(seed,m,mode,'permutation',7);
-  for(let mask=0;mask<128;mask+=8)for(const seed of seeds)for(const orient of ['greedy','lookahead'])
+  for(let mask=0;mask<128;mask+=8)for(const seed of seeds)for(const orient of ['greedy','lookahead','lookahead3'])
     add(seed,signs(7,mask),'single','sign',7,orient);
-  const groups={};
+  // The first panel exposed fixed-angle plateaus; assess the three-step extension separately.\n  const fresh=[314159265,2718281828,1234567890,3735928559];\n  for(let mask=3;mask<128;mask+=8)for(const seed of fresh)for(const orient of ['greedy','lookahead','lookahead3'])\n    add(seed,signs(7,mask),'single','sign',7,orient);\n  const groups={};
   for(const r of rows){
-    const key=[r.family,r.active,r.mode,r.orientation||'diagnosis'].join('/');
+    const key=[r.family,r.active,r.mode,r.orientation||'diagnosis',...(r.orientation?[fresh.includes(r.seed)?'fresh':'development']:[])].join('/');
     const g=groups[key]||={n:0,exact:0,aligned:0,probes:0,steps:0,cpu_us:0,terminal:{}};
     g.n++;g.exact+=+r.exact;g.aligned+=+(r.alignment>=.996);g.probes+=r.probes;g.steps+=r.steps;g.cpu_us+=r.cpu_us;
     g.terminal[r.terminal]=(g.terminal[r.terminal]||0)+1;
   }
-  return {schema:'octo.signed_axis/2',seeds,groups,rows};
+  return {schema:'octo.signed_axis/2',seeds,fresh_orientation_seeds:fresh,groups,rows};
 }
 if(require.main===module){
-  const r=campaign();console.log(JSON.stringify({schema:r.schema,seeds:r.seeds,groups:r.groups},null,2));
+  const r=campaign();console.log(JSON.stringify({schema:r.schema,seeds:r.seeds,fresh_orientation_seeds:r.fresh_orientation_seeds,groups:r.groups},null,2));
   if(process.argv[2])require('node:fs').writeFileSync(process.argv[2],JSON.stringify(r)+'\n',{flag:'wx'});
 }
 module.exports={episode,campaign,infer,signs,permutation};
