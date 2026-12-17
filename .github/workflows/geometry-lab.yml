@@ -32,6 +32,13 @@ jobs:
           name: matched-steering-transfer
           path: transfer-results.json
           retention-days: 14
+      - run: node --test dedicated/test_signed_axis_lab.cjs
+      - run: node dedicated/signed-axis-lab.cjs signed-axis-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-axis-diagnostics
+          path: signed-axis-results.json
+          retention-days: 14
       - run: node tools/check-preview.cjs
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python tools/test_preview_browser.py
