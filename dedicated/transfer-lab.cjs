@@ -25,7 +25,7 @@ function policy(o,sign){
 function episode(seed,polarity,mode,limit=256){
   if(!modes.includes(mode)||![1,-1].includes(polarity))throw Error('invalid condition');
   const env=L.create(seed,limit);let o=env.observe(),sign=1,probes=0,firstCorrection=null,wrongTurns=0;
-  const start=process.hrtime.bigint(),trace=[];
+  const start=process.hrtime.bigint(),cpuStart=process.cpuUsage(),trace=[];
   function act(a,diagnostic=false){
     const before=o;
     o=env.step(polarity===1?a:flip(a));
@@ -50,10 +50,10 @@ function episode(seed,polarity,mode,limit=256){
     if(a.startsWith('turn-'))probe(a);
   }
   while(!o.done)act(policy(o,sign));
-  const cpu_ns=Number(process.hrtime.bigint()-start); // elapsed wall time, not CPU accounting
+  const elapsed_ns=Number(process.hrtime.bigint()-start), cpu=process.cpuUsage(cpuStart);
   return {seed,polarity,mode,limit,success:o.success,distance:o.distance,steps:o.step,
     observations:o.step+1,diagnostic_actions:probes,wrong_mapping_turns:wrongTurns,
-    correction_step:firstCorrection,elapsed_ns:cpu_ns,trace};
+    correction_step:firstCorrection,elapsed_ns,cpu_us:cpu.user+cpu.system,trace};
 }
 function campaign(seeds,limit=256){
   const rows=[];
@@ -63,7 +63,7 @@ function campaign(seeds,limit=256){
     const a=rows.filter(r=>r.mode===mode&&r.polarity===polarity),sum=k=>a.reduce((s,r)=>s+r[k],0);
     groups[mode+'/'+polarity]={n:a.length,success:a.filter(r=>r.success).length,
       steps:sum('steps'),observations:sum('observations'),diagnostic_actions:sum('diagnostic_actions'),
-      wrong_mapping_turns:sum('wrong_mapping_turns'),elapsed_ns:sum('elapsed_ns'),
+      wrong_mapping_turns:sum('wrong_mapping_turns'),elapsed_ns:sum('elapsed_ns'),cpu_us:sum('cpu_us'),
       mean_final_distance:sum('distance')/a.length,
       recovered:a.filter(r=>r.correction_step!==null).length};
   }
