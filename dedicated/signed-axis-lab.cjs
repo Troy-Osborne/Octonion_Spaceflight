@@ -114,7 +114,11 @@ function campaign(){
   for(const m of maps.values())for(const seed of seeds)for(const mode of ['single','paired'])add(seed,m,mode,'permutation',7);
   for(let mask=0;mask<128;mask+=8)for(const seed of seeds)for(const orient of ['greedy','lookahead','lookahead3'])
     add(seed,signs(7,mask),'single','sign',7,orient);
-  // The first panel exposed fixed-angle plateaus; assess the three-step extension separately.\n  const fresh=[314159265,2718281828,1234567890,3735928559];\n  for(let mask=3;mask<128;mask+=8)for(const seed of fresh)for(const orient of ['greedy','lookahead','lookahead3'])\n    add(seed,signs(7,mask),'single','sign',7,orient);\n  const groups={};
+  // The first panel exposed fixed-angle plateaus; assess the three-step extension separately.
+  const fresh=[314159265,2718281828,1234567890,3735928559];
+  for(let mask=3;mask<128;mask+=8)for(const seed of fresh)for(const orient of ['greedy','lookahead','lookahead3'])
+    add(seed,signs(7,mask),'single','sign',7,orient);
+  const groups={};
   for(const r of rows){
     const key=[r.family,r.active,r.mode,r.orientation||'diagnosis',...(r.orientation?[fresh.includes(r.seed)?'fresh':'development']:[])].join('/');
     const g=groups[key]||={n:0,exact:0,aligned:0,probes:0,steps:0,cpu_us:0,terminal:{}};
