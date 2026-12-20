@@ -1,0 +1,40 @@
+{
+  "schema": "octo.geometry.calibration_replay/1",
+  "profile": "full",
+  "source_revision": "16529d1390bd9e8b8e30ccf7e34baf16b2a7028a",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "matched": [
+    "table/quaternion",
+    "baseline/quaternion",
+    "actuator/quaternion",
+    "table/octonion",
+    "baseline/octonion",
+    "actuator/octonion",
+    "table/sedenion",
+    "baseline/sedenion",
+    "actuator/sedenion",
+    "table/cd-32",
+    "baseline/cd-32",
+    "actuator/cd-32",
+    "table/clifford-3",
+    "baseline/clifford-3",
+    "actuator/clifford-3",
+    "table/split-quaternion",
+    "baseline/split-quaternion",
+    "actuator/split-quaternion",
+    "table/matrix-quaternion",
+    "baseline/matrix-quaternion",
+    "actuator/matrix-quaternion",
+    "table/euclidean-8",
+    "baseline/euclidean-8",
+    "actuator/euclidean-8",
+    "split/indirect"
+  ],
+  "failures": [],
+  "cpu_microseconds": {
+    "user": 3100385,
+    "system": 77826
+  },
+  "elapsed_nanoseconds": "2731528754"
+}
